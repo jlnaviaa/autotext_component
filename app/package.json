@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync-data": "python ../build_modular.py --sync-from-openclaw --out-dir public/data",
+    "sync-data": "python ../build_modular.py --v14-only --out-dir public/data",
     "predev": "npm run sync-data",
     "dev": "vite",
     "prebuild": "npm run sync-data",

@@ -738,6 +738,11 @@ def main() -> int:
         action="store_true",
         help="Auditar y sincronizar cambios .md desde Agent/OpenClaw/catalogs antes de compilar.",
     )
+    parser.add_argument(
+        "--v14-only",
+        action="store_true",
+        help="Generar y sincronizar unicamente los 3 JSONs v14 (catalogs_v14, politica, sitios) y marca de agua.",
+    )
     args = parser.parse_args()
 
     if args.sync_from_openclaw:
@@ -762,34 +767,36 @@ def main() -> int:
     for pf in page_files:
         compiled = compile_page(pf, components)
         compiled_pages_list.append(compiled)
-        out_path = out_dir / f"{compiled['id']}.json"
-        out_path.write_text(json.dumps(compiled, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        catalog_entries.append(
-            {
-                "id": compiled["id"],
-                "title": compiled["title"],
-                "category": compiled["category"],
-                "mode": compiled["mode"],
-                "addons": compiled["addons"],
-                "components": compiled["components"],
-                "variableCount": len(compiled["variables"]),
-                "dataUrl": f"data/{compiled['id']}.json",
-                "viewerUrl": f"viewer.html?tpl={compiled['id']}",
-            }
-        )
-        msg = f"[OK] {compiled['id']} -> {out_path} ({len(compiled['variables'])} vars, {len(compiled['sections'])} secciones)"
-        if args.sync_legacy:
-            synced = sync_legacy_html(compiled)
-            if synced:
-                msg += f" | legacy synced: {', '.join(synced)}"
-        print(msg)
+        if not args.v14_only:
+            out_path = out_dir / f"{compiled['id']}.json"
+            out_path.write_text(json.dumps(compiled, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            catalog_entries.append(
+                {
+                    "id": compiled["id"],
+                    "title": compiled["title"],
+                    "category": compiled["category"],
+                    "mode": compiled["mode"],
+                    "addons": compiled["addons"],
+                    "components": compiled["components"],
+                    "variableCount": len(compiled["variables"]),
+                    "dataUrl": f"data/{compiled['id']}.json",
+                    "viewerUrl": f"viewer.html?tpl={compiled['id']}",
+                }
+            )
+            msg = f"[OK] {compiled['id']} -> {out_path} ({len(compiled['variables'])} vars, {len(compiled['sections'])} secciones)"
+            if args.sync_legacy:
+                synced = sync_legacy_html(compiled)
+                if synced:
+                    msg += f" | legacy synced: {', '.join(synced)}"
+            print(msg)
 
-    catalog_path = out_dir / "catalog.json"
-    catalog_path.write_text(
-        json.dumps({"schemaVersion": "14.1", "templates": catalog_entries}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    print(f"[OK] Catálogo modular actualizado -> {catalog_path} ({len(catalog_entries)} plantilla(s))")
+    if not args.v14_only:
+        catalog_path = out_dir / "catalog.json"
+        catalog_path.write_text(
+            json.dumps({"schemaVersion": "14.1", "templates": catalog_entries}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[OK] Catálogo modular actualizado -> {catalog_path} ({len(catalog_entries)} plantilla(s))")
 
     v14_out = compile_v14_catalogs(out_dir, compiled_pages_list)
     if v14_out:
@@ -797,61 +804,10 @@ def main() -> int:
 
     # Sincronizar catálogos auxiliares, sitios de trabajo, exámenes por edad y marca de agua
     if out_dir != WEB_DATA_DIR.resolve():
-        for cat_file in sorted(WEB_DATA_DIR.glob("catalog_*.json")):
-            shutil.copy2(cat_file, out_dir / cat_file.name)
         for extra_json in ("politica_datos_personales.json", "sitios_trabajo.json"):
             src = ROOT_DIR / "web" / extra_json
             if src.exists():
                 shutil.copy2(src, out_dir / src.name)
-
-        # Generar catalog_examen_fisico.json (Adulto + rangos pediátricos desde HTML legacy)
-        exam_catalog: list[dict[str, Any]] = []
-        adulto_json = out_dir / "ADULTO_PLANTILLA.json"
-        if adulto_json.exists():
-            adulto_data = json.loads(adulto_json.read_text(encoding="utf-8"))
-            exam_catalog.append(
-                {
-                    "id": "exam_adulto",
-                    "group": "Adulto",
-                    "label": "Examen Oftalmológico Adulto",
-                    "variables": adulto_data.get("variables") or [],
-                    "text": adulto_data.get("templateText") or "",
-                }
-            )
-
-        legacy_exams = [
-            ("EXAMEN_PEDIATRICO_NINO.html", "exam_nino", "Pediátrico", "Examen Oftalmológico Pediátrico (Niño)"),
-            ("EXAMEN_LACTANTE.html", "exam_lactante", "Lactante", "Examen Oftalmológico Lactante"),
-            ("EXAMEN_NEONATO.html", "exam_neonato", "Neonato", "Examen Oftalmológico Neonato"),
-        ]
-        for fname, eid, group, label in legacy_exams:
-            html_path = ROOT_DIR / "web" / fname
-            if not html_path.exists():
-                html_path = ROOT_DIR / fname
-            if not html_path.exists():
-                continue
-            raw_html = html_path.read_text(encoding="utf-8", errors="replace")
-            m_vars = re.search(r'<script id="variables-data" type="application/json">(.*?)</script>', raw_html, re.S)
-            m_text = re.search(r'<script id="template-text-data" type="text/plain">(.*?)</script>', raw_html, re.S)
-            if m_vars and m_text:
-                try:
-                    parsed_vars = json.loads(m_vars.group(1))
-                except json.JSONDecodeError:
-                    parsed_vars = []
-                exam_catalog.append(
-                    {
-                        "id": eid,
-                        "group": group,
-                        "label": label,
-                        "variables": parsed_vars,
-                        "text": html_lib.unescape(m_text.group(1)).strip(),
-                    }
-                )
-
-        (out_dir / "catalog_examen_fisico.json").write_text(
-            json.dumps(exam_catalog, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
 
         # Copiar marca de agua Verum SVG para impresión offline PWA
         watermark_src = ROOT_DIR / "marca_agua" / "Plantilla_Verum.svg"
@@ -860,7 +816,61 @@ def main() -> int:
             watermark_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(watermark_src, watermark_dir / watermark_src.name)
 
-        print(f"[OK] Catálogos, exámenes por edad ({len(exam_catalog)}) y marca de agua sincronizados -> {out_dir}")
+        if args.v14_only:
+            print(f"[OK] Modo --v14-only: catalogs_v14.json, politica, sitios y marca de agua sincronizados -> {out_dir}")
+        else:
+            for cat_file in sorted(WEB_DATA_DIR.glob("catalog_*.json")):
+                shutil.copy2(cat_file, out_dir / cat_file.name)
+
+            # Generar catalog_examen_fisico.json (Adulto + rangos pediátricos desde HTML legacy)
+            exam_catalog: list[dict[str, Any]] = []
+            adulto_json = out_dir / "ADULTO_PLANTILLA.json"
+            if adulto_json.exists():
+                adulto_data = json.loads(adulto_json.read_text(encoding="utf-8"))
+                exam_catalog.append(
+                    {
+                        "id": "exam_adulto",
+                        "group": "Adulto",
+                        "label": "Examen Oftalmológico Adulto",
+                        "variables": adulto_data.get("variables") or [],
+                        "text": adulto_data.get("templateText") or "",
+                    }
+                )
+
+            legacy_exams = [
+                ("EXAMEN_PEDIATRICO_NINO.html", "exam_nino", "Pediátrico", "Examen Oftalmológico Pediátrico (Niño)"),
+                ("EXAMEN_LACTANTE.html", "exam_lactante", "Lactante", "Examen Oftalmológico Lactante"),
+                ("EXAMEN_NEONATO.html", "exam_neonato", "Neonato", "Examen Oftalmológico Neonato"),
+            ]
+            for fname, eid, group, label in legacy_exams:
+                html_path = ROOT_DIR / "web" / fname
+                if not html_path.exists():
+                    html_path = ROOT_DIR / fname
+                if not html_path.exists():
+                    continue
+                raw_html = html_path.read_text(encoding="utf-8", errors="replace")
+                m_vars = re.search(r'<script id="variables-data" type="application/json">(.*?)</script>', raw_html, re.S)
+                m_text = re.search(r'<script id="template-text-data" type="text/plain">(.*?)</script>', raw_html, re.S)
+                if m_vars and m_text:
+                    try:
+                        parsed_vars = json.loads(m_vars.group(1))
+                    except json.JSONDecodeError:
+                        parsed_vars = []
+                    exam_catalog.append(
+                        {
+                            "id": eid,
+                            "group": group,
+                            "label": label,
+                            "variables": parsed_vars,
+                            "text": html_lib.unescape(m_text.group(1)).strip(),
+                        }
+                    )
+
+            (out_dir / "catalog_examen_fisico.json").write_text(
+                json.dumps(exam_catalog, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            print(f"[OK] Catálogos, exámenes por edad ({len(exam_catalog)}) y marca de agua sincronizados -> {out_dir}")
 
     if args.build_viewer:
         viewer_rel = build_universal_viewer()

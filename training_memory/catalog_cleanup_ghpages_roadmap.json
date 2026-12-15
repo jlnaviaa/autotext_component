@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "project": "autotext_component",
+  "updated_at": "2026-12-14",
+  "conversation_id": "74722537-908d-4284-ba44-49307c5eb0d4",
+  "mode": "smart",
+  "microtasks_status": {
+    "M1_prune_redundant_catalogs": "done",
+    "M2_v14_only_public_data": "done",
+    "M3_readme_and_github_pages": "done",
+    "M4_gauntlet_dual_push_sync": "in_progress"
+  },
+  "next_atomic_task": "M4_gauntlet_dual_push_sync"
+}
