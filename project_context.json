@@ -9,6 +9,8 @@
   "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13). Sole source of truth for the 14 clinical .md catalogs (123/123 M1-M5 literal fidelity), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
     "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
+    "github_https": "https://github.com/jlnaviaa/autotext_component.git",
+    "github_pages": "https://jlnaviaa.github.io/autotext_component/",
     "nas_root": "\\\\NAS-760025\\Desarrollo\\Proyectos\\autotext_component",
     "local_ssd_root": "C:\\Desarrollo\\autotext_component"
   },
@@ -43,7 +45,7 @@
     "STRAT-08: Offline Parity & Gitea (:2222) Clean Main Repo"
   ],
   "next_steps": [
-    "Validate autotext_component in real clinical consultation workflow",
-    "Expand additional .md catalog entries (<2 KB) curated via medgemma2-oftalmo and OpenClaw"
+    "Execute approved plan plan_openclaw_crud.md (C1..C3): OpenClaw CRUD with 2-level CATALOGS_INDEX.md, OPENCLAW_PROMPT_CRUD.md, and Tier-0 sync_openclaw_crud.py with inline {{var:[type:default]}} expander (select, number, text, textArea) preserving all 100 URL-imported .md catalogs",
+    "Implement C4: v13-style visual Variable Editor in autotext_component React UI (push to Gitea + GitHub Pages via checkpoint/session-close)"
   ]
 }

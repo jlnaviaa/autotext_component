@@ -8,7 +8,7 @@
     "M1_prune_redundant_catalogs": "done",
     "M2_v14_only_public_data": "done",
     "M3_readme_and_github_pages": "done",
-    "M4_gauntlet_dual_push_sync": "in_progress"
+    "M4_gauntlet_dual_push_sync": "done"
   },
-  "next_atomic_task": "M4_gauntlet_dual_push_sync"
+  "next_atomic_task": "none"
 }
