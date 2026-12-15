@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-10T21:36:47",
+  "total_files_audited": 123,
+  "passed_files": 123,
+  "failed_files_count": 0,
+  "violations_count": 0,
+  "max_size_bytes_observed": 6441,
+  "catalog_distribution": {
+    "01_identificacion": 2,
+    "02_anamnesis_antecedentes": 2,
+    "03_examen_fisico": 13,
+    "04_paraclinicos": 6,
+    "05_analisis_diagnostico": 24,
+    "06_consentimiento_informado": 5,
+    "07_descripcion_procedimiento": 14,
+    "08_formulacion_medica": 9,
+    "09_recomendaciones_patologia": 4,
+    "10_recomendaciones_previas": 2,
+    "11_recomendaciones_posteriores": 7,
+    "12_signos_alarma": 3,
+    "13_interconsulta_remision_control": 3,
+    "14_interconsulta_convenios": 16,
+    "components": 10,
+    "pages": 3
+  },
+  "failing_files": []
+}

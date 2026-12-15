@@ -1,0 +1,5 @@
+Agudeza visual OD: {{od_av_sc_lejos}}
+Agudeza visual OI: {{agudeza_visual_oi}}
+PIO OD: {{pio_od}}
+PIO OI: {{pio_oi}}
+Conducta: {{conducta}}

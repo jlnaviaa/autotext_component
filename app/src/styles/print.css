@@ -1,0 +1,137 @@
+/* Pre-decodificación fuera de pantalla para que Plantilla_Verum.svg esté lista en el primer clic de Imprimir */
+.print-area {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media print {
+  /* Tamaño Carta exacto (US Letter: 8.5in x 11in = 21.59cm x 27.94cm, idéntico a viewBox 612x792 de Plantilla_Verum.svg) */
+  @page {
+    size: letter portrait;
+    margin: 0mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: 21.59cm !important;
+    min-height: 27.94cm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 21.59cm !important;
+    min-height: 27.94cm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    color: #0f172a;
+  }
+
+  /* Marca de agua a sangre completa ocupando el 100 % del área de una página Tamaño Carta */
+  .print-watermark-img {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 21.59cm !important;
+    height: 27.94cm !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 0;
+    pointer-events: none;
+    object-fit: fill;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-table {
+    position: relative;
+    z-index: 1;
+    width: 21.59cm !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .print-table td {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .print-table thead {
+    display: table-header-group !important;
+  }
+
+  .print-table tfoot {
+    display: table-footer-group !important;
+  }
+
+  /* Margen superior con encabezado: 3.0 cm exactos en todas las páginas */
+  .print-header-space {
+    display: block !important;
+    height: 3.0cm !important;
+    min-height: 3.0cm !important;
+    line-height: 3.0cm !important;
+    visibility: hidden;
+  }
+
+  /* Margen inferior: 2.5 cm exactos en todas las páginas */
+  .print-footer-space {
+    display: block !important;
+    height: 2.5cm !important;
+    min-height: 2.5cm !important;
+    line-height: 2.5cm !important;
+    visibility: hidden;
+  }
+
+  /* Márgenes laterales: izquierdo 2.0 cm y derecho 2.0 cm */
+  .print-clinical-body {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding-left: 2.0cm !important;
+    padding-right: 2.0cm !important;
+    font-family: var(--font-sans);
+    font-size: var(--print-font-size, 10.5pt) !important;
+    line-height: 1.42 !important;
+    color: #0f172a !important;
+    background: transparent !important;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .print-clinical-body [data-block-uid] {
+    margin-bottom: 0.35cm;
+  }
+}

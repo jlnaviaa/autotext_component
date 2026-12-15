@@ -1,0 +1,7 @@
+{
+  "_description": "Politica de datos personales (Categoria A sin datos vs Categoria B datos basicos efimeros sin almacenar). Orden: --personal yes|no > deny_stems > allow_stems > allow_content_regex > por defecto NO.",
+  "personal_label_regex": "paciente|nombres?|apellidos?|documento|c[eé]dula|identificaci|tel[eé]fono|celular|direcci[oó]n|correo|e-?mail|nacimiento|historia cl|\\bhc\\b|fecha_actual|fecha_consulta",
+  "deny_stems": ["ADULTO", "CONSENTIMIENTO", "LACTANTE", "NEONATO", "PEDIATRICO", "BLEFARITIS", "OJO_SECO", "VITREO", "MIODESOPSIA"],
+  "allow_stems": ["PREQUIRURGICO", "RECOMENDACION", "POSTOPERATORIO", "RECETA", "FORMULA", "PRESCRIPCION"],
+  "allow_content_regex": "receta|f[oó]rmula\\s+(m[eé]dica|de|oft)|prescripci[oó]n|recomendaciones\\s+(pre|post)quir|\\bRp\\b"
+}

@@ -1,0 +1,12 @@
+Thumbs.db
+@eaDir/
+__pycache__/
+*.py[cod]
+.env
+*.tmp
+training_memory/agent_sessions/
+app/node_modules/
+app/dist/
+app/.vite/
+node_modules/
+dist/

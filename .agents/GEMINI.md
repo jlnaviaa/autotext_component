@@ -1,0 +1,55 @@
+## Bitácora de Decisiones
+
+### [2026-08-30] - Activación de skills y actualización de proyectos
+- **Conversación**: [ID](conversation://2071f00e-3e26-4a4e-984b-670bae124f0e)
+- **Decisiones**: Se leyeron las skills globales, se revisaron todos los repositorios y se unificaron las bitácoras (GEMINI.md y agy_config.md) para todos los proyectos bajo Desarrollo/Proyectos.
+
+
+### [2026-11-02] - Auditoría Integral y Actualización de Validador Gauntlet
+- **Conversación**: [558346d9](conversation://558346d9-155f-43d7-a0a1-b19e5a07962a)
+- **Decisiones**: Se actualizó `AGENTS.md` apuntando a `Autotext_Final.html`, se renovó el bloque `project-snapshot` y se sincronizó `test-quality.ps1`.
+
+### [2026-11-08] - Unificación del motor v12+, mejoras de consulta (Restablecer/atajos) e impresión con marca de agua Verum
+- **Conversación**: [78558019](conversation://78558019-8235-4e95-be17-12f73ca6bc1d)
+- **Decisiones**: Se unificó el motor v12+ en todas las plantillas de raíz y `web/` con `Plantilla_Verum.svg` incrustada, se añadió el botón `🔄 Restablecer` (`Alt+R`) y atajos (`Alt+C`, `Alt+M`, `Alt+P`), se implementó `formatTextForPrint()` para estructurar secciones/medicamentos/firma al imprimir manteniendo texto 100% plano al copiar a Historia Clínica, se depuraron las 8 plantillas en `build_autotext.py` y se configuró `.nojekyll` y el remoto `github` para GitHub Pages.
+
+### [2026-11-21] - Vista 2 Columnas con Separadores Clínicos, Emparejamiento OD/OI, Edición Exclusiva en AutoText y Flujo Híbrido Móvil → PC via URL (`#s=...`)
+- **Conversación**: [42609aa9](conversation://42609aa9-6e21-4c95-bc82-00b507701799)
+- **Decisiones**:
+  - Se estandarizaron todas las plantillas clínicas (`web/*.html` y raíz salvo `Autotext_Final.html`) a **2 columnas** (Izquierda: Variables con separadores clínicos automáticos por sección, ancho completo para toda variable no diferenciada en par OD vs OI, mitad izquierda para OD y mitad derecha para OI | Derecha: Texto Editado con botones `"📋 Copiar minúscula"`, `"🔠 Copiar MAYÚSCULA"`, `"🖨️ Imprimir Documento"`).
+  - Se restringió la edición de la plantilla exclusivamente a `Autotext_Final.html` (incorporando un selector para cargar cualquiera de las 8 plantillas existentes).
+  - Se implementó el flujo de trabajo híbrido sin servidor (`#s=<base64_delta>` en la URL con `history.replaceState` en tiempo real y botón `📲 Enlace Híbrido` / `Alt+L`) para editar variables en un dispositivo móvil sobre GitHub Pages y abrir exactamente la misma URL con las variables ya editadas en un portátil o equipo de escritorio.
+
+
+### [2026-11-26] - Agente interactivo `template-agent`, política de datos personales y validación Gauntlet `[6/6]`
+- **Conversación**: [3aa52be1](conversation://3aa52be1-3610-48d8-9942-e5b73c1b3870)
+- **Decisiones**:
+  - Se creó `template_agent.py` (CLI interactivo + modo 2 pasos `--analyze`/`--select` para WebUI OpenClaw) fijo en `es | local | export html+json`, generando `web/<STEM>.html`, `web/<STEM>.json` (solo variables usadas) y `web/variables_globales.json`.
+  - Se integró la skill `template-agent` y la política global de datos personales en `\\NAS-760025\Desarrollo\Agent\OpenClaw\AGENTS.md` y `TEMPLATE_AGENT.md` (datos personales de pacientes restringidos únicamente a `Master_Sheet` y `AppsScript`).
+  - Se implementó `web/politica_datos_personales.json`: excluye nombre/ID/fecha de plantillas genéricas (`ADULTO`, `CONSENTIMIENTO`, `LACTANTE`, `NEONATO`, `PEDIATRICO`) y los restringe a plantillas con receta o recomendaciones.
+  - Se eliminaron `nombre_paciente` y `documento_paciente` de `CONSENTIMIENTO_CATARATA`, `CONSENTIMIENTO_CHALAZION` y `CONSENTIMIENTO_PTERIGION` (raíz y `web/`).
+  - Se añadió el paso `[6/6]` a `test-quality.ps1` para validar consistencia de `{{variables}}` y cumplimiento de la política de datos personales en `web/*.html`, y se verificó `python3` (`3.11.2`) en el NAS.
+
+
+### [2026-12-07] - Arquitectura AutoText v14 (React + Vite + CSS Modules + PWA Offline) en rama aislada `feature/react-v14`
+- **Conversación**: [795daf54](conversation://795daf54-acbc-456c-9fdf-e979879e82fd)
+- **Decisiones**:
+  - Se congeló `main` (GitHub Pages v13 en producción intacto) con tag `v13-stable` y se creó la rama aislada `feature/react-v14` clonada en SSD local (`C:\Desarrollo\Autotext-v14`) cumpliendo `STRAT-01` (cero `node_modules` sobre SMB).
+  - Se construyó el compositor de **2 columnas** (`50%/50%`) sobre lienzo en blanco + catálogos clínicos (`ID`, `Examen Físico` con 4 rangos de edad, `Análisis`, `Plan/Convenios`, `Prescripción parametrizada` y `Procedimientos/LIO`), sin autoedición ni exportación `.md`/`.json`, con Git estrictamente local-only, PWA Offline (`vite-plugin-pwa`) y despliegue dual GitHub Pages (`deploy-pages-v14.yml`) + Amazon S3 (`scripts/deploy-s3.ps1`).
+  - Se aprobó el plan de la próxima sesión para `feature/react-v14`: (1) corregir marca de agua `Plantilla_Verum.svg` al imprimir (`@page margin:0` + `background: transparent !important` + precarga SVG) y (2) separar el selector en **11 catálogos clínicos independientes** (incluyendo `lente_intraocular` combobox editable en cirugía de catarata, signos de alarma y catálogo `Paraclínicos` por construir).
+
+
+### [2026-12-08] - Taxonomía de 14 Catálogos Clínicos (`.md < 2 KB`), Curador OpenClaw ("Tipo oración" + Pureza) Supervisado por AGY y Marca de Agua v14
+- **Conversación**: [c2a2c10a](conversation://c2a2c10a-1f9e-4d98-bbf4-f58bde8b9b87)
+- **Decisiones**:
+  - Se diseñaron y poblaron **14 catálogos clínicos independientes** (`templates/catalogs/01_identificacion` a `14_interconsulta_convenios`, 89 ficheros `.md < 2 KB`) según Historia Clínica General y Oftalmología, sin mezcla de dominios (medicamentos exclusivos en `08_formulacion_medica`, signos de alarma en `12_signos_alarma`, consentimientos Categoría A en `06_consentimiento_informado`, paraclínicos en `04_paraclinicos` y combobox editable de `LIO` en `05_analisis_diagnostico` y `07_descripcion_procedimiento`).
+  - Se crearon `audit_catalogs_md.py` (Tier 0, 0 tokens, emite `training_memory/supervisor_audit_report.json` para supervisión ultraligera de AGY) y `curate_catalogs_openclaw.py` (`LEGION :11434` con `qwen2.5:14b` / `corrector-es`), actualizando `TEMPLATE_AGENT.md` y `AGENTS.md` de OpenClaw (`:18799`) para exigir ortografía/gramática en **"Tipo oración"** respetando nomenclatura médica en MAYÚSCULAS (`OD`, `OI`, `AO`, `PIO`, `LIO`, `OCT`, `LASIK`, `PRK`, `CIE-10`, etc.) y poda automática de contaminación entre catálogos.
+  - Se integraron los 14 catálogos (`catalogs_v14.json`), el soporte `combobox` (`<datalist>` editable) y el fix de impresión de `Plantilla_Verum.svg` (`@page margin: 0`, `background: transparent !important`, `z-index: 0/1` y precarga `img.decode()`) en `C:\Desarrollo\Autotext-v14` (`feature/react-v14`), superando `vitest` (`5/5`) y `vite build` PWA.
+  - **Refinamiento UX e Impresión Carta (misma sesión)**:
+    1. Impresión configurada a **Tamaño Carta exacto (`letter portrait`, `21.59 × 27.94 cm`)** con `Plantilla_Verum.svg` (`viewBox 0 0 612 792`) ocupando el 100 % del área de la hoja y márgenes clínicos exactos: **superior `3.0 cm`**, **derecho `2.0 cm`**, **izquierdo `2.0 cm`** e **inferior `2.5 cm`**.
+    2. Se eliminó el `<select>` de 14 catálogos en la UI en favor de un **Buscador Global Unificado (*Omnibox* activo en `Todos` por defecto, insensible a tildes, inserción con `Enter` o `1 clic` en toda la fila)** más **5 píldoras rápidas de etapa clínica** (`Examen`, `Diagnóstico`, `Cirugía`, `Fórmula`, `Cuidados / Control`), manteniendo internamente las 14 carpetas `.md` para la pureza semántica de OpenClaw.
+    3. El panel de variables pasó a una **grilla estricta de 2 columnas (`OD` izquierda | `OI` derecha)** donde cualquier variable que incluya ambos ojos (`AO`, `OD / OI`) o sea general ocupa automáticamente el ancho completo de ambas columnas (`grid-column: 1 / -1`).
+  - **Modo `Zero-Exec` en OpenClaw + Scroll en Variables (misma sesión)**:
+    1. Se sincronizaron los 14 catálogos `.md` (`89` ficheros) y el índice automático `CATALOGS_INDEX.md` dentro del propio Workspace nativo de OpenClaw (`/volume1/Desarrollo/Agent/OpenClaw/catalogs/`), actualizando `AGENTS.md`, `TEMPLATE_AGENT.md` y `OPENCLAW_PROMPT_CURADOR.md` para operar solo con `read`/`write`/`edit` (**0 comandos `exec`**, eliminando de raíz los bloqueos `/approve`).
+    2. Se conectó `--sync-from-openclaw` en `build_modular.py` (`predev` y `prebuild` en `app/package.json`) para auditar y sincronizar automáticamente los `.md` editados por OpenClaw hacia `Proyectos\Autotext` y `C:\Desarrollo\Autotext-v14`.
+    3. Se habilitó **scroll vertical permanente** en `ActiveVariablesPane.module.css` (`overflow-y: scroll`, `scrollbar-gutter: stable`, `.card { flex-shrink: 0; overflow: visible; }`) y `App.module.css` (`minmax(0, 1fr)`).

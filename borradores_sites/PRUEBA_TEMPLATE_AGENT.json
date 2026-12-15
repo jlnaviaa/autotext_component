@@ -1,0 +1,39 @@
+{
+  "template": "PRUEBA_TEMPLATE_AGENT",
+  "title": "Consulta de Prueba",
+  "lang": "es",
+  "source": "texto pegado",
+  "generated_at": "2026-11-29T19:51:28",
+  "variables": {
+    "od_av_sc_lejos": {
+      "label": "AV SC Lejos OD",
+      "type": "text",
+      "options": [],
+      "defaultValue": "20/20"
+    },
+    "agudeza_visual_oi": {
+      "label": "Agudeza visual OI",
+      "type": "text",
+      "options": [],
+      "defaultValue": "20/25"
+    },
+    "pio_od": {
+      "label": "PIO OD",
+      "type": "text",
+      "options": [],
+      "defaultValue": "14 mmHg"
+    },
+    "pio_oi": {
+      "label": "PIO OI",
+      "type": "text",
+      "options": [],
+      "defaultValue": "15 mmHg"
+    },
+    "conducta": {
+      "label": "Conducta",
+      "type": "textarea",
+      "options": [],
+      "defaultValue": "Control en 6 meses."
+    }
+  }
+}

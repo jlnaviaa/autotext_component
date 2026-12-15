@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.1.0",
+  "context_language": "en",
+  "project_name": "autotext_component",
+  "phase": "active",
+  "updated_at": "2026-12-14",
+  "active_conversation_id": "74722537-908d-4284-ba44-49307c5eb0d4",
+  "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
+  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13). Sole source of truth for the 14 clinical .md catalogs (123/123 M1-M5 literal fidelity), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
+  "repositories": {
+    "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
+    "nas_root": "\\\\NAS-760025\\Desarrollo\\Proyectos\\autotext_component",
+    "local_ssd_root": "C:\\Desarrollo\\autotext_component"
+  },
+  "key_files": {
+    "react_app_dir": "app",
+    "modular_compiler": "build_modular.py",
+    "catalog_auditor_tier0": "audit_catalogs_md.py",
+    "openclaw_curator": "curate_catalogs_openclaw.py",
+    "openclaw_prompt": "OPENCLAW_PROMPT_CURADOR.md",
+    "catalogs_seeder": "seed_14_catalogs_md.py",
+    "personal_data_policy": "web/politica_datos_personales.json",
+    "print_watermark": "marca_agua/Plantilla_Verum.svg",
+    "modular_catalogs_dir": "templates/catalogs",
+    "modular_components_dir": "templates/components",
+    "modular_pages_dir": "templates/pages",
+    "validator_zero_token": "test-quality.ps1",
+    "snapshot": "agy_config.md"
+  },
+  "canonical_commands": {
+    "build_modular": "python .\\build_modular.py",
+    "audit_catalogs_tier0": "python .\\audit_catalogs_md.py --strict --summary-json",
+    "curate_catalogs_openclaw": "python .\\curate_catalogs_openclaw.py --catalogs-only",
+    "app_dev": "cd app; npm run dev",
+    "app_build": "cd app; npm run build",
+    "app_test": "cd app; npm test",
+    "gauntlet_check": "pwsh -ExecutionPolicy Bypass -File .\\test-quality.ps1"
+  },
+  "active_strategies": [
+    "STRAT-01: Local SSD Build for React/Vite (C:\\Desarrollo\\autotext_component\\app) + NAS Source Mirror",
+    "STRAT-03: Zero-Token Verification (test-quality.ps1 + audit_catalogs_md.py)",
+    "STRAT-06: MedGemma 2 Clinical SLM Curation on LEGION (medgemma2-oftalmo / qwen2.5:14b fallback)",
+    "STRAT-08: Offline Parity & Gitea (:2222) Clean Main Repo"
+  ],
+  "next_steps": [
+    "Validate autotext_component in real clinical consultation workflow",
+    "Expand additional .md catalog entries (<2 KB) curated via medgemma2-oftalmo and OpenClaw"
+  ]
+}
