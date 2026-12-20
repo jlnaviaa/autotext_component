@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Pruebas unitarias deterministas (Tier 0, 0 tokens cloud) para el motor de inferencia
+de variables clínicas (`infer_vars_medgemma2.py` + `scripts/build_canonical_vars.py`).
+Se ejecutan en HP-ENVY sin requerir LEGION encendido.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+import infer_vars_medgemma2 as ivm  # noqa: E402
+from audit_catalogs_md import CATALOGS_DIR, parse_frontmatter  # noqa: E402
+from scripts.build_canonical_vars import build_canonical_registry  # noqa: E402
+
+
+class TestInferVarsMedGemma2(unittest.TestCase):
+    def test_canonical_registry_generation_readonly(self) -> None:
+        reg = build_canonical_registry(CATALOGS_DIR)
+        self.assertGreater(reg["scannedFiles"], 0)
+        self.assertGreater(reg["uniqueVariables"], 0)
+        self.assertIn("ojo", reg["variables"])
+        self.assertLessEqual(len(reg["priorityPromptSummary"]), 25)
+
+    def test_tier0_fallback_marks_pending_and_infers_types(self) -> None:
+        draft = (
+            "Paciente programado para capsulotomía láser YAG en ojo derecho "
+            "con energía ___ mJ y ___ disparos. Control en 15 días."
+        )
+        res = ivm.infer_document(
+            body=draft,
+            catalog_id="07_descripcion_procedimiento",
+            title="Nota de procedimiento — Capsulotomía láser YAG",
+            category="A",
+            tier0_only=True,
+        )
+        self.assertEqual(res["varsInference"], "tier0_pending")
+        ids = {v["id"]: v for v in res["variables"]}
+        self.assertIn("ojo", ids)
+        self.assertEqual(ids["ojo"]["type"], "select")
+        self.assertIn("energia_mj", ids)
+        self.assertEqual(ids["energia_mj"]["type"], "number")
+        self.assertIn("cantidad_disparos", ids)
+        self.assertEqual(ids["cantidad_disparos"]["type"], "number")
+        self.assertIn("seguimiento", ids)
+        self.assertEqual(ids["seguimiento"]["type"], "select")
+
+        # Validar que el Markdown renderizado pasa audit_catalogs_md.py con 0 violaciones
+        rendered = ivm.render_md_document(
+            {
+                "id": "proc_yag_test",
+                "catalog": "07_descripcion_procedimiento",
+                "title": "Nota de procedimiento — Capsulotomía láser YAG",
+                "category": "A",
+                "vars": res["variables"],
+                "varsInference": res["varsInference"],
+            },
+            res["body"],
+        )
+        audit = ivm.validate_rendered_markdown(rendered, "proc_yag_test.md", "07_descripcion_procedimiento")
+        self.assertTrue(audit["passed"], f"Violaciones inesperadas: {audit['violations']}")
+
+    def test_tier0_bilateral_od_oi_grid_compatibility(self) -> None:
+        draft = "Presión intraocular por tonometría de aplanación.\nOD: ___ mmHg.\nOI: ___ mmHg."
+        res = ivm.infer_document(
+            body=draft,
+            catalog_id="03_examen_fisico",
+            title="Examen físico — Tonometría",
+            category="A",
+            tier0_only=True,
+        )
+        ids = [v["id"] for v in res["variables"]]
+        self.assertIn("pio_od", ids)
+        self.assertIn("pio_oi", ids)
+        self.assertIn("{{pio_od}} mmHg", res["body"])
+        self.assertIn("{{pio_oi}} mmHg", res["body"])
+
+    def test_medgemma2_structured_output_mock_and_canonical_alignment(self) -> None:
+        fake_slm_response = (
+            "Se realiza facoemulsificación en {{ojo}} con implante de LIO {{lente_intraocular}} de {{poder_lio}} D.",
+            [
+                {"id": "ojo", "label": "Ojo operado", "type": "select", "defaultValue": "Ojo derecho", "options": ["Ojo derecho", "Ojo izquierdo", "Ambos ojos"]},
+                {"id": "lente_intraocular", "label": "Lente intraocular (LIO)", "type": "combobox", "defaultValue": "monofocal asférica plegable de una pieza"},
+                {"id": "poder_lio", "label": "Poder del LIO (D)", "type": "number", "defaultValue": "21.0"},
+                {"id": "variable_no_usada", "label": "Sobrante", "type": "text", "defaultValue": "x"},
+            ],
+        )
+
+        with (
+            mock.patch.object(ivm, "resolve_ollama_url_for_inference", return_value="http://LEGION:11434"),
+            mock.patch.object(ivm, "pick_available_model", return_value="medgemma2-oftalmo:latest"),
+            mock.patch.object(ivm, "infer_with_medgemma2", return_value=fake_slm_response),
+        ):
+            res = ivm.infer_document(
+                body="Se realiza facoemulsificación en ojo derecho con implante de LIO de 21.0 D.",
+                catalog_id="07_descripcion_procedimiento",
+                title="Descripción quirúrgica — Facoemulsificación",
+                category="A",
+            )
+
+        self.assertEqual(res["varsInference"], "medgemma2")
+        self.assertEqual(res["model"], "medgemma2-oftalmo:latest")
+        ids = {v["id"]: v for v in res["variables"]}
+        self.assertEqual(set(ids.keys()), {"ojo", "lente_intraocular", "poder_lio"})
+        # Verificar minúscula inline normalizada
+        self.assertEqual(ids["ojo"]["defaultValue"], "ojo derecho")
+        # Verificar herencia de opciones canónicas en combobox LIO
+        self.assertGreaterEqual(len(ids["lente_intraocular"].get("options") or []), 3)
+
+    def test_category_a_blocks_personal_data_variables(self) -> None:
+        fake_slm_response = (
+            "El paciente {{nombre_paciente}} con documento {{documento_paciente}} autoriza cirugía en {{ojo}}.",
+            [
+                {"id": "nombre_paciente", "label": "Nombre del paciente", "type": "text", "defaultValue": "Juan Pérez"},
+                {"id": "documento_paciente", "label": "Documento", "type": "text", "defaultValue": "123456"},
+                {"id": "ojo", "label": "Lateralidad", "type": "select", "defaultValue": "ojo derecho", "options": ["ojo derecho", "ojo izquierdo", "ambos ojos"]},
+            ],
+        )
+
+        with (
+            mock.patch.object(ivm, "resolve_ollama_url_for_inference", return_value="http://LEGION:11434"),
+            mock.patch.object(ivm, "pick_available_model", return_value="medgemma2-oftalmo:latest"),
+            mock.patch.object(ivm, "infer_with_medgemma2", return_value=fake_slm_response),
+        ):
+            res = ivm.infer_document(
+                body="El paciente autoriza cirugía en ojo derecho.",
+                catalog_id="06_consentimiento_informado",
+                title="Consentimiento informado — Prueba",
+                category="A",
+            )
+
+        ids = [v["id"] for v in res["variables"]]
+        self.assertEqual(ids, ["ojo"])
+        self.assertNotIn("nombre_paciente", res["body"])
+        self.assertNotIn("documento_paciente", res["body"])
+
+        rendered = ivm.render_md_document(
+            {
+                "id": "consentimiento_test",
+                "catalog": "06_consentimiento_informado",
+                "title": "Consentimiento informado — Prueba",
+                "category": "A",
+                "vars": res["variables"],
+                "varsInference": res["varsInference"],
+            },
+            res["body"],
+        )
+        audit = ivm.validate_rendered_markdown(rendered, "consentimiento_test.md", "06_consentimiento_informado")
+        self.assertTrue(audit["passed"], f"Violaciones inesperadas: {audit['violations']}")
+
+    def test_infer_file_preserves_metadata_and_refines_pending(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cat_dir = Path(tmpdir) / "05_analisis_diagnostico"
+            cat_dir.mkdir(parents=True, exist_ok=True)
+            md_file = cat_dir / "dx_prueba.md"
+            md_file.write_text(
+                "---\n"
+                "id: dx_prueba\n"
+                "catalog: 05_analisis_diagnostico\n"
+                'title: "Diagnóstico — Prueba clínica"\n'
+                "category: A\n"
+                'group: "Cristalino"\n'
+                "vars: []\n"
+                "siteSection: consulta_patologia\n"
+                "source: google_sites\n"
+                "varsInference: auto\n"
+                "---\n"
+                "Impresión diagnóstica: H250 Catarata evolutiva en ojo derecho. Control en 6 meses.\n",
+                encoding="utf-8",
+            )
+
+            # Paso 1: sin LEGION -> fallback Tier 0 + tier0_pending
+            info1 = ivm.infer_file(md_file, tier0_only=True, dry_run=False, auto_confirm=True)
+            self.assertTrue(info1["updated"])
+            self.assertTrue(info1["audit_passed"])
+            self.assertEqual(info1["varsInference"], "tier0_pending")
+
+            meta1, _body1, err1 = parse_frontmatter(md_file.read_text(encoding="utf-8"), md_file.name)
+            self.assertEqual(err1, [])
+            self.assertEqual(meta1.get("siteSection"), "consulta_patologia")
+            self.assertEqual(meta1.get("source"), "google_sites")
+            self.assertEqual(meta1.get("group"), "Cristalino")
+            self.assertEqual(meta1.get("varsInference"), "tier0_pending")
+
+            # Paso 2: llega LEGION -> refina a medgemma2 preservando metadatos
+            fake_refined = (
+                "Impresión diagnóstica: H250 Catarata evolutiva en {{ojo}}. Control en {{seguimiento}}.",
+                [
+                    {"id": "ojo", "label": "Lateralidad", "type": "select", "defaultValue": "ojo derecho", "options": ["ojo derecho", "ojo izquierdo", "ambos ojos"]},
+                    {"id": "seguimiento", "label": "Tiempo de seguimiento", "type": "select", "defaultValue": "6 meses", "options": ["3 meses", "6 meses", "1 año"]},
+                ],
+            )
+            with (
+                mock.patch.object(ivm, "resolve_ollama_url_for_inference", return_value="http://LEGION:11434"),
+                mock.patch.object(ivm, "pick_available_model", return_value="medgemma2-oftalmo:latest"),
+                mock.patch.object(ivm, "infer_with_medgemma2", return_value=fake_refined),
+            ):
+                info2 = ivm.infer_file(md_file, dry_run=False, auto_confirm=True)
+
+            self.assertTrue(info2["updated"])
+            self.assertTrue(info2["audit_passed"])
+            self.assertEqual(info2["varsInference"], "medgemma2")
+            meta2, _body2, _err2 = parse_frontmatter(md_file.read_text(encoding="utf-8"), md_file.name)
+            self.assertEqual(meta2.get("siteSection"), "consulta_patologia")
+            self.assertEqual(meta2.get("varsInference"), "medgemma2")
+
+
+if __name__ == "__main__":
+    unittest.main()

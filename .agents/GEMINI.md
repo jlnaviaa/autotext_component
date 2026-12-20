@@ -53,3 +53,12 @@
     1. Se sincronizaron los 14 catálogos `.md` (`89` ficheros) y el índice automático `CATALOGS_INDEX.md` dentro del propio Workspace nativo de OpenClaw (`/volume1/Desarrollo/Agent/OpenClaw/catalogs/`), actualizando `AGENTS.md`, `TEMPLATE_AGENT.md` y `OPENCLAW_PROMPT_CURADOR.md` para operar solo con `read`/`write`/`edit` (**0 comandos `exec`**, eliminando de raíz los bloqueos `/approve`).
     2. Se conectó `--sync-from-openclaw` en `build_modular.py` (`predev` y `prebuild` en `app/package.json`) para auditar y sincronizar automáticamente los `.md` editados por OpenClaw hacia `Proyectos\Autotext` y `C:\Desarrollo\Autotext-v14`.
     3. Se habilitó **scroll vertical permanente** en `ActiveVariablesPane.module.css` (`overflow-y: scroll`, `scrollbar-gutter: stable`, `.card { flex-shrink: 0; overflow: visible; }`) y `App.module.css` (`minmax(0, 1fr)`).
+
+
+### [2026-12-20] - Inferencia Automática de Variables con MedGemma 2 (Sin CRUD Manual) + Fallback Heurístico Tier 0
+- **Conversación**: [52f32e45](conversation://52f32e45-d539-4fc2-b26e-b18fecbab9d7)
+- **Decisiones**:
+  - Se descartó implementar un CRUD manual de variables en la UI React (`C4`), manteniendo la PWA de `autotext_component` 100 % estática y offline en GitHub Pages.
+  - Se creó `scripts/build_canonical_vars.py` para generar el diccionario canónico `templates/variables_canonical.json` en modo solo-lectura sobre los 14 catálogos existentes (sin alterar las 100 fichas activas).
+  - Se creó `infer_vars_medgemma2.py` (CLI + librería compartida con `MedText_Audit/medtext_agent.py`): usa Ollama *Structured Outputs* (`format: JSON Schema`) con `medgemma2-oftalmo` en `LEGION :11434` y fallback heurístico Tier 0 (`varsInference: tier0_pending` + `--refine-pending`) cuando se trabaja desde `HP-ENVY` con `LEGION` apagado, protegido por 5 puertas deterministas (Categoría A, 1:1 `vars:` ↔ `{{var}}`, minúscula inline, "Tipo oración" + siglas médicas).
+  - Se integró la inferencia automática en `build_modular.py --sync-from-openclaw`, el seguimiento de cola `pending_medgemma2_count` en `audit_catalogs_md.py` y `watch_openclaw_supervisor.py` (corregido para monitorear LEGION de forma remota desde HP-ENVY), y se documentó el flujo Zero-Exec en `OPENCLAW_PROMPT_AUTOR.md` y `Agent/OpenClaw/TEMPLATE_AGENT.md`.

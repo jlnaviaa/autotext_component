@@ -618,13 +618,49 @@ def sync_from_openclaw_workspace() -> int:
     generate_openclaw_index(oc_ws)
     nas_autotext_cat = oc_ws.parent.parent / "Proyectos" / "Autotext" / "templates" / "catalogs"
     synced_count = 0
+    inferred_count = 0
     blocked_count = 0
+
+    infer_file_fn = None
+    try:
+        from infer_vars_medgemma2 import infer_file as _infer_file_fn
+
+        infer_file_fn = _infer_file_fn
+    except Exception:
+        infer_file_fn = None
 
     for md_src in sorted((oc_ws / "catalogs").rglob("*.md")):
         if md_src.name.startswith("_"):
             continue
-        res = audit_file(md_src, base_dir=oc_ws)
         rel_sub = md_src.relative_to(oc_ws / "catalogs")
+        local_mirror = CATALOGS_V14_DIR / rel_sub
+        is_new_or_modified = (not local_mirror.exists()) or (local_mirror.read_bytes() != md_src.read_bytes())
+
+        if is_new_or_modified and infer_file_fn is not None:
+            raw_src = md_src.read_text(encoding="utf-8", errors="replace")
+            try:
+                src_meta, src_body = parse_md_document(md_src)
+                inf_flag = str(src_meta.get("varsInference") or "").strip().lower()
+                declared_ids = {
+                    str(v["id"]) for v in (src_meta.get("vars") or []) if isinstance(v, dict) and v.get("id")
+                }
+                used_ids = set(VAR_TOKEN_RE.findall(src_body))
+                has_undeclared = bool(used_ids - declared_ids)
+                has_raw_gaps = bool(re.search(r"_{3,}|\[ojo\]|\[lio\]|\[lente", src_body, re.IGNORECASE))
+                needs_inference = (inf_flag == "auto") or has_undeclared or (not declared_ids and has_raw_gaps)
+            except Exception:
+                needs_inference = "varsInference: auto" in raw_src
+
+            if needs_inference:
+                inf_res = infer_file_fn(md_src, dry_run=False, auto_confirm=True)
+                if inf_res.get("updated"):
+                    inferred_count += 1
+                    print(
+                        f"[AUTO-INFER] {rel_sub} -> {inf_res.get('varsInference')} "
+                        f"({inf_res.get('variables_count', 0)} vars)"
+                    )
+
+        res = audit_file(md_src, base_dir=oc_ws)
         if not res["passed"]:
             blocked_count += 1
             print(f"[SUPERVISOR BLOCK] {rel_sub}: {len(res['violations'])} hallazgo(s) pendientes de corrección.")
@@ -643,6 +679,7 @@ def sync_from_openclaw_workspace() -> int:
 
     print(
         f"[OPENCLAW SYNC] Sincronizados: {synced_count} cambios nuevos | "
+        f"Variables inferidas: {inferred_count} | "
         f"Bloqueados por supervisor: {blocked_count}"
     )
     return 0

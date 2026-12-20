@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T16:05:44",
+  "scannedFiles": 100,
+  "uniqueVariables": 102,
+  "priorityPromptSummary": [
+    {
+      "id": "ojo",
+      "label": "Lateralidad",
+      "type": "select",
+      "defaultValue": "ojo derecho",
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    {
+      "id": "ojo_intervenido",
+      "label": "Ojo",
+      "type": "select",
+      "defaultValue": "ojo derecho",
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    {
+      "id": "lateralidad",
+      "label": "Lateralidad",
+      "type": "select",
+      "defaultValue": "ambos ojos",
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    {
+      "id": "conducta",
+      "label": "Conducta clínica",
+      "type": "select",
+      "defaultValue": "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+      "options": [
+        "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+        "se indica corrección quirúrgica de entropión mediante resección de fascia capsulopalpebral",
+        "se solicita valoración y manejo integral por oculoplastia",
+        "se indica corrección quirúrgica mediante fortalecimiento horizontal con bandeleta tarsal",
+        "se indica manejo médico conservador y protección frente a factores ambientales",
+        "se indica resección quirúrgica de pterigión con autoinjerto conjuntival"
+      ]
+    },
+    {
+      "id": "exc_od",
+      "label": "Excavación OD",
+      "type": "text",
+      "defaultValue": "0.2"
+    },
+    {
+      "id": "exc_oi",
+      "label": "Excavación OI",
+      "type": "text",
+      "defaultValue": "0.2"
+    },
+    {
+      "id": "poder_lio",
+      "label": "Poder y constante A",
+      "type": "text",
+      "defaultValue": "+21.0 D"
+    },
+    {
+      "id": "anestesia",
+      "label": "Tipo de anestesia",
+      "type": "select",
+      "defaultValue": "anestesia general",
+      "options": [
+        "anestesia general",
+        "anestesia regional"
+      ]
+    },
+    {
+      "id": "cantidad",
+      "label": "Cantidad",
+      "type": "number",
+      "defaultValue": "1",
+      "options": [
+        "un (1) frasco / tubo",
+        "dos (2) frascos / tubos"
+      ]
+    },
+    {
+      "id": "cris_od",
+      "label": "Cristalino OD",
+      "type": "text",
+      "defaultValue": "Cristalino claro en posición anatómica."
+    },
+    {
+      "id": "cris_oi",
+      "label": "Cristalino OI",
+      "type": "text",
+      "defaultValue": "Cristalino claro en posición anatómica."
+    },
+    {
+      "id": "ext_od",
+      "label": "Examen externo OD",
+      "type": "text",
+      "defaultValue": "Sin alteraciones."
+    },
+    {
+      "id": "ext_oi",
+      "label": "Examen externo OI",
+      "type": "text",
+      "defaultValue": "Sin alteraciones."
+    },
+    {
+      "id": "frecuencia",
+      "label": "Cada",
+      "type": "number",
+      "defaultValue": "6",
+      "options": [
+        "una vez al día en la noche",
+        "dos veces al día (mañana y noche)",
+        "dos o tres veces a la semana"
+      ]
+    },
+    {
+      "id": "lente_intraocular",
+      "label": "LIO implantado (editable)",
+      "type": "combobox",
+      "defaultValue": "monofocal asférica plegable de una pieza",
+      "options": [
+        "monofocal asférica plegable de una pieza",
+        "monofocal tórica plegable",
+        "de rango extendido (EDOF)",
+        "de rango extendido (EDOF) tórica",
+        "trifocal difractiva",
+        "trifocal tórica"
+      ]
+    },
+    {
+      "id": "acompanante_estado",
+      "label": "Condición de ingreso",
+      "type": "select",
+      "defaultValue": "ingresa por sus propios medios, alerta y orientado",
+      "options": [
+        "ingresa por sus propios medios, alerta y orientado",
+        "ingresa en compañía de familiar responsable",
+        "ingresa en silla de ruedas con acompañante"
+      ]
+    },
+    {
+      "id": "alergicos",
+      "label": "Alérgicos",
+      "type": "text",
+      "defaultValue": "Niega."
+    },
+    {
+      "id": "anestesia_faco",
+      "label": "Anestesia",
+      "type": "combobox",
+      "defaultValue": "tópica más sedoanalgesia intravenosa",
+      "options": [
+        "tópica más sedoanalgesia intravenosa",
+        "bloqueo subtenoniano más sedación",
+        "bloqueo peribulbar"
+      ]
+    },
+    {
+      "id": "ant_cx",
+      "label": "Quirúrgicos",
+      "type": "text",
+      "defaultValue": "Niega."
+    },
+    {
+      "id": "av_control",
+      "label": "AV de control",
+      "type": "text",
+      "defaultValue": "20/25"
+    },
+    {
+      "id": "av_posop",
+      "label": "Agudeza visual",
+      "type": "text",
+      "defaultValue": "20/25"
+    },
+    {
+      "id": "avcc_od",
+      "label": "AVCC OD",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "avcc_oi",
+      "label": "AVCC OI",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "avsc_od",
+      "label": "AVSC OD",
+      "type": "text",
+      "defaultValue": "20/20"
+    },
+    {
+      "id": "avsc_oi",
+      "label": "AVSC OI",
+      "type": "text",
+      "defaultValue": "20/20"
+    }
+  ],
+  "variables": {
+    "ojo": {
+      "id": "ojo",
+      "label": "Lateralidad",
+      "type": "select",
+      "defaultValue": "ojo derecho",
+      "usageCount": 25,
+      "catalogs": [
+        "03_examen_fisico",
+        "05_analisis_diagnostico",
+        "06_consentimiento_informado",
+        "07_descripcion_procedimiento",
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    "ojo_intervenido": {
+      "id": "ojo_intervenido",
+      "label": "Ojo",
+      "type": "select",
+      "defaultValue": "ojo derecho",
+      "usageCount": 22,
+      "catalogs": [
+        "06_consentimiento_informado",
+        "07_descripcion_procedimiento",
+        "08_formulacion_medica",
+        "10_recomendaciones_previas",
+        "11_recomendaciones_posteriores"
+      ],
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    "lateralidad": {
+      "id": "lateralidad",
+      "label": "Lateralidad",
+      "type": "select",
+      "defaultValue": "ambos ojos",
+      "usageCount": 17,
+      "catalogs": [
+        "04_paraclinicos",
+        "05_analisis_diagnostico",
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    "conducta": {
+      "id": "conducta",
+      "label": "Conducta clínica",
+      "type": "select",
+      "defaultValue": "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+      "usageCount": 3,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+        "se indica corrección quirúrgica de entropión mediante resección de fascia capsulopalpebral",
+        "se solicita valoración y manejo integral por oculoplastia",
+        "se indica corrección quirúrgica mediante fortalecimiento horizontal con bandeleta tarsal",
+        "se indica manejo médico conservador y protección frente a factores ambientales",
+        "se indica resección quirúrgica de pterigión con autoinjerto conjuntival"
+      ]
+    },
+    "exc_od": {
+      "id": "exc_od",
+      "label": "Excavación OD",
+      "type": "text",
+      "defaultValue": "0.2",
+      "usageCount": 3,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "exc_oi": {
+      "id": "exc_oi",
+      "label": "Excavación OI",
+      "type": "text",
+      "defaultValue": "0.2",
+      "usageCount": 3,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "poder_lio": {
+      "id": "poder_lio",
+      "label": "Poder y constante A",
+      "type": "text",
+      "defaultValue": "+21.0 D",
+      "usageCount": 3,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "anestesia": {
+      "id": "anestesia",
+      "label": "Tipo de anestesia",
+      "type": "select",
+      "defaultValue": "anestesia general",
+      "usageCount": 2,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "anestesia general",
+        "anestesia regional"
+      ]
+    },
+    "cantidad": {
+      "id": "cantidad",
+      "label": "Cantidad",
+      "type": "number",
+      "defaultValue": "1",
+      "usageCount": 2,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "un (1) frasco / tubo",
+        "dos (2) frascos / tubos"
+      ]
+    },
+    "cris_od": {
+      "id": "cris_od",
+      "label": "Cristalino OD",
+      "type": "text",
+      "defaultValue": "Cristalino claro en posición anatómica.",
+      "usageCount": 2,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "cris_oi": {
+      "id": "cris_oi",
+      "label": "Cristalino OI",
+      "type": "text",
+      "defaultValue": "Cristalino claro en posición anatómica.",
+      "usageCount": 2,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "ext_od": {
+      "id": "ext_od",
+      "label": "Examen externo OD",
+      "type": "text",
+      "defaultValue": "Sin alteraciones.",
+      "usageCount": 2,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "ext_oi": {
+      "id": "ext_oi",
+      "label": "Examen externo OI",
+      "type": "text",
+      "defaultValue": "Sin alteraciones.",
+      "usageCount": 2,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "frecuencia": {
+      "id": "frecuencia",
+      "label": "Cada",
+      "type": "number",
+      "defaultValue": "6",
+      "usageCount": 2,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "una vez al día en la noche",
+        "dos veces al día (mañana y noche)",
+        "dos o tres veces a la semana"
+      ]
+    },
+    "lente_intraocular": {
+      "id": "lente_intraocular",
+      "label": "LIO implantado (editable)",
+      "type": "combobox",
+      "defaultValue": "monofocal asférica plegable de una pieza",
+      "usageCount": 2,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "monofocal asférica plegable de una pieza",
+        "monofocal tórica plegable",
+        "de rango extendido (EDOF)",
+        "de rango extendido (EDOF) tórica",
+        "trifocal difractiva",
+        "trifocal tórica",
+        "acrílica de tres piezas en surco ciliar",
+        "rígida de PMMA de tres piezas"
+      ]
+    },
+    "acompanante_estado": {
+      "id": "acompanante_estado",
+      "label": "Condición de ingreso",
+      "type": "select",
+      "defaultValue": "ingresa por sus propios medios, alerta y orientado",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "options": [
+        "ingresa por sus propios medios, alerta y orientado",
+        "ingresa en compañía de familiar responsable",
+        "ingresa en silla de ruedas con acompañante"
+      ]
+    },
+    "alergicos": {
+      "id": "alergicos",
+      "label": "Alérgicos",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "anestesia_faco": {
+      "id": "anestesia_faco",
+      "label": "Anestesia",
+      "type": "combobox",
+      "defaultValue": "tópica más sedoanalgesia intravenosa",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "tópica más sedoanalgesia intravenosa",
+        "bloqueo subtenoniano más sedación",
+        "bloqueo peribulbar"
+      ]
+    },
+    "ant_cx": {
+      "id": "ant_cx",
+      "label": "Quirúrgicos",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "av_control": {
+      "id": "av_control",
+      "label": "AV de control",
+      "type": "text",
+      "defaultValue": "20/25",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "av_posop": {
+      "id": "av_posop",
+      "label": "Agudeza visual",
+      "type": "text",
+      "defaultValue": "20/25",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ]
+    },
+    "avcc_od": {
+      "id": "avcc_od",
+      "label": "AVCC OD",
+      "type": "text",
+      "defaultValue": "20/20",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "avcc_oi": {
+      "id": "avcc_oi",
+      "label": "AVCC OI",
+      "type": "text",
+      "defaultValue": "20/20",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "avsc_od": {
+      "id": "avsc_od",
+      "label": "AVSC OD",
+      "type": "text",
+      "defaultValue": "20/20",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "avsc_oi": {
+      "id": "avsc_oi",
+      "label": "AVSC OI",
+      "type": "text",
+      "defaultValue": "20/20",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "canal_urgencia_particular": {
+      "id": "canal_urgencia_particular",
+      "label": "Canal de contacto prioritario",
+      "type": "text",
+      "defaultValue": "WhatsApp 316-4499355 o servicio de urgencias oftalmológicas",
+      "usageCount": 1,
+      "catalogs": [
+        "12_signos_alarma"
+      ]
+    },
+    "compromiso": {
+      "id": "compromiso",
+      "label": "Compromiso del eje visual",
+      "type": "select",
+      "defaultValue": "sin compromiso del eje visual, por lo cual no se indica corrección quirúrgica",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "sin compromiso del eje visual, por lo cual no se indica corrección quirúrgica",
+        "severa con compromiso del eje visual, por lo cual se indica blefaroplastia funcional superior"
+      ]
+    },
+    "concentracion": {
+      "id": "concentracion",
+      "label": "Concentración",
+      "type": "combobox",
+      "defaultValue": "0.4 %",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "0.4 %",
+        "0.5 %",
+        "1 %",
+        "0.1 %",
+        "0.005 %"
+      ]
+    },
+    "constante_a": {
+      "id": "constante_a",
+      "label": "Constante A del LIO",
+      "type": "text",
+      "defaultValue": "118.4",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "control_fecha_texto": {
+      "id": "control_fecha_texto",
+      "label": "Fecha y hora o lapso de control",
+      "type": "combobox",
+      "defaultValue": "24 horas posteriores al procedimiento",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ],
+      "options": [
+        "24 horas posteriores al procedimiento",
+        "7 días por consulta externa",
+        "1 mes con exámenes solicitados",
+        "3 meses para control de seguimiento",
+        "6 meses por consulta externa"
+      ]
+    },
+    "control_oft": {
+      "id": "control_oft",
+      "label": "Valoración por oftalmología",
+      "type": "select",
+      "defaultValue": "2 meses",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "1 mes",
+        "2 meses",
+        "3 meses"
+      ]
+    },
+    "control_optometria": {
+      "id": "control_optometria",
+      "label": "Valoración por optometría",
+      "type": "select",
+      "defaultValue": "3 meses",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "1 mes",
+        "2 meses",
+        "3 meses"
+      ]
+    },
+    "cuchillete": {
+      "id": "cuchillete",
+      "label": "Incisión principal (mm)",
+      "type": "select",
+      "defaultValue": "2.75 mm",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "2.2 mm",
+        "2.4 mm",
+        "2.75 mm"
+      ]
+    },
+    "dias_incapacidad": {
+      "id": "dias_incapacidad",
+      "label": "Días de incapacidad",
+      "type": "combobox",
+      "defaultValue": "cinco (5) días",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ],
+      "options": [
+        "tres (3) días",
+        "cinco (5) días",
+        "siete (7) días",
+        "diez (10) días",
+        "quince (15) días",
+        "no requiere incapacidad laboral (régimen subsidiado / beneficiario)"
+      ]
+    },
+    "disparos": {
+      "id": "disparos",
+      "label": "Cantidad de disparos",
+      "type": "text",
+      "defaultValue": "24",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "documento_paciente": {
+      "id": "documento_paciente",
+      "label": "Documento de identidad",
+      "type": "text",
+      "defaultValue": "",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "placeholder": "CC / TI / CE / RC"
+    },
+    "dosis": {
+      "id": "dosis",
+      "label": "Dosis",
+      "type": "text",
+      "defaultValue": "Aplicar 1 gota",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ]
+    },
+    "duracion": {
+      "id": "duracion",
+      "label": "Duración",
+      "type": "combobox",
+      "defaultValue": "durante 3 meses",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "durante 7 días",
+        "durante 15 días",
+        "durante 1 mes",
+        "durante 3 meses"
+      ]
+    },
+    "energia_laser": {
+      "id": "energia_laser",
+      "label": "Energía por pulso",
+      "type": "text",
+      "defaultValue": "1.6 mJ",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "entidad_aseguradora": {
+      "id": "entidad_aseguradora",
+      "label": "Entidad o convenio",
+      "type": "combobox",
+      "defaultValue": "consulta particular",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "options": [
+        "consulta particular",
+        "EPS régimen contributivo",
+        "EPS régimen subsidiado",
+        "medicina prepagada",
+        "póliza de salud"
+      ]
+    },
+    "especialidad_destino": {
+      "id": "especialidad_destino",
+      "label": "Especialidad destino",
+      "type": "combobox",
+      "defaultValue": "supraespecialidad de retina y vítreo",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ],
+      "options": [
+        "supraespecialidad de retina y vítreo",
+        "supraespecialidad de glaucoma",
+        "supraespecialidad de córnea y segmento anterior",
+        "supraespecialidad de oculoplástica y órbita",
+        "oftalmología pediátrica y estrabismo",
+        "optometría clínica y refracción final",
+        "rehabilitación visual y baja visión",
+        "medicina interna / anestesiología prequirúrgica"
+      ]
+    },
+    "estado_rd": {
+      "id": "estado_rd",
+      "label": "Hallazgo clínico",
+      "type": "select",
+      "defaultValue": "tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año",
+        "retinopatía diabética activa; se solicita angiografía de ambos ojos y valoración y manejo integral de carácter prioritario por retinología"
+      ]
+    },
+    "estrategia_cv": {
+      "id": "estrategia_cv",
+      "label": "Estrategia campimétrica",
+      "type": "combobox",
+      "defaultValue": "umbral blanco-blanco 24-2 SITA Standard",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "umbral blanco-blanco 24-2 SITA Standard",
+        "umbral central 10-2 SITA Standard",
+        "umbral 30-2 SITA Fast",
+        "campo visual cinético / baja visión"
+      ]
+    },
+    "estudio_corneal": {
+      "id": "estudio_corneal",
+      "label": "Estudio corneal",
+      "type": "select",
+      "defaultValue": "tomografía corneal de Scheimpflug (Pentacam) y microscopía especular (recuento endotelial)",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "tomografía corneal de Scheimpflug (Pentacam) y microscopía especular (recuento endotelial)",
+        "microscopía especular para recuento de células endoteliales",
+        "topografía corneal computarizada y paquimetría ultrasónica"
+      ]
+    },
+    "estudios_preqx": {
+      "id": "estudios_preqx",
+      "label": "Estudios solicitados",
+      "type": "combobox",
+      "defaultValue": "hemograma completo, glicemia en ayunas, creatinina, tiempos de coagulación (PT/INR), EKG y valoración preanestésica",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "hemograma completo, glicemia en ayunas, creatinina, tiempos de coagulación (PT/INR), EKG y valoración preanestésica",
+        "ecografía ocular modo B por opacidad de medios",
+        "HbA1c, perfil renal y concepto de medicina interna para cirugía ocular"
+      ]
+    },
+    "etiologia": {
+      "id": "etiologia",
+      "label": "Sospecha etiológica",
+      "type": "select",
+      "defaultValue": "secundaria a retinopatía diabética proliferativa",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "secundaria a retinopatía diabética proliferativa",
+        "secundaria a desgarro retiniano o desprendimiento de vítreo posterior",
+        "de etiología por definir"
+      ]
+    },
+    "examen_revisado": {
+      "id": "examen_revisado",
+      "label": "Estudio evaluado",
+      "type": "combobox",
+      "defaultValue": "biometría óptica interferométrica",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "biometría óptica interferométrica",
+        "OCT de nervio óptico (RNFL) y células ganglionares",
+        "OCT macular",
+        "campo visual computarizado 24-2",
+        "microscopía especular endotelial",
+        "tomografía corneal Pentacam"
+      ]
+    },
+    "familiares": {
+      "id": "familiares",
+      "label": "Familiares",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "fecha_atencion": {
+      "id": "fecha_atencion",
+      "label": "Fecha de atención",
+      "type": "date",
+      "defaultValue": "",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ]
+    },
+    "fijacion_injerto": {
+      "id": "fijacion_injerto",
+      "label": "Fijación del injerto",
+      "type": "combobox",
+      "defaultValue": "puntos separados de nylon 10-0",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "puntos separados de nylon 10-0",
+        "adhesivo tisular de fibrina",
+        "sutura continua de poliglactina 8-0"
+      ]
+    },
+    "forma_farmaceutica": {
+      "id": "forma_farmaceutica",
+      "label": "Forma",
+      "type": "select",
+      "defaultValue": "solución oftálmica",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "solución oftálmica",
+        "suspensión oftálmica",
+        "gel oftálmico",
+        "ungüento oftálmico",
+        "tableta"
+      ]
+    },
+    "formula_biometria": {
+      "id": "formula_biometria",
+      "label": "Fórmula / meta refractiva",
+      "type": "combobox",
+      "defaultValue": "Barrett Universal II con meta de emetropía",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "Barrett Universal II con meta de emetropía",
+        "Barrett Toric Calculator con queratometría total",
+        "SRK/T y Haigis comparadas",
+        "Barrett True-K poscirugía refractiva"
+      ]
+    },
+    "frascos_glaucoma": {
+      "id": "frascos_glaucoma",
+      "label": "Cantidad de frascos",
+      "type": "number",
+      "defaultValue": "3",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ]
+    },
+    "hallazgo": {
+      "id": "hallazgo",
+      "label": "Estado retiniano",
+      "type": "select",
+      "defaultValue": "sin signos de retinopatía hipertensiva en el examen actual",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "sin signos de retinopatía hipertensiva en el examen actual",
+        "con cambios microvasculares leves compatibles con retinopatía hipertensiva"
+      ]
+    },
+    "hallazgo_segmento": {
+      "id": "hallazgo_segmento",
+      "label": "Hallazgo principal en biomicroscopía",
+      "type": "select",
+      "defaultValue": "LIO en cámara posterior centrado, sin células en cámara anterior",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ],
+      "options": [
+        "LIO en cámara posterior centrado, sin células en cámara anterior",
+        "injerto conjuntival adherido y lecho donante normal",
+        "ampolla filtrante formada, cámara anterior amplia y limpia"
+      ]
+    },
+    "hallazgos_paraclinico": {
+      "id": "hallazgos_paraclinico",
+      "label": "Interpretación clínica",
+      "type": "textarea",
+      "defaultValue": "Buena confiabilidad técnica; parámetros biométricos consistentes entre ambos ojos sin alertas ectásicas.",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ]
+    },
+    "hipotensor_ocular": {
+      "id": "hipotensor_ocular",
+      "label": "Hipotensor ocular",
+      "type": "combobox",
+      "defaultValue": "Latanoprost 0.005 % solución oftálmica (1 gota cada 24 horas a las 21:00)",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "Latanoprost 0.005 % solución oftálmica (1 gota cada 24 horas a las 21:00)",
+        "Timolol 0.5 % solución oftálmica (1 gota cada 12 horas a las 8:00 y 20:00)",
+        "Dorzolamida 2 % + timolol 0.5 % solución oftálmica (1 gota cada 12 horas)",
+        "Brimonidina 0.2 % solución oftálmica (1 gota cada 12 horas)",
+        "Brinzolamida 1 % + timolol 0.5 % suspensión oftálmica (1 gota cada 12 horas)"
+      ]
+    },
+    "lio": {
+      "id": "lio",
+      "label": "LIO implantado",
+      "type": "combobox",
+      "defaultValue": "plegable monofocal de una pieza",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "plegable monofocal de una pieza",
+        "plegable monofocal asférico",
+        "plegable tórico",
+        "plegable de rango extendido EDOF",
+        "plegable trifocal"
+      ]
+    },
+    "lio_recomendado": {
+      "id": "lio_recomendado",
+      "label": "LIO recomendado",
+      "type": "combobox",
+      "defaultValue": "con filtros (visión lejana)",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "con filtros (visión lejana)",
+        "de visión o rango extendido EDOF (visión lejana e intermedia)",
+        "multifocal (visión lejos y cerca)",
+        "trifocal (visión lejos, intermedia y cerca)",
+        "tórico para corrección de astigmatismo"
+      ]
+    },
+    "lubricante_elegido": {
+      "id": "lubricante_elegido",
+      "label": "Lubricante ocular",
+      "type": "combobox",
+      "defaultValue": "Hialuronato de sodio 0.4 % solución oftálmica libre de conservantes",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "Hialuronato de sodio 0.4 % solución oftálmica libre de conservantes",
+        "Carboximetilcelulosa 0.5 % solución oftálmica",
+        "Carboximetilcelulosa 1 % gel oftálmico",
+        "Carboximetilcelulosa 0.5 % + glicerina 0.9 % solución oftálmica",
+        "Trehalosa 3 % + hialuronato de sodio 0.15 % solución oftálmica"
+      ]
+    },
+    "medicamentos_uso": {
+      "id": "medicamentos_uso",
+      "label": "Medicamentos en uso",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "mm_retro_rl": {
+      "id": "mm_retro_rl",
+      "label": "Retroinserción recto lateral (mm)",
+      "type": "text",
+      "defaultValue": "7.0",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "mm_retro_rm": {
+      "id": "mm_retro_rm",
+      "label": "Retroinserción recto medio (mm)",
+      "type": "text",
+      "defaultValue": "5.0",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "modalidad": {
+      "id": "modalidad",
+      "label": "Tipo de blefaroplastia",
+      "type": "select",
+      "defaultValue": "superior bilateral",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "superior bilateral",
+        "inferior bilateral",
+        "superior e inferior bilateral"
+      ]
+    },
+    "modalidad_laser": {
+      "id": "modalidad_laser",
+      "label": "Procedimiento realizado",
+      "type": "select",
+      "defaultValue": "Capsulotomía posterior con láser YAG",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "Capsulotomía posterior con láser YAG",
+        "Iridotomía periférica con láser YAG",
+        "Iridoplastia periférica con láser"
+      ]
+    },
+    "motivo_remision": {
+      "id": "motivo_remision",
+      "label": "Resumen y objetivo clínico",
+      "type": "textarea",
+      "defaultValue": "Se remite con hallazgos descritos e imágenes diagnósticas para concepto especializado y definición de conducta integral.",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ]
+    },
+    "nombre_medicamento": {
+      "id": "nombre_medicamento",
+      "label": "Medicamento",
+      "type": "combobox",
+      "defaultValue": "Hialuronato de sodio",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "Hialuronato de sodio",
+        "Carboximetilcelulosa",
+        "Moxifloxacino",
+        "Prednisolona",
+        "Nepafenaco",
+        "Timolol",
+        "Latanoprost"
+      ]
+    },
+    "nombre_paciente": {
+      "id": "nombre_paciente",
+      "label": "Nombre del paciente",
+      "type": "text",
+      "defaultValue": "",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "placeholder": "Nombre y apellidos"
+    },
+    "nota_pio": {
+      "id": "nota_pio",
+      "label": "Registro de PIO",
+      "type": "select",
+      "defaultValue": "No se toma PIO por posoperatorio mediato.",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ],
+      "options": [
+        "No se toma PIO por posoperatorio mediato.",
+        "PIO normal a la tonometría de control."
+      ]
+    },
+    "nota_uso": {
+      "id": "nota_uso",
+      "label": "Nota",
+      "type": "text",
+      "defaultValue": "Espaciar 10 minutos si coinciden colirios.",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ]
+    },
+    "numero_disparos": {
+      "id": "numero_disparos",
+      "label": "Número de disparos",
+      "type": "text",
+      "defaultValue": "18 disparos",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "oculares": {
+      "id": "oculares",
+      "label": "Oculares",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "parpado_comprometido": {
+      "id": "parpado_comprometido",
+      "label": "Párpado",
+      "type": "select",
+      "defaultValue": "párpado superior",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "párpado superior",
+        "párpado inferior",
+        "párpado superior e inferior"
+      ]
+    },
+    "paso_rl": {
+      "id": "paso_rl",
+      "label": "Resección de recto lateral (si unilateral)",
+      "type": "select",
+      "defaultValue": "Sin intervención sobre recto lateral (cirugía simétrica bilateral).",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "Sin intervención sobre recto lateral (cirugía simétrica bilateral).",
+        "Peritomía temporal, reparo de recto lateral con Vicryl 6-0, resección y reinserción a su inserción original."
+      ]
+    },
+    "paso_rm": {
+      "id": "paso_rm",
+      "label": "Resección de recto medio (si unilateral)",
+      "type": "select",
+      "defaultValue": "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
+        "Peritomía nasal, reparo de recto medio con Vicryl 6-0, resección y reinserción a su inserción original."
+      ]
+    },
+    "pasos_especificos": {
+      "id": "pasos_especificos",
+      "label": "Técnica quirúrgica",
+      "type": "select",
+      "defaultValue": "Infiltración de anestesia local en párpados superiores, incisión cutánea con bisturí n.° 15, resección de piel y músculo redundante, resección de bolsas grasas central y medial, hemostasia con electrocauterio y sutura cutánea intradérmica continua con Prolene 6-0.",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "Infiltración de anestesia local en párpados superiores, incisión cutánea con bisturí n.° 15, resección de piel y músculo redundante, resección de bolsas grasas central y medial, hemostasia con electrocauterio y sutura cutánea intradérmica continua con Prolene 6-0.",
+        "Infiltración de anestesia local en párpados inferiores, abordaje en fondo de saco inferior, resección de bolsas grasas central y medial y hemostasia con electrocauterio.",
+        "Blefaroplastia superior (incisión con bisturí n.° 15, resección de piel/músculo y bolsas grasas, cierre intradérmico con Prolene 6-0) combinada con abordaje inferior (resección de bolsas grasas y hemostasia con electrocauterio)."
+      ]
+    },
+    "patologia": {
+      "id": "patologia",
+      "label": "Procedimiento",
+      "type": "select",
+      "defaultValue": "corrección de entropión palpebral inferior",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "corrección de entropión palpebral inferior",
+        "corrección de ectropión palpebral inferior mediante bandeleta tarsal"
+      ]
+    },
+    "patologicos": {
+      "id": "patologicos",
+      "label": "Patológicos",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "poder_mw": {
+      "id": "poder_mw",
+      "label": "Potencia (mW)",
+      "type": "text",
+      "defaultValue": "300 mW",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "presentacion": {
+      "id": "presentacion",
+      "label": "Presentación",
+      "type": "select",
+      "defaultValue": "frasco gotero",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "frasco gotero",
+        "vial",
+        "tubo",
+        "caja"
+      ]
+    },
+    "prioridad_remision": {
+      "id": "prioridad_remision",
+      "label": "Prioridad",
+      "type": "select",
+      "defaultValue": "prioritaria ambulatoria",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ],
+      "options": [
+        "prioritaria ambulatoria",
+        "programada por consulta externa",
+        "urgente"
+      ]
+    },
+    "proc_laser_consent": {
+      "id": "proc_laser_consent",
+      "label": "Procedimiento láser",
+      "type": "select",
+      "defaultValue": "capsulotomía posterior con láser YAG",
+      "usageCount": 1,
+      "catalogs": [
+        "06_consentimiento_informado"
+      ],
+      "options": [
+        "capsulotomía posterior con láser YAG",
+        "iridotomía periférica con láser YAG",
+        "trabeculoplastia selectiva con láser (SLT)"
+      ]
+    },
+    "producto": {
+      "id": "producto",
+      "label": "Limpiador palpebral",
+      "type": "select",
+      "defaultValue": "Frex-Clean espuma limpiadora palpebral",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "Frex-Clean espuma limpiadora palpebral",
+        "Blephagel gel oftálmico limpiador",
+        "Sprainer espuma limpiadora palpebral"
+      ]
+    },
+    "protocolo_oct": {
+      "id": "protocolo_oct",
+      "label": "Protocolo de OCT",
+      "type": "select",
+      "defaultValue": "nervio óptico (RNFL) y complejo de células ganglionares maculares",
+      "usageCount": 1,
+      "catalogs": [
+        "04_paraclinicos"
+      ],
+      "options": [
+        "nervio óptico (RNFL) y complejo de células ganglionares maculares",
+        "mácula de alta definición (cubo macular y cortes radiales)",
+        "segmento anterior y ángulo camerular",
+        "angiografía por tomografía de coherencia óptica (OCTA) macular"
+      ]
+    },
+    "refraccion_uso": {
+      "id": "refraccion_uso",
+      "label": "Refracción en uso",
+      "type": "text",
+      "defaultValue": "No usa.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "resultado_laser": {
+      "id": "resultado_laser",
+      "label": "Resultado inmediato",
+      "type": "combobox",
+      "defaultValue": "eje visual central libre y transparente sin marcas en el LIO",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "eje visual central libre y transparente sin marcas en el LIO",
+        "iridotomía permeable con paso franco de humor acuoso y pigmento desde cámara posterior",
+        "contracción estromal periférica con ampliación del ángulo camerular"
+      ]
+    },
+    "rx_od": {
+      "id": "rx_od",
+      "label": "Refracción en uso OD",
+      "type": "text",
+      "defaultValue": "No usa",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "rx_oi": {
+      "id": "rx_oi",
+      "label": "Refracción en uso OI",
+      "type": "text",
+      "defaultValue": "No usa",
+      "usageCount": 1,
+      "catalogs": [
+        "03_examen_fisico"
+      ]
+    },
+    "sede_consulta": {
+      "id": "sede_consulta",
+      "label": "Sede de atención",
+      "type": "select",
+      "defaultValue": "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "options": [
+        "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
+        "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca."
+      ]
+    },
+    "sede_control": {
+      "id": "sede_control",
+      "label": "Sede de control",
+      "type": "select",
+      "defaultValue": "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
+      "usageCount": 1,
+      "catalogs": [
+        "13_interconsulta_remision_control"
+      ],
+      "options": [
+        "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
+        "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca."
+      ]
+    },
+    "seguimiento": {
+      "id": "seguimiento",
+      "label": "Tiempo de seguimiento",
+      "type": "select",
+      "defaultValue": "6 meses",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "3 meses",
+        "6 meses",
+        "1 año"
+      ]
+    },
+    "severidad": {
+      "id": "severidad",
+      "label": "Grado y conducta",
+      "type": "select",
+      "defaultValue": "leve a moderada sin compromiso del eje visual; se indica observación clínica sin intervención quirúrgica",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "leve a moderada sin compromiso del eje visual; se indica observación clínica sin intervención quirúrgica",
+        "severa con compromiso del eje visual; se indica corrección quirúrgica mediante resección o reinserción de la aponeurosis del músculo elevador"
+      ]
+    },
+    "suturas": {
+      "id": "suturas",
+      "label": "Conducta de suturas",
+      "type": "select",
+      "defaultValue": "Se retiran suturas sin complicaciones.",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "options": [
+        "Se retiran suturas sin complicaciones.",
+        "Suturas íntegras; se difiere retiro para próximo control.",
+        "Autoinjerto fijado con adhesivo tisular, sin suturas."
+      ]
+    },
+    "tamano_micras": {
+      "id": "tamano_micras",
+      "label": "Tamaño del disparo",
+      "type": "text",
+      "defaultValue": "500 micras",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "tecnica": {
+      "id": "tecnica",
+      "label": "Pasos técnicos",
+      "type": "select",
+      "defaultValue": "Marcación de pliegue palpebral, incisión cutánea, disección hasta fascia capsulopalpebral y lamelas anterior y posterior, resección controlada hasta grasa orbitaria y fijación de retractores al tarso con Vicryl 7-0 en tres puntos separados.",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "Marcación de pliegue palpebral, incisión cutánea, disección hasta fascia capsulopalpebral y lamelas anterior y posterior, resección controlada hasta grasa orbitaria y fijación de retractores al tarso con Vicryl 7-0 en tres puntos separados.",
+        "Cantotomía y cantólisis inferior, diseño de bandeleta tarsal, hemostasia, desepitelización de conjuntiva tarsal, disección roma hasta periostio de reborde orbitario lateral y fijación de bandeleta tarsal al periostio por encima del nivel del canto interno con Vicryl 6-0."
+      ]
+    },
+    "tiempo_mmc": {
+      "id": "tiempo_mmc",
+      "label": "Tiempo de mitomicina C 0.04 %",
+      "type": "select",
+      "defaultValue": "90 segundos",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "60 segundos",
+        "90 segundos",
+        "120 segundos"
+      ]
+    },
+    "tiempo_seg": {
+      "id": "tiempo_seg",
+      "label": "Duración del pulso",
+      "type": "text",
+      "defaultValue": "0.2 segundos",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ]
+    },
+    "tipo_consulta": {
+      "id": "tipo_consulta",
+      "label": "Tipo de atención",
+      "type": "select",
+      "defaultValue": "consulta externa de primera vez",
+      "usageCount": 1,
+      "catalogs": [
+        "01_identificacion"
+      ],
+      "options": [
+        "consulta externa de primera vez",
+        "control de oftalmología",
+        "control posoperatorio",
+        "valoración prioritaria"
+      ]
+    },
+    "tipo_frecuencia": {
+      "id": "tipo_frecuencia",
+      "label": "Unidad",
+      "type": "select",
+      "defaultValue": "horas",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "horas",
+        "día",
+        "días"
+      ]
+    },
+    "toxicos": {
+      "id": "toxicos",
+      "label": "Tóxicos",
+      "type": "text",
+      "defaultValue": "Niega.",
+      "usageCount": 1,
+      "catalogs": [
+        "02_anamnesis_antecedentes"
+      ]
+    },
+    "ubicacion_pterigion": {
+      "id": "ubicacion_pterigion",
+      "label": "Localización",
+      "type": "select",
+      "defaultValue": "nasal",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "options": [
+        "nasal",
+        "temporal",
+        "bipolar nasal y temporal"
+      ]
+    },
+    "via_ojo": {
+      "id": "via_ojo",
+      "label": "Vía / ojo",
+      "type": "select",
+      "defaultValue": "en ambos ojos",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "options": [
+        "en ambos ojos",
+        "en ojo derecho",
+        "en ojo izquierdo",
+        "en ojo operado",
+        "vía oral"
+      ]
+    }
+  }
+}

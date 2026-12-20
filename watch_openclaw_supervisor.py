@@ -28,45 +28,56 @@ ROOT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from audit_catalogs_md import audit_file, generate_openclaw_index, resolve_openclaw_workspace
+from infer_vars_medgemma2 import resolve_ollama_url_for_inference
 
 
 def check_ollama_and_openclaw_activity(nas_ip: str = "192.168.0.21", port: int = 11434) -> dict[str, object]:
-    """Verifica si Ollama (:11434) está en línea y si hay una conexión TCP activa de inferencia desde OpenClaw."""
-    ollama_online = False
+    """Verifica si Ollama (:11434 en LEGION o local) está en línea y si hay inferencia activa desde OpenClaw."""
+    ollama_url = resolve_ollama_url_for_inference()
+    ollama_online = bool(ollama_url)
     loaded_models: list[str] = []
-    try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ps", timeout=2.5) as resp:
-            if resp.status == 200:
-                ollama_online = True
-                data = json.loads(resp.read().decode("utf-8"))
-                loaded_models = [m.get("name", "") for m in data.get("models", [])]
-    except Exception:
-        pass
+    if ollama_url:
+        try:
+            with urllib.request.urlopen(f"{ollama_url}/api/ps", timeout=2.5) as resp:
+                if resp.status == 200:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    loaded_models = [m.get("name", "") for m in data.get("models", [])]
+        except Exception:
+            pass
 
-    # Comprobar conexiones TCP ESTABLISHED al puerto 11434 desde el NAS (192.168.0.21)
+    # Comprobar conexiones TCP ESTABLISHED al puerto 11434 desde el NAS (solo aplica ejecutando en LEGION)
     active_nas_inference = False
-    try:
-        proc = subprocess.run(
-            ["netstat", "-an"],
-            capture_output=True,
-            text=True,
-            encoding="cp850",
-            errors="replace",
-            timeout=4,
-            check=False,
-        )
-        for ln in (proc.stdout or "").splitlines():
-            if f":{port}" in ln and "ESTABLISHED" in ln and nas_ip in ln:
-                active_nas_inference = True
-                break
-    except Exception:
-        pass
+    if ollama_url and ("127.0.0.1" in ollama_url or "localhost" in ollama_url):
+        try:
+            proc = subprocess.run(
+                ["netstat", "-an"],
+                capture_output=True,
+                text=True,
+                encoding="cp850",
+                errors="replace",
+                timeout=4,
+                check=False,
+            )
+            for ln in (proc.stdout or "").splitlines():
+                if f":{port}" in ln and "ESTABLISHED" in ln and nas_ip in ln:
+                    active_nas_inference = True
+                    break
+        except Exception:
+            pass
+
+    if not ollama_online:
+        state_txt = "OFFLINE (LEGION :11434 apagado — modo fallback Tier 0 disponible)"
+    elif active_nas_inference:
+        state_txt = f"WORKING (Inferencia activa desde OpenClaw en {ollama_url})"
+    else:
+        state_txt = f"IDLE (En línea en {ollama_url})"
 
     return {
         "ollama_online": ollama_online,
+        "ollama_url": ollama_url or "",
         "loaded_models": loaded_models,
         "openclaw_busy": active_nas_inference,
-        "state": "WORKING (Inferencia activa desde OpenClaw)" if active_nas_inference else "IDLE (Turno finalizado / En espera)",
+        "state": state_txt,
     }
 
 
@@ -76,6 +87,7 @@ def snapshot_openclaw_vs_baseline(oc_ws: Path, baseline_cat_dir: Path) -> dict[s
 
     diffs: list[dict[str, object]] = []
     failures: list[dict[str, object]] = []
+    pending_medgemma2: list[str] = []
 
     for f in oc_files:
         rel = str(f.relative_to(oc_cat)).replace("\\", "/")
@@ -84,6 +96,8 @@ def snapshot_openclaw_vs_baseline(oc_ws: Path, baseline_cat_dir: Path) -> dict[s
         mtime = datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S")
 
         res = audit_file(f, base_dir=oc_ws)
+        if res.get("vars_inference") in {"tier0_pending", "auto"}:
+            pending_medgemma2.append(rel)
         if not res["passed"]:
             failures.append(res)
 
@@ -116,6 +130,8 @@ def snapshot_openclaw_vs_baseline(oc_ws: Path, baseline_cat_dir: Path) -> dict[s
         "total_files": len(oc_files),
         "modified_count": len(diffs),
         "failed_audit_count": len(failures),
+        "pending_medgemma2_count": len(pending_medgemma2),
+        "pending_medgemma2_files": pending_medgemma2,
         "modified_files": diffs,
         "failures": failures,
     }
@@ -155,6 +171,7 @@ def main() -> int:
     print(f"  - Estado OpenClaw / Ollama : {act['state']}")
     print(f"  - Modelos en VRAM/RAM      : {', '.join(act['loaded_models']) or '(ninguno cargado)'}")
     print(f"  - Ficheros auditados       : {snap['total_files']} (Fallidos: {snap['failed_audit_count']})")
+    print(f"  - Cola MedGemma 2 pendiente: {snap['pending_medgemma2_count']} (ejecutar: python .\\infer_vars_medgemma2.py --refine-pending)")
     print(f"  - Cambios nuevos en disco  : {snap['modified_count']} respecto a AutoText v14")
     print("----------------------------------------------------------------------")
 

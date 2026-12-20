@@ -3,8 +3,8 @@
   "context_language": "en",
   "project_name": "autotext_component",
   "phase": "active",
-  "updated_at": "2026-12-14",
-  "active_conversation_id": "74722537-908d-4284-ba44-49307c5eb0d4",
+  "updated_at": "2026-12-20",
+  "active_conversation_id": "52f32e45-d539-4fc2-b26e-b18fecbab9d7",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13). Sole source of truth for the 14 clinical .md catalogs (123/123 M1-M5 literal fidelity), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
@@ -19,7 +19,11 @@
     "modular_compiler": "build_modular.py",
     "catalog_auditor_tier0": "audit_catalogs_md.py",
     "openclaw_curator": "curate_catalogs_openclaw.py",
+    "variable_inference_engine": "infer_vars_medgemma2.py",
+    "canonical_vars_builder": "scripts/build_canonical_vars.py",
+    "canonical_vars_registry": "templates/variables_canonical.json",
     "openclaw_prompt": "OPENCLAW_PROMPT_CURADOR.md",
+    "openclaw_author_prompt": "OPENCLAW_PROMPT_AUTOR.md",
     "catalogs_seeder": "seed_14_catalogs_md.py",
     "personal_data_policy": "web/politica_datos_personales.json",
     "print_watermark": "marca_agua/Plantilla_Verum.svg",
@@ -33,6 +37,10 @@
     "build_modular": "python .\\build_modular.py",
     "audit_catalogs_tier0": "python .\\audit_catalogs_md.py --strict --summary-json",
     "curate_catalogs_openclaw": "python .\\curate_catalogs_openclaw.py --catalogs-only",
+    "build_canonical_vars": "python .\\scripts\\build_canonical_vars.py",
+    "infer_vars_draft": "python .\\infer_vars_medgemma2.py --draft <texto|ruta> --catalog <01..14> --id <slug> --title \"<título>\" --dry-run",
+    "infer_vars_refine_pending": "python .\\infer_vars_medgemma2.py --refine-pending",
+    "python_unit_tests": "python -m unittest discover -s tests -p \"test_*.py\" -v",
     "app_dev": "cd app; npm run dev",
     "app_build": "cd app; npm run build",
     "app_test": "cd app; npm test",
@@ -45,7 +53,7 @@
     "STRAT-08: Offline Parity & Gitea (:2222) Clean Main Repo"
   ],
   "next_steps": [
-    "Execute approved plan plan_openclaw_crud.md (C1..C3): OpenClaw CRUD with 2-level CATALOGS_INDEX.md, OPENCLAW_PROMPT_CRUD.md, and Tier-0 sync_openclaw_crud.py with inline {{var:[type:default]}} expander (select, number, text, textArea) preserving all 100 URL-imported .md catalogs",
-    "Implement C4: v13-style visual Variable Editor in autotext_component React UI (push to Gitea + GitHub Pages via checkpoint/session-close)"
+    "Run real end-to-end test from HP-ENVY against LEGION (:11434) with medgemma2-oftalmo using infer_vars_medgemma2.py --draft --dry-run and --refine-pending",
+    "Push verified changes to Gitea (:2222) and GitHub Pages via checkpoint/session-close"
   ]
 }

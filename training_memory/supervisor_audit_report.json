@@ -1,9 +1,11 @@
 {
-  "generated_at": "2026-12-14T20:58:42",
+  "generated_at": "2026-12-20T16:44:57",
   "total_files_audited": 113,
   "passed_files": 113,
   "failed_files_count": 0,
   "violations_count": 0,
+  "pending_medgemma2_count": 0,
+  "pending_medgemma2_files": [],
   "max_size_bytes_observed": 6441,
   "catalog_distribution": {
     "01_identificacion": 2,

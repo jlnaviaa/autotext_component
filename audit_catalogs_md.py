@@ -600,10 +600,12 @@ def audit_file(md_path: Path, base_dir: Path = ROOT_DIR) -> dict[str, Any]:
                         "detail": f"Directorio comercial fuera de 14_interconsulta_convenios: '{m_comm.group(0)}'",
                     })
 
+    vars_inference = str(meta.get("varsInference") or "").strip().lower()
     return {
         "file": rel,
         "catalog": catalog_folder or ("pages" if is_page_recipe else "components"),
         "size_bytes": size_bytes,
+        "vars_inference": vars_inference,
         "passed": len(violations) == 0,
         "violations": violations,
     }
@@ -658,12 +660,20 @@ def main() -> int:
     for r in results:
         catalog_counts[r["catalog"]] = catalog_counts.get(r["catalog"], 0) + 1
 
+    pending_medgemma2 = [
+        r["file"]
+        for r in results
+        if r.get("vars_inference") in {"tier0_pending", "auto"}
+    ]
+
     summary = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "total_files_audited": len(results),
         "passed_files": len(results) - len(failed_files),
         "failed_files_count": len(failed_files),
         "violations_count": total_violations,
+        "pending_medgemma2_count": len(pending_medgemma2),
+        "pending_medgemma2_files": pending_medgemma2[:25],
         "max_size_bytes_observed": max((r["size_bytes"] for r in results), default=0),
         "catalog_distribution": catalog_counts,
         "failing_files": failed_files[:25],

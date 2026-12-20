@@ -4,11 +4,11 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (desplegado en Gitea :2222 y GitHub Pages `jlnaviaa.github.io/autotext_component`; 100 fichas activas limpias / 113 auditadas 0 violaciones; OpenClaw + MedGemma 2)
-- **Ultimo cambio**: 2026-12-14
-- **Proximo paso**: Ejecutar plan aprobado CRUD OpenClaw (`C1..C3`: `CATALOGS_INDEX.md` 2 niveles, `OPENCLAW_PROMPT_CRUD.md`, `sync_openclaw_crud.py` con expander inline `{{var:[tipo:predeterminado]}}`) + `C4` Editor de variables estilo v13 en UI React (push via `checkpoint`/`session-close`).
+- **Fase**: activo (inferencia automática de variables MedGemma 2 + fallback Tier 0 implementada; PWA 100% estática y offline)
+- **Ultimo cambio**: 2026-12-20
+- **Proximo paso**: Probar `infer_vars_medgemma2.py` desde HP-ENVY contra LEGION (`:11434`, `medgemma2-oftalmo`) y hacer push via `checkpoint`/`session-close`.
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [74722537](conversation://74722537-908d-4284-ba44-49307c5eb0d4)
+- **Conversacion activa**: [52f32e45](conversation://52f32e45-d539-4fc2-b26e-b18fecbab9d7)
 
 ## Flujo de Trabajo
 1. Editar o ingestar fichas en `templates/catalogs/01..14/` (o via OpenClaw `:18799`).
