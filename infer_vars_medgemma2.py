@@ -52,6 +52,13 @@ from curate_catalogs_openclaw import (  # noqa: E402
     deterministic_tier0_clean,
     pick_available_model,
 )
+from fhir_mapper import (  # noqa: E402
+    ALLOWED_FHIR_RESOURCES,
+    CATALOG_FHIR_SPECS,
+    build_fhir_r4_bundle,
+    extract_icd10_codes,
+    infer_variable_fhir_descriptor,
+)
 
 CANONICAL_VARS_PATH = ROOT_DIR / "templates" / "variables_canonical.json"
 
@@ -75,6 +82,11 @@ VARIABLE_INFERENCE_SCHEMA: dict[str, Any] = {
                     "defaultValue": {"type": "string"},
                     "options": {"type": "array", "items": {"type": "string"}},
                     "placeholder": {"type": "string"},
+                    "fhirResource": {
+                        "type": "string",
+                        "enum": sorted(ALLOWED_FHIR_RESOURCES),
+                    },
+                    "fhirPath": {"type": "string"},
                 },
                 "required": ["id", "label", "type", "defaultValue"],
             },
@@ -201,14 +213,16 @@ def load_canonical_registry(registry_path: Path | None = None) -> dict[str, Any]
             merged_vars[vid] = vdef
 
     summary = list(data.get("priorityPromptSummary") or [])
-    if not summary:
-        summary = [
-            {k: v for k, v in vdef.items() if k in {"id", "label", "type", "defaultValue", "options"}}
-            for vdef in list(BUILTIN_CANONICAL_FALLBACK.values())
-        ]
+    seen_summary_ids = {str(item.get("id")) for item in summary if isinstance(item, dict) and item.get("id")}
+    for core_id, core_def in BUILTIN_CANONICAL_FALLBACK.items():
+        if core_id not in seen_summary_ids:
+            summary.append(
+                {k: v for k, v in core_def.items() if k in {"id", "label", "type", "defaultValue", "options"}}
+            )
+            seen_summary_ids.add(core_id)
 
     return {
-        "priorityPromptSummary": summary[:25],
+        "priorityPromptSummary": summary[:30],
         "variables": merged_vars,
     }
 
@@ -369,9 +383,13 @@ def infer_with_medgemma2(
         "(oftalmología en español, Colombia).\n"
         "Recibirás un borrador o ficha clínica y debes devolver ÚNICAMENTE un objeto JSON válido "
         "que cumpla el esquema `{body, variables}` siguiendo estas reglas estrictas:\n"
-        "1. PARAMETRIZACIÓN INTELIGENTE: Identifica los valores clínicos editables (lateralidad, LIO, "
-        "poder dióptrico, PIO, energía/disparos láser, tiempos de control, días de incapacidad, huecos `___` o `[...]`) "
-        "y reemplázalos en `body` por marcadores `{{id_snake_case}}`.\n"
+        "1. PARAMETRIZACIÓN INTELIGENTE Y FIDELIDAD SEMÁNTICA: Identifica todos los valores clínicos editables "
+        "(lateralidad como 'ojo derecho'/'ojo izquierdo' -> `{{ojo}}`, tipo de anestesia -> `{{anestesia}}`, LIO -> `{{lente_intraocular}}`, "
+        "poder dióptrico -> `{{poder_lio}}`, PIO -> `{{pio_od}}`/`{{pio_oi}}`, energía/disparos láser -> `{{energia_mj}}`/`{{cantidad_disparos}}`, "
+        "tiempos de control como '24 horas'/'15 días'/'1 mes' -> `{{seguimiento}}`, días de incapacidad -> `{{dias_incapacidad}}`, "
+        "huecos `___` o `[...]`) y reemplázalos en `body` por marcadores `{{id_snake_case}}`. "
+        "PROHIBIDO alterar el significado del valor original: `defaultValue` debe conservar el dato exacto del texto original "
+        "(nunca sustituyas un plazo de tiempo por agudeza visual ni inventes valores ajenos al borrador).\n"
         "2. DICCIONARIO CANÓNICO: Reutiliza EXACTAMENTE los `id`, `type` y `options` frecuentes cuando apliquen:\n"
         f"{canonical_compact}\n"
         "3. TIPOS DE VARIABLE: Usa `select` para opciones clínicas cerradas, `combobox` para LIO o listas abiertas editables, "
@@ -384,12 +402,18 @@ def infer_with_medgemma2(
         "Las opciones/defaults inline que van a mitad de frase inician en minúscula.\n"
         f"6. PUREZA ({catalog_id} - {title}): {purity_rule}\n"
         f"7. PRIVACIDAD: {cat_a_rule}\n"
-        "8. CORRESPONDENCIA 1:1: Cada `{{id}}` usado en `body` DEBE estar declarado en `variables`, y ninguna variable "
+        "8. INTEROPERABILIDAD HL7 FHIR R4: En cada variable asigna `fhirResource` "
+        "(`Observation`, `Condition`, `Procedure`, `Device`, `MedicationRequest`, `ServiceRequest`, `Consent`, `CarePlan`, `AllergyIntolerance`) "
+        "y `fhirPath` estándar (ej. `Observation.valueQuantity`, `Device.type.text`, `Procedure.bodySite`).\n"
+        "9. CORRESPONDENCIA 1:1: Cada `{{id}}` usado en `body` DEBE estar declarado en `variables`, y ninguna variable "
         "declarada debe quedar sin usar en `body`."
         f"{existing_hint}"
     )
 
-    payload = {
+    is_thinking_arch = any(
+        k in model.lower() for k in ("medgemma", "gemma4", "qwen3", "deepseek", "qwq")
+    )
+    payload: dict[str, Any] = {
         "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
@@ -401,8 +425,11 @@ def infer_with_medgemma2(
             "temperature": 0.1,
             "top_p": 0.85,
             "num_ctx": 8192,
+            "num_predict": 1200,
         },
     }
+    if is_thinking_arch:
+        payload["think"] = False
 
     try:
         req = urllib.request.Request(
@@ -411,7 +438,7 @@ def infer_with_medgemma2(
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=180) as resp:
             resp_data = json.loads(resp.read().decode("utf-8"))
             raw_content = (resp_data.get("message", {}).get("content") or "").strip()
     except Exception as exc:
@@ -680,6 +707,22 @@ def postprocess_inferred_result(
     # Limpieza Tier 0 final sobre el cuerpo (Tipo oración + siglas médicas, protegiendo {{vars}})
     work_body = deterministic_tier0_clean(work_body, catalog_id)
 
+    # Rescate determinista: si el SLM declaró una variable cuyo defaultValue literal (>= 4 chars, no numérico puro)
+    # aparece en el cuerpo pero olvidó insertar {{id}}, enlazar la primera coincidencia exacta fuera de {{...}}
+    already_in_body = set(VAR_TOKEN_RE.findall(work_body))
+    for cand_id, cand_obj in sanitized_map.items():
+        if cand_id in already_in_body:
+            continue
+        dv_cand = str(cand_obj.get("defaultValue") or "").strip().rstrip(".")
+        if len(dv_cand) < 4 or not any(c.isalpha() for c in dv_cand):
+            continue
+        pattern_dv = re.compile(r"(?<!\{)\b" + re.escape(dv_cand) + r"\b(?!\})", re.IGNORECASE)
+        if pattern_dv.search(work_body):
+            work_body = pattern_dv.sub(f"{{{{{cand_id}}}}}", work_body, count=1)
+            work_body = deterministic_tier0_clean(work_body, catalog_id)
+            already_in_body.add(cand_id)
+            notes.append(f"Enlazado placeholder omitido en cuerpo para variable declarada: '{{{{{cand_id}}}}}'")
+
     # Gate 4: Correspondencia estricta 1:1 con {{vars}} presentes en work_body
     used_ordered: list[str] = []
     seen_used: set[str] = set()
@@ -825,9 +868,52 @@ def infer_document(
         existing_vars=existing_vars,
     )
 
+    hint_by_id = {
+        sanitize_var_id(str(v.get("id") or "")): v
+        for v in raw_vars
+        if isinstance(v, dict) and v.get("id")
+    }
+    fhir_variables: dict[str, dict[str, Any]] = {}
+    enriched_vars_for_fhir: list[dict[str, Any]] = []
+    for fv in final_vars:
+        vid = fv["id"]
+        raw_hint = hint_by_id.get(vid) or {}
+        fdesc = infer_variable_fhir_descriptor(
+            var_id=vid,
+            label=str(fv.get("label") or ""),
+            var_type=str(fv.get("type") or "text"),
+            catalog_id=catalog_id,
+            hint_resource=str(raw_hint.get("fhirResource") or ""),
+            hint_path=str(raw_hint.get("fhirPath") or ""),
+        )
+        fhir_variables[vid] = fdesc
+        v_copy = copy.deepcopy(fv)
+        v_copy["fhir"] = fdesc
+        enriched_vars_for_fhir.append(v_copy)
+
+    cat_fhir = CATALOG_FHIR_SPECS.get(catalog_id, CATALOG_FHIR_SPECS["03_examen_fisico"])
+    icd10_codes = extract_icd10_codes(f"{title}\n{final_body}")
+    fhir_bundle = build_fhir_r4_bundle(
+        [
+            {
+                "id": sanitize_var_id(title),
+                "catalog": catalog_id,
+                "title": title,
+                "category": category,
+                "body": final_body,
+                "variables": enriched_vars_for_fhir,
+            }
+        ],
+        bundle_id=f"autotext-{sanitize_var_id(title)}",
+    )
+
     return {
         "body": final_body,
         "variables": final_vars,
+        "fhirVariables": fhir_variables,
+        "fhirResourceType": cat_fhir["resourceType"],
+        "icd10Codes": icd10_codes,
+        "fhirBundle": fhir_bundle,
         "varsInference": engine,
         "model": model_used,
         "notes": notes,
@@ -907,6 +993,10 @@ def infer_file(
         "model": res["model"],
         "variables_count": len(res["variables"]),
         "variables": res["variables"],
+        "fhirVariables": res["fhirVariables"],
+        "fhirResourceType": res["fhirResourceType"],
+        "icd10Codes": res["icd10Codes"],
+        "fhirBundle": res["fhirBundle"],
         "notes": res["notes"],
         "audit_passed": audit_res["passed"],
         "audit_violations": audit_res["violations"],
@@ -924,18 +1014,31 @@ def print_preview(
     diff_lines: list[str] | None = None,
 ) -> None:
     engine_lbl = f"{res['varsInference']} ({res['model']})" if res.get("model") else res["varsInference"]
-    print(f"\n=== {label} | Motor: {engine_lbl} | Auditoría: {'PASS' if audit_res['passed'] else 'FAIL'} ===")
+    fhir_res_lbl = res.get("fhirResourceType") or "Observation"
+    icd_lbl = f" | CIE-10: {', '.join(res['icd10Codes'])}" if res.get("icd10Codes") else ""
+    print(
+        f"\n=== {label} | Motor: {engine_lbl} | HL7 FHIR R4: {fhir_res_lbl}{icd_lbl} | "
+        f"Auditoría: {'PASS' if audit_res['passed'] else 'FAIL'} ==="
+    )
     vars_list = res.get("variables") or []
+    fhir_map = res.get("fhirVariables") or {}
     if not vars_list:
         print("  (Sin variables inferidas)")
     else:
-        print(f"  {'ID':<24} {'TIPO':<10} {'DEFAULT':<28} OPCIONES")
-        print(f"  {'-'*24} {'-'*10} {'-'*28} {'-'*30}")
+        print(f"  {'ID':<22} {'TIPO':<10} {'DEFAULT':<26} {'FHIR R4 (RECURSO / CODIGO)':<34} OPCIONES")
+        print(f"  {'-'*22} {'-'*10} {'-'*26} {'-'*34} {'-'*24}")
         for v in vars_list:
-            opts = ", ".join((v.get("options") or [])[:4])
-            if len(v.get("options") or []) > 4:
+            opts = ", ".join((v.get("options") or [])[:3])
+            if len(v.get("options") or []) > 3:
                 opts += ", ..."
-            print(f"  {v['id']:<24} {v.get('type','text'):<10} {str(v.get('defaultValue',''))[:27]:<28} {opts}")
+            fdesc = fhir_map.get(v["id"]) or {}
+            f_tag = fdesc.get("fhirPath") or fdesc.get("resourceType") or "-"
+            if fdesc.get("code"):
+                f_tag = f"{fdesc.get('resourceType')}[{fdesc['code']}]"
+            print(
+                f"  {v['id']:<22} {v.get('type','text'):<10} "
+                f"{str(v.get('defaultValue',''))[:25]:<26} {f_tag[:33]:<34} {opts}"
+            )
     for note in res.get("notes") or []:
         print(f"  [NOTA] {note}")
     for viol in audit_res.get("violations") or []:
@@ -993,6 +1096,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Solo vista previa de variables y diff, sin escribir en disco.")
     parser.add_argument("--yes", action="store_true", help="Aplicar cambios sin pedir confirmación interactiva.")
     parser.add_argument("--json-summary", action="store_true", help="Imprimir resumen JSON compacto al final.")
+    parser.add_argument("--fhir-out", default="", help="Ruta opcional para exportar Bundle HL7 FHIR R4 (.json).")
+    parser.add_argument("--print-fhir", action="store_true", help="Imprimir Bundle HL7 FHIR R4 generado en consola.")
     args = parser.parse_args()
 
     registry = load_canonical_registry()
@@ -1032,6 +1137,14 @@ def main() -> int:
         audit_res = validate_rendered_markdown(rendered, out_path.name, args.catalog)
 
         print_preview(out_path.name, res, audit_res)
+        if args.fhir_out:
+            fhir_path = Path(args.fhir_out)
+            fhir_path.parent.mkdir(parents=True, exist_ok=True)
+            fhir_path.write_text(json.dumps(res["fhirBundle"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"[FHIR R4] Bundle exportado -> {fhir_path} ({len(res['fhirBundle']['entry'])} recursos)")
+        if args.print_fhir:
+            print("\n--- Bundle HL7 FHIR R4 ---")
+            print(json.dumps(res["fhirBundle"], indent=2, ensure_ascii=False))
         if args.dry_run:
             print("\n--- Vista previa .md generado ---")
             print(rendered)
@@ -1110,10 +1223,20 @@ def main() -> int:
             "file": info["file"],
             "varsInference": info["varsInference"],
             "model": info["model"],
+            "fhirResourceType": info["fhirResourceType"],
+            "icd10Codes": info["icd10Codes"],
             "variables_count": info["variables_count"],
             "audit_passed": info["audit_passed"],
             "updated": info["updated"],
         })
+        if args.fhir_out and len(targets) == 1:
+            fhir_path = Path(args.fhir_out)
+            fhir_path.parent.mkdir(parents=True, exist_ok=True)
+            fhir_path.write_text(json.dumps(info["fhirBundle"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"[FHIR R4] Bundle exportado -> {fhir_path} ({len(info['fhirBundle']['entry'])} recursos)")
+        if args.print_fhir and len(targets) == 1:
+            print("\n--- Bundle HL7 FHIR R4 ---")
+            print(json.dumps(info["fhirBundle"], indent=2, ensure_ascii=False))
 
     if args.json_summary:
         print(json.dumps({"processed": len(summary_rows), "failures": failures, "items": summary_rows}, indent=2, ensure_ascii=False))

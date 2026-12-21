@@ -262,7 +262,10 @@ def slm_curate_body(
         "Devuelve ÚNICAMENTE el texto clínico depurado."
     )
 
-    payload = {
+    is_thinking_arch = any(
+        k in model.lower() for k in ("medgemma", "gemma4", "qwen3", "deepseek", "qwq")
+    )
+    payload: dict[str, Any] = {
         "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
@@ -272,8 +275,11 @@ def slm_curate_body(
         "options": {
             "temperature": 0.05,
             "num_ctx": 4096,
+            "num_predict": 1024,
         },
     }
+    if is_thinking_arch:
+        payload["think"] = False
 
     try:
         req = urllib.request.Request(
@@ -282,7 +288,7 @@ def slm_curate_body(
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=150) as resp:
             resp_data = json.loads(resp.read().decode("utf-8"))
             out = (resp_data.get("message", {}).get("content") or "").strip()
     except Exception as exc:

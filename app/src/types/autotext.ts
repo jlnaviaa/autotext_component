@@ -27,6 +27,19 @@ export type SiteSectionId =
   | 'consentimiento'
   | 'recomendaciones';
 
+export interface FhirVariableDescriptor {
+  resourceType: string;
+  fhirPath: string;
+  system?: string;
+  code?: string;
+  display?: string;
+  unit?: string;
+  ucumCode?: string;
+  bodySiteCode?: string;
+  bodySiteDisplay?: string;
+  masterSheetColumn?: string;
+}
+
 export interface TemplateVariable {
   id: string;
   label: string;
@@ -35,6 +48,7 @@ export interface TemplateVariable {
   options?: string[];
   placeholder?: string;
   ephemeral?: boolean;
+  fhir?: FhirVariableDescriptor;
 }
 
 export interface CatalogItem {
@@ -48,10 +62,14 @@ export interface CatalogItem {
   renderer?: 'template' | 'prescription';
   siteSection?: SiteSectionId;
   source?: string;
+  fhirResourceType?: string;
+  fhirSectionLoinc?: string;
+  icd10Codes?: string[];
 }
 
 export interface CatalogsV14Payload {
   schemaVersion: string;
+  fhirVersion?: string;
   catalogCount: number;
   itemCount: number;
   catalogs: Partial<Record<CatalogTypeId, CatalogItem[]>>;
@@ -61,12 +79,16 @@ export interface InsertedBlock {
   uid: string;
   catalogId: string;
   catalogType: CatalogTypeId;
+  category?: DataCategory;
   label: string;
   body: string;
   variables: TemplateVariable[];
   values: Record<string, string>;
   renderer?: 'template' | 'prescription';
   collapsed?: boolean;
+  fhirResourceType?: string;
+  fhirSectionLoinc?: string;
+  icd10Codes?: string[];
 }
 
 export interface WorkSite {

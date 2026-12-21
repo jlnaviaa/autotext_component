@@ -189,7 +189,7 @@ MEDICAL_UPPER_ALLOWLIST = {
     # Medicina general y farmacología clínica
     "HTA", "DM", "DM1", "DM2", "EPOC", "ERC", "IAM", "ACV", "VIH", "ASA",
     "INR", "PT", "PTT", "AINE", "VO", "IV", "IM", "SC", "PRN", "CIE", "SOAP",
-    "HL7", "FHIR", "UCI", "ECG", "EKG", "TC", "RMN", "RM", "RX", "BUN",
+    "HL7", "FHIR", "LOINC", "SNOMED", "UCUM", "UCI", "ECG", "EKG", "TC", "RMN", "RM", "RX", "BUN",
     "TSH", "PCR", "VSG", "TORCH", "EPA",
     # Administrativos / identificación médica / estándares
     "EPS", "IPS", "ARL", "SOAT", "ADRES", "MIPRES", "PBS", "HC", "EHR",

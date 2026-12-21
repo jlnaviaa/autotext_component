@@ -23,6 +23,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from fhir_mapper import (
+    CATALOG_FHIR_SPECS,
+    extract_icd10_codes,
+    infer_variable_fhir_descriptor,
+)
+
 ROOT_DIR = Path(__file__).resolve().parent
 COMPONENTS_DIR = ROOT_DIR / "templates" / "components"
 PAGES_DIR = ROOT_DIR / "templates" / "pages"
@@ -700,6 +706,17 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
         if cat_id == "03_examen_fisico":
             for cp in compiled_pages:
                 if cp.get("id") == "ADULTO_PLANTILLA":
+                    adult_vars = []
+                    for rv in cp.get("variables") or []:
+                        if isinstance(rv, dict) and rv.get("id"):
+                            vc = copy.deepcopy(rv)
+                            vc["fhir"] = infer_variable_fhir_descriptor(
+                                str(vc["id"]),
+                                str(vc.get("label") or ""),
+                                str(vc.get("type") or "text"),
+                                cat_id,
+                            )
+                            adult_vars.append(vc)
                     items.append(
                         {
                             "id": "ef_perfil_adulto_completo",
@@ -708,10 +725,12 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
                             "group": "Perfiles por edad",
                             "label": "Examen físico oftalmológico completo — Adulto",
                             "body": cp.get("templateText") or "",
-                            "variables": cp.get("variables") or [],
+                            "variables": adult_vars,
                             "renderer": "template",
                             "siteSection": "consulta_plantillas",
                             "source": "google_sites",
+                            "fhirResourceType": CATALOG_FHIR_SPECS[cat_id]["resourceType"],
+                            "fhirSectionLoinc": CATALOG_FHIR_SPECS[cat_id]["sectionLoinc"],
                         }
                     )
 
@@ -720,16 +739,34 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
                 continue
             meta, body = parse_md_document(md_file)
             item_id = str(meta.get("id") or md_file.stem).strip()
+            item_title = str(meta.get("title") or item_id).strip()
+            enriched_vars: list[dict[str, Any]] = []
+            for rv in meta.get("vars") or []:
+                if isinstance(rv, dict) and rv.get("id"):
+                    vc = copy.deepcopy(rv)
+                    vc["fhir"] = infer_variable_fhir_descriptor(
+                        str(vc["id"]),
+                        str(vc.get("label") or ""),
+                        str(vc.get("type") or "text"),
+                        cat_id,
+                    )
+                    enriched_vars.append(vc)
+            cat_fhir = CATALOG_FHIR_SPECS.get(cat_id, CATALOG_FHIR_SPECS["03_examen_fisico"])
+            icd_codes = extract_icd10_codes(f"{item_title}\n{body}")
             entry: dict[str, Any] = {
                 "id": item_id,
                 "catalogType": cat_id,
                 "category": str(meta.get("category") or "A").upper(),
                 "group": str(meta.get("group") or "").strip(),
-                "label": str(meta.get("title") or item_id).strip(),
+                "label": item_title,
                 "body": body,
-                "variables": meta.get("vars") or [],
+                "variables": enriched_vars,
                 "renderer": str(meta.get("renderer") or "template").strip(),
+                "fhirResourceType": cat_fhir["resourceType"],
+                "fhirSectionLoinc": cat_fhir["sectionLoinc"],
             }
+            if icd_codes:
+                entry["icd10Codes"] = icd_codes
             site_section = str(meta.get("siteSection") or "").strip()
             if site_section:
                 entry["siteSection"] = site_section
@@ -743,7 +780,8 @@ def compile_v14_catalogs(out_dir: Path, compiled_pages: list[dict[str, Any]]) ->
 
     out_file = out_dir / "catalogs_v14.json"
     payload = {
-        "schemaVersion": "14.1",
+        "schemaVersion": "14.2-fhir-r4",
+        "fhirVersion": "4.0.1",
         "catalogCount": len(catalogs_map),
         "itemCount": total_items,
         "catalogs": catalogs_map,

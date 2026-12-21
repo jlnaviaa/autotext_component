@@ -1,6 +1,7 @@
 {
-  "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-20T16:05:44",
+  "schemaVersion": "1.1.0",
+  "fhirVersion": "4.0.1",
+  "generatedAt": "2026-12-20T22:14:12",
   "scannedFiles": 100,
   "uniqueVariables": 102,
   "priorityPromptSummary": [
@@ -9,6 +10,8 @@
       "label": "Lateralidad",
       "type": "select",
       "defaultValue": "ojo derecho",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -20,6 +23,8 @@
       "label": "Ojo",
       "type": "select",
       "defaultValue": "ojo derecho",
+      "fhirResource": "Procedure",
+      "fhirPath": "Procedure.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -31,6 +36,8 @@
       "label": "Lateralidad",
       "type": "select",
       "defaultValue": "ambos ojos",
+      "fhirResource": "ServiceRequest",
+      "fhirPath": "ServiceRequest.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -42,6 +49,8 @@
       "label": "Conducta clínica",
       "type": "select",
       "defaultValue": "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
+      "fhirResource": "CarePlan",
+      "fhirPath": "CarePlan.description",
       "options": [
         "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
         "se indica corrección quirúrgica de entropión mediante resección de fascia capsulopalpebral",
@@ -55,25 +64,33 @@
       "id": "exc_od",
       "label": "Excavación OD",
       "type": "text",
-      "defaultValue": "0.2"
+      "defaultValue": "0.2",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueQuantity"
     },
     {
       "id": "exc_oi",
       "label": "Excavación OI",
       "type": "text",
-      "defaultValue": "0.2"
+      "defaultValue": "0.2",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueQuantity"
     },
     {
       "id": "poder_lio",
       "label": "Poder y constante A",
       "type": "text",
-      "defaultValue": "+21.0 D"
+      "defaultValue": "+21.0 D",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueQuantity"
     },
     {
       "id": "anestesia",
       "label": "Tipo de anestesia",
       "type": "select",
       "defaultValue": "anestesia general",
+      "fhirResource": "Procedure",
+      "fhirPath": "Procedure.note.text",
       "options": [
         "anestesia general",
         "anestesia regional"
@@ -84,6 +101,8 @@
       "label": "Cantidad",
       "type": "number",
       "defaultValue": "1",
+      "fhirResource": "MedicationRequest",
+      "fhirPath": "MedicationRequest.dispenseRequest.quantity.value",
       "options": [
         "un (1) frasco / tubo",
         "dos (2) frascos / tubos"
@@ -93,31 +112,41 @@
       "id": "cris_od",
       "label": "Cristalino OD",
       "type": "text",
-      "defaultValue": "Cristalino claro en posición anatómica."
+      "defaultValue": "Cristalino claro en posición anatómica.",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "cris_oi",
       "label": "Cristalino OI",
       "type": "text",
-      "defaultValue": "Cristalino claro en posición anatómica."
+      "defaultValue": "Cristalino claro en posición anatómica.",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "ext_od",
       "label": "Examen externo OD",
       "type": "text",
-      "defaultValue": "Sin alteraciones."
+      "defaultValue": "Sin alteraciones.",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "ext_oi",
       "label": "Examen externo OI",
       "type": "text",
-      "defaultValue": "Sin alteraciones."
+      "defaultValue": "Sin alteraciones.",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "frecuencia",
       "label": "Cada",
       "type": "number",
       "defaultValue": "6",
+      "fhirResource": "MedicationRequest",
+      "fhirPath": "MedicationRequest.dosageInstruction.text",
       "options": [
         "una vez al día en la noche",
         "dos veces al día (mañana y noche)",
@@ -129,6 +158,8 @@
       "label": "LIO implantado (editable)",
       "type": "combobox",
       "defaultValue": "monofocal asférica plegable de una pieza",
+      "fhirResource": "Device",
+      "fhirPath": "Device.type.text",
       "options": [
         "monofocal asférica plegable de una pieza",
         "monofocal tórica plegable",
@@ -143,6 +174,8 @@
       "label": "Condición de ingreso",
       "type": "select",
       "defaultValue": "ingresa por sus propios medios, alerta y orientado",
+      "fhirResource": "Encounter",
+      "fhirPath": "Encounter.participant.type.text",
       "options": [
         "ingresa por sus propios medios, alerta y orientado",
         "ingresa en compañía de familiar responsable",
@@ -153,13 +186,17 @@
       "id": "alergicos",
       "label": "Alérgicos",
       "type": "text",
-      "defaultValue": "Niega."
+      "defaultValue": "Niega.",
+      "fhirResource": "AllergyIntolerance",
+      "fhirPath": "AllergyIntolerance.code.text"
     },
     {
       "id": "anestesia_faco",
       "label": "Anestesia",
       "type": "combobox",
       "defaultValue": "tópica más sedoanalgesia intravenosa",
+      "fhirResource": "Procedure",
+      "fhirPath": "Procedure.note.text",
       "options": [
         "tópica más sedoanalgesia intravenosa",
         "bloqueo subtenoniano más sedación",
@@ -170,43 +207,57 @@
       "id": "ant_cx",
       "label": "Quirúrgicos",
       "type": "text",
-      "defaultValue": "Niega."
+      "defaultValue": "Niega.",
+      "fhirResource": "Condition",
+      "fhirPath": "Condition.valueString"
     },
     {
       "id": "av_control",
       "label": "AV de control",
       "type": "text",
-      "defaultValue": "20/25"
+      "defaultValue": "20/25",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "av_posop",
       "label": "Agudeza visual",
       "type": "text",
-      "defaultValue": "20/25"
+      "defaultValue": "20/25",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "avcc_od",
       "label": "AVCC OD",
       "type": "text",
-      "defaultValue": "20/20"
+      "defaultValue": "20/20",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "avcc_oi",
       "label": "AVCC OI",
       "type": "text",
-      "defaultValue": "20/20"
+      "defaultValue": "20/20",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "avsc_od",
       "label": "AVSC OD",
       "type": "text",
-      "defaultValue": "20/20"
+      "defaultValue": "20/20",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     },
     {
       "id": "avsc_oi",
       "label": "AVSC OI",
       "type": "text",
-      "defaultValue": "20/20"
+      "defaultValue": "20/20",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     }
   ],
   "variables": {
@@ -223,6 +274,14 @@
         "07_descripcion_procedimiento",
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.bodySite",
+        "system": "http://snomed.info/sct",
+        "code": "272741003",
+        "display": "Laterality",
+        "masterSheetColumn": "Procedure.bodySite"
+      },
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -242,6 +301,14 @@
         "10_recomendaciones_previas",
         "11_recomendaciones_posteriores"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.bodySite",
+        "system": "http://snomed.info/sct",
+        "code": "272741003",
+        "display": "Laterality",
+        "masterSheetColumn": "Procedure.bodySite"
+      },
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -259,6 +326,14 @@
         "05_analisis_diagnostico",
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.bodySite",
+        "system": "http://snomed.info/sct",
+        "code": "272741003",
+        "display": "Laterality",
+        "masterSheetColumn": "Procedure.bodySite"
+      },
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -274,6 +349,13 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "CarePlan",
+        "fhirPath": "CarePlan.description",
+        "system": "http://loinc.org",
+        "code": "18776-5",
+        "display": "Plan of care note"
+      },
       "options": [
         "se retiran pestañas triquiásicas en consultorio y se remite a oculoplastia para manejo integral",
         "se indica corrección quirúrgica de entropión mediante resección de fascia capsulopalpebral",
@@ -291,7 +373,18 @@
       "usageCount": 3,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://loinc.org",
+        "code": "79898-3",
+        "display": "Cup-to-disc ratio",
+        "unit": "{ratio}",
+        "ucumCode": "{ratio}",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "exc_oi": {
       "id": "exc_oi",
@@ -301,7 +394,18 @@
       "usageCount": 3,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://loinc.org",
+        "code": "79899-1",
+        "display": "Cup-to-disc ratio",
+        "unit": "{ratio}",
+        "ucumCode": "{ratio}",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "poder_lio": {
       "id": "poder_lio",
@@ -311,7 +415,17 @@
       "usageCount": 3,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://loinc.org",
+        "code": "79901-5",
+        "display": "Intraocular lens power predicted",
+        "unit": "D",
+        "ucumCode": "diop",
+        "masterSheetColumn": "Observation.lensPower"
+      }
     },
     "anestesia": {
       "id": "anestesia",
@@ -322,6 +436,13 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.note.text",
+        "system": "http://snomed.info/sct",
+        "code": "398234005",
+        "display": "Anesthesia method"
+      },
       "options": [
         "anestesia general",
         "anestesia regional"
@@ -336,6 +457,12 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dispenseRequest.quantity.value",
+        "unit": "{unit}",
+        "ucumCode": "{unit}"
+      },
       "options": [
         "un (1) frasco / tubo",
         "dos (2) frascos / tubos"
@@ -349,7 +476,16 @@
       "usageCount": 2,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29069-2",
+        "display": "Eye lens physical findings",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "cris_oi": {
       "id": "cris_oi",
@@ -359,7 +495,16 @@
       "usageCount": 2,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29069-2",
+        "display": "Eye lens physical findings",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "ext_od": {
       "id": "ext_od",
@@ -369,7 +514,16 @@
       "usageCount": 2,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29067-6",
+        "display": "Anterior segment physical findings",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "ext_oi": {
       "id": "ext_oi",
@@ -379,7 +533,16 @@
       "usageCount": 2,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29067-6",
+        "display": "Anterior segment physical findings",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "frecuencia": {
       "id": "frecuencia",
@@ -390,6 +553,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
       "options": [
         "una vez al día en la noche",
         "dos veces al día (mañana y noche)",
@@ -405,6 +572,14 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Device",
+        "fhirPath": "Device.type.text",
+        "system": "http://snomed.info/sct",
+        "code": "313236002",
+        "display": "Intraocular lens implant",
+        "masterSheetColumn": "Device.implant.type"
+      },
       "options": [
         "monofocal asférica plegable de una pieza",
         "monofocal tórica plegable",
@@ -425,6 +600,13 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Encounter",
+        "fhirPath": "Encounter.participant.type.text",
+        "system": "http://loinc.org",
+        "code": "75520-7",
+        "display": "Arrival condition"
+      },
       "options": [
         "ingresa por sus propios medios, alerta y orientado",
         "ingresa en compañía de familiar responsable",
@@ -439,7 +621,14 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "AllergyIntolerance",
+        "fhirPath": "AllergyIntolerance.code.text",
+        "system": "http://loinc.org",
+        "code": "48765-2",
+        "display": "Allergies and adverse reactions"
+      }
     },
     "anestesia_faco": {
       "id": "anestesia_faco",
@@ -450,6 +639,13 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.note.text",
+        "system": "http://snomed.info/sct",
+        "code": "398234005",
+        "display": "Anesthesia method"
+      },
       "options": [
         "tópica más sedoanalgesia intravenosa",
         "bloqueo subtenoniano más sedación",
@@ -464,7 +660,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "av_control": {
       "id": "av_control",
@@ -474,7 +674,14 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "70936-0",
+        "display": "Visual acuity"
+      }
     },
     "av_posop": {
       "id": "av_posop",
@@ -484,7 +691,14 @@
       "usageCount": 1,
       "catalogs": [
         "05_analisis_diagnostico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "70936-0",
+        "display": "Visual acuity"
+      }
     },
     "avcc_od": {
       "id": "avcc_od",
@@ -494,7 +708,16 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "79880-1",
+        "display": "Visual acuity",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "avcc_oi": {
       "id": "avcc_oi",
@@ -504,7 +727,16 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "79881-9",
+        "display": "Visual acuity",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "avsc_od": {
       "id": "avsc_od",
@@ -514,7 +746,16 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "79880-1",
+        "display": "Visual acuity",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "avsc_oi": {
       "id": "avsc_oi",
@@ -524,7 +765,16 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "79881-9",
+        "display": "Visual acuity",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "canal_urgencia_particular": {
       "id": "canal_urgencia_particular",
@@ -534,7 +784,11 @@
       "usageCount": 1,
       "catalogs": [
         "12_signos_alarma"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Communication",
+        "fhirPath": "Communication.valueString"
+      }
     },
     "compromiso": {
       "id": "compromiso",
@@ -545,6 +799,10 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
       "options": [
         "sin compromiso del eje visual, por lo cual no se indica corrección quirúrgica",
         "severa con compromiso del eje visual, por lo cual se indica blefaroplastia funcional superior"
@@ -559,6 +817,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      },
       "options": [
         "0.4 %",
         "0.5 %",
@@ -575,7 +837,15 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://loinc.org",
+        "code": "79900-7",
+        "display": "Intraocular lens A-constant",
+        "masterSheetColumn": "Observation.constantA"
+      }
     },
     "control_fecha_texto": {
       "id": "control_fecha_texto",
@@ -586,6 +856,13 @@
       "catalogs": [
         "13_interconsulta_remision_control"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.occurrenceTiming.code.text",
+        "system": "http://snomed.info/sct",
+        "code": "390906007",
+        "display": "Follow-up encounter"
+      },
       "options": [
         "24 horas posteriores al procedimiento",
         "7 días por consulta externa",
@@ -603,6 +880,13 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.occurrenceTiming.code.text",
+        "system": "http://snomed.info/sct",
+        "code": "390906007",
+        "display": "Follow-up encounter"
+      },
       "options": [
         "1 mes",
         "2 meses",
@@ -618,6 +902,13 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.occurrenceTiming.code.text",
+        "system": "http://snomed.info/sct",
+        "code": "390906007",
+        "display": "Follow-up encounter"
+      },
       "options": [
         "1 mes",
         "2 meses",
@@ -633,6 +924,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "2.2 mm",
         "2.4 mm",
@@ -648,6 +943,15 @@
       "catalogs": [
         "13_interconsulta_remision_control"
       ],
+      "fhir": {
+        "resourceType": "Communication",
+        "fhirPath": "Communication.payload.contentString",
+        "system": "http://loinc.org",
+        "code": "47420-5",
+        "display": "Functional status / Medical leave days",
+        "unit": "d",
+        "ucumCode": "d"
+      },
       "options": [
         "tres (3) días",
         "cinco (5) días",
@@ -665,7 +969,16 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://snomed.info/sct",
+        "code": "258104002",
+        "display": "Laser pulse count",
+        "unit": "shots",
+        "ucumCode": "{shots}"
+      }
     },
     "documento_paciente": {
       "id": "documento_paciente",
@@ -676,6 +989,11 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Patient",
+        "fhirPath": "Patient.identifier.value",
+        "masterSheetColumn": "Patient.identifier.value"
+      },
       "placeholder": "CC / TI / CE / RC"
     },
     "dosis": {
@@ -686,7 +1004,11 @@
       "usageCount": 1,
       "catalogs": [
         "08_formulacion_medica"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      }
     },
     "duracion": {
       "id": "duracion",
@@ -697,6 +1019,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
       "options": [
         "durante 7 días",
         "durante 15 días",
@@ -712,7 +1038,16 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://snomed.info/sct",
+        "code": "426413004",
+        "display": "Laser pulse energy",
+        "unit": "mJ",
+        "ucumCode": "mJ"
+      }
     },
     "entidad_aseguradora": {
       "id": "entidad_aseguradora",
@@ -723,6 +1058,11 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Coverage",
+        "fhirPath": "Coverage.payor.display",
+        "masterSheetColumn": "Coverage.payor"
+      },
       "options": [
         "consulta particular",
         "EPS régimen contributivo",
@@ -740,6 +1080,10 @@
       "catalogs": [
         "13_interconsulta_remision_control"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "supraespecialidad de retina y vítreo",
         "supraespecialidad de glaucoma",
@@ -760,6 +1104,10 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
       "options": [
         "tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año",
         "retinopatía diabética activa; se solicita angiografía de ambos ojos y valoración y manejo integral de carácter prioritario por retinología"
@@ -774,6 +1122,10 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "umbral blanco-blanco 24-2 SITA Standard",
         "umbral central 10-2 SITA Standard",
@@ -790,6 +1142,13 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29067-6",
+        "display": "Anterior segment physical findings"
+      },
       "options": [
         "tomografía corneal de Scheimpflug (Pentacam) y microscopía especular (recuento endotelial)",
         "microscopía especular para recuento de células endoteliales",
@@ -805,6 +1164,10 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "hemograma completo, glicemia en ayunas, creatinina, tiempos de coagulación (PT/INR), EKG y valoración preanestésica",
         "ecografía ocular modo B por opacidad de medios",
@@ -820,6 +1183,10 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
       "options": [
         "secundaria a retinopatía diabética proliferativa",
         "secundaria a desgarro retiniano o desprendimiento de vítreo posterior",
@@ -835,6 +1202,10 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "biometría óptica interferométrica",
         "OCT de nervio óptico (RNFL) y células ganglionares",
@@ -852,7 +1223,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "fecha_atencion": {
       "id": "fecha_atencion",
@@ -862,7 +1237,11 @@
       "usageCount": 1,
       "catalogs": [
         "01_identificacion"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Encounter",
+        "fhirPath": "Encounter.valueString"
+      }
     },
     "fijacion_injerto": {
       "id": "fijacion_injerto",
@@ -873,6 +1252,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "puntos separados de nylon 10-0",
         "adhesivo tisular de fibrina",
@@ -888,6 +1271,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      },
       "options": [
         "solución oftálmica",
         "suspensión oftálmica",
@@ -905,6 +1292,10 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "Barrett Universal II con meta de emetropía",
         "Barrett Toric Calculator con queratometría total",
@@ -920,7 +1311,11 @@
       "usageCount": 1,
       "catalogs": [
         "08_formulacion_medica"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity"
+      }
     },
     "hallazgo": {
       "id": "hallazgo",
@@ -931,6 +1326,11 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "masterSheetColumn": "Condition.findings"
+      },
       "options": [
         "sin signos de retinopatía hipertensiva en el examen actual",
         "con cambios microvasculares leves compatibles con retinopatía hipertensiva"
@@ -945,6 +1345,11 @@
       "catalogs": [
         "03_examen_fisico"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "masterSheetColumn": "Condition.findings"
+      },
       "options": [
         "LIO en cámara posterior centrado, sin células en cámara anterior",
         "injerto conjuntival adherido y lecho donante normal",
@@ -959,7 +1364,12 @@
       "usageCount": 1,
       "catalogs": [
         "04_paraclinicos"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "masterSheetColumn": "Condition.findings"
+      }
     },
     "hipotensor_ocular": {
       "id": "hipotensor_ocular",
@@ -970,6 +1380,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.valueString"
+      },
       "options": [
         "Latanoprost 0.005 % solución oftálmica (1 gota cada 24 horas a las 21:00)",
         "Timolol 0.5 % solución oftálmica (1 gota cada 12 horas a las 8:00 y 20:00)",
@@ -987,6 +1401,14 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Device",
+        "fhirPath": "Device.type.text",
+        "system": "http://snomed.info/sct",
+        "code": "313236002",
+        "display": "Intraocular lens implant",
+        "masterSheetColumn": "Device.implant.type"
+      },
       "options": [
         "plegable monofocal de una pieza",
         "plegable monofocal asférico",
@@ -1004,6 +1426,14 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Device",
+        "fhirPath": "Device.type.text",
+        "system": "http://snomed.info/sct",
+        "code": "313236002",
+        "display": "Intraocular lens implant",
+        "masterSheetColumn": "Device.implant.type"
+      },
       "options": [
         "con filtros (visión lejana)",
         "de visión o rango extendido EDOF (visión lejana e intermedia)",
@@ -1021,6 +1451,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.valueString"
+      },
       "options": [
         "Hialuronato de sodio 0.4 % solución oftálmica libre de conservantes",
         "Carboximetilcelulosa 0.5 % solución oftálmica",
@@ -1037,7 +1471,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      }
     },
     "mm_retro_rl": {
       "id": "mm_retro_rl",
@@ -1047,7 +1485,11 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      }
     },
     "mm_retro_rm": {
       "id": "mm_retro_rm",
@@ -1057,7 +1499,11 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      }
     },
     "modalidad": {
       "id": "modalidad",
@@ -1068,6 +1514,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "superior bilateral",
         "inferior bilateral",
@@ -1083,6 +1533,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "Capsulotomía posterior con láser YAG",
         "Iridotomía periférica con láser YAG",
@@ -1097,7 +1551,11 @@
       "usageCount": 1,
       "catalogs": [
         "13_interconsulta_remision_control"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      }
     },
     "nombre_medicamento": {
       "id": "nombre_medicamento",
@@ -1108,6 +1566,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      },
       "options": [
         "Hialuronato de sodio",
         "Carboximetilcelulosa",
@@ -1127,6 +1589,11 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Patient",
+        "fhirPath": "Patient.name.text",
+        "masterSheetColumn": "Patient.name.given"
+      },
       "placeholder": "Nombre y apellidos"
     },
     "nota_pio": {
@@ -1138,6 +1605,15 @@
       "catalogs": [
         "03_examen_fisico"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://loinc.org",
+        "code": "56844-4",
+        "display": "Intraocular pressure of Eye",
+        "unit": "mmHg",
+        "ucumCode": "mm[Hg]"
+      },
       "options": [
         "No se toma PIO por posoperatorio mediato.",
         "PIO normal a la tonometría de control."
@@ -1151,7 +1627,11 @@
       "usageCount": 1,
       "catalogs": [
         "08_formulacion_medica"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      }
     },
     "numero_disparos": {
       "id": "numero_disparos",
@@ -1161,7 +1641,16 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://snomed.info/sct",
+        "code": "258104002",
+        "display": "Laser pulse count",
+        "unit": "shots",
+        "ucumCode": "{shots}"
+      }
     },
     "oculares": {
       "id": "oculares",
@@ -1171,7 +1660,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "parpado_comprometido": {
       "id": "parpado_comprometido",
@@ -1182,6 +1675,13 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "system": "http://loinc.org",
+        "code": "29067-6",
+        "display": "Anterior segment physical findings"
+      },
       "options": [
         "párpado superior",
         "párpado inferior",
@@ -1197,6 +1697,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "Sin intervención sobre recto lateral (cirugía simétrica bilateral).",
         "Peritomía temporal, reparo de recto lateral con Vicryl 6-0, resección y reinserción a su inserción original."
@@ -1211,6 +1715,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
         "Peritomía nasal, reparo de recto medio con Vicryl 6-0, resección y reinserción a su inserción original."
@@ -1225,6 +1733,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "Infiltración de anestesia local en párpados superiores, incisión cutánea con bisturí n.° 15, resección de piel y músculo redundante, resección de bolsas grasas central y medial, hemostasia con electrocauterio y sutura cutánea intradérmica continua con Prolene 6-0.",
         "Infiltración de anestesia local en párpados inferiores, abordaje en fondo de saco inferior, resección de bolsas grasas central y medial y hemostasia con electrocauterio.",
@@ -1240,6 +1752,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "corrección de entropión palpebral inferior",
         "corrección de ectropión palpebral inferior mediante bandeleta tarsal"
@@ -1253,7 +1769,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "poder_mw": {
       "id": "poder_mw",
@@ -1263,7 +1783,11 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      }
     },
     "presentacion": {
       "id": "presentacion",
@@ -1274,6 +1798,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      },
       "options": [
         "frasco gotero",
         "vial",
@@ -1290,6 +1818,10 @@
       "catalogs": [
         "13_interconsulta_remision_control"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "prioritaria ambulatoria",
         "programada por consulta externa",
@@ -1305,6 +1837,10 @@
       "catalogs": [
         "06_consentimiento_informado"
       ],
+      "fhir": {
+        "resourceType": "Consent",
+        "fhirPath": "Consent.valueString"
+      },
       "options": [
         "capsulotomía posterior con láser YAG",
         "iridotomía periférica con láser YAG",
@@ -1320,6 +1856,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.valueString"
+      },
       "options": [
         "Frex-Clean espuma limpiadora palpebral",
         "Blephagel gel oftálmico limpiador",
@@ -1335,6 +1875,10 @@
       "catalogs": [
         "04_paraclinicos"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.valueString"
+      },
       "options": [
         "nervio óptico (RNFL) y complejo de células ganglionares maculares",
         "mácula de alta definición (cubo macular y cortes radiales)",
@@ -1350,7 +1894,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "resultado_laser": {
       "id": "resultado_laser",
@@ -1361,6 +1909,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "eje visual central libre y transparente sin marcas en el LIO",
         "iridotomía permeable con paso franco de humor acuoso y pigmento desde cámara posterior",
@@ -1375,7 +1927,13 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "bodySiteCode": "244486005",
+        "bodySiteDisplay": "Entire right eye"
+      }
     },
     "rx_oi": {
       "id": "rx_oi",
@@ -1385,7 +1943,13 @@
       "usageCount": 1,
       "catalogs": [
         "03_examen_fisico"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueString",
+        "bodySiteCode": "244487001",
+        "bodySiteDisplay": "Entire left eye"
+      }
     },
     "sede_consulta": {
       "id": "sede_consulta",
@@ -1396,6 +1960,11 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Organization",
+        "fhirPath": "Organization.name",
+        "masterSheetColumn": "Organization.name"
+      },
       "options": [
         "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
         "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca."
@@ -1410,6 +1979,11 @@
       "catalogs": [
         "13_interconsulta_remision_control"
       ],
+      "fhir": {
+        "resourceType": "Organization",
+        "fhirPath": "Organization.name",
+        "masterSheetColumn": "Organization.name"
+      },
       "options": [
         "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; dirección calle # 5D 38A-35, Santiago de Cali, Valle del Cauca.",
         "Clínica Nuestra Señora del Palmar, consultorio 104; dirección calle 31 # 31-63, Palmira, Valle del Cauca."
@@ -1424,6 +1998,13 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "ServiceRequest",
+        "fhirPath": "ServiceRequest.occurrenceTiming.code.text",
+        "system": "http://snomed.info/sct",
+        "code": "390906007",
+        "display": "Follow-up encounter"
+      },
       "options": [
         "3 meses",
         "6 meses",
@@ -1439,6 +2020,10 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
       "options": [
         "leve a moderada sin compromiso del eje visual; se indica observación clínica sin intervención quirúrgica",
         "severa con compromiso del eje visual; se indica corrección quirúrgica mediante resección o reinserción de la aponeurosis del músculo elevador"
@@ -1453,6 +2038,10 @@
       "catalogs": [
         "05_analisis_diagnostico"
       ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
       "options": [
         "Se retiran suturas sin complicaciones.",
         "Suturas íntegras; se difiere retiro para próximo control.",
@@ -1467,7 +2056,11 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      }
     },
     "tecnica": {
       "id": "tecnica",
@@ -1478,6 +2071,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "Marcación de pliegue palpebral, incisión cutánea, disección hasta fascia capsulopalpebral y lamelas anterior y posterior, resección controlada hasta grasa orbitaria y fijación de retractores al tarso con Vicryl 7-0 en tres puntos separados.",
         "Cantotomía y cantólisis inferior, diseño de bandeleta tarsal, hemostasia, desepitelización de conjuntiva tarsal, disección roma hasta periostio de reborde orbitario lateral y fijación de bandeleta tarsal al periostio por encima del nivel del canto interno con Vicryl 6-0."
@@ -1492,6 +2089,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "60 segundos",
         "90 segundos",
@@ -1506,7 +2107,11 @@
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      }
     },
     "tipo_consulta": {
       "id": "tipo_consulta",
@@ -1517,6 +2122,10 @@
       "catalogs": [
         "01_identificacion"
       ],
+      "fhir": {
+        "resourceType": "Encounter",
+        "fhirPath": "Encounter.valueString"
+      },
       "options": [
         "consulta externa de primera vez",
         "control de oftalmología",
@@ -1533,6 +2142,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
       "options": [
         "horas",
         "día",
@@ -1547,7 +2160,11 @@
       "usageCount": 1,
       "catalogs": [
         "02_anamnesis_antecedentes"
-      ]
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      }
     },
     "ubicacion_pterigion": {
       "id": "ubicacion_pterigion",
@@ -1558,6 +2175,10 @@
       "catalogs": [
         "07_descripcion_procedimiento"
       ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.valueString"
+      },
       "options": [
         "nasal",
         "temporal",
@@ -1573,6 +2194,10 @@
       "catalogs": [
         "08_formulacion_medica"
       ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
       "options": [
         "en ambos ojos",
         "en ojo derecho",

@@ -214,6 +214,58 @@ class TestInferVarsMedGemma2(unittest.TestCase):
             self.assertEqual(meta2.get("siteSection"), "consulta_patologia")
             self.assertEqual(meta2.get("varsInference"), "medgemma2")
 
+    def test_hl7_fhir_r4_universal_bundle_and_master_sheet_bridge(self) -> None:
+        draft = (
+            "Impresión diagnóstica: H251 Catarata senil nuclear en ojo derecho. "
+            "PIO OD: ___ mmHg. PIO OI: ___ mmHg. "
+            "Se programa facoemulsificación con LIO ___ de ___ D."
+        )
+        res = ivm.infer_document(
+            body=draft,
+            catalog_id="05_analisis_diagnostico",
+            title="Diagnóstico — H251 Catarata senil nuclear",
+            category="A",
+            tier0_only=True,
+        )
+        self.assertEqual(res["fhirResourceType"], "Condition")
+        self.assertIn("H25.1", res["icd10Codes"])
+
+        bundle = res["fhirBundle"]
+        self.assertEqual(bundle["resourceType"], "Bundle")
+        self.assertEqual(bundle["type"], "collection")
+
+        resources = [e["resource"] for e in bundle["entry"]]
+        res_types = [r["resourceType"] for r in resources]
+        self.assertIn("Patient", res_types)
+        self.assertIn("Composition", res_types)
+        self.assertIn("Condition", res_types)
+        self.assertIn("Device", res_types)
+        self.assertIn("Observation", res_types)
+
+        # Categoría A: Patient estrictamente anonimizado (ANONYED, sin PII)
+        patient = next(r for r in resources if r["resourceType"] == "Patient")
+        self.assertEqual(patient["id"], "patient-anonymous")
+        self.assertNotIn("name", patient)
+        self.assertNotIn("identifier", patient)
+        self.assertEqual(patient["meta"]["security"][0]["code"], "ANONYED")
+
+        # Condition con codificación CIE-10 estándar OMS (http://hl7.org/fhir/sid/icd-10)
+        cond = next(r for r in resources if r["resourceType"] == "Condition")
+        self.assertEqual(cond["code"]["coding"][0]["system"], "http://hl7.org/fhir/sid/icd-10")
+        self.assertEqual(cond["code"]["coding"][0]["code"], "H25.1")
+
+        # Device LIO y Observation poder_lio mapeados a Master_Sheet
+        dev = next(r for r in resources if r["resourceType"] == "Device")
+        self.assertEqual(dev["extension"][0]["valueString"], "Device.implant.type")
+
+        obs_power = next(
+            r for r in resources
+            if r["resourceType"] == "Observation"
+            and r.get("code", {}).get("coding", [{}])[0].get("code") == "79901-5"
+        )
+        self.assertEqual(obs_power["valueQuantity"]["code"], "diop")
+        self.assertEqual(obs_power["extension"][0]["valueString"], "Observation.lensPower")
+
 
 if __name__ == "__main__":
     unittest.main()

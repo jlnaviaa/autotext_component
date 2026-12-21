@@ -1,13 +1,15 @@
-import { Check, Copy, Eraser, Eye, Printer, Wifi, WifiOff } from 'lucide-react';
+import { Check, Copy, Database, Eraser, Eye, Printer, Wifi, WifiOff } from 'lucide-react';
+import type { MouseEvent } from 'react';
 import styles from './HeaderBar.module.css';
 
 interface HeaderBarProps {
   isOnline: boolean;
-  copiedMode: 'none' | 'normal' | 'upper';
+  copiedMode: 'none' | 'normal' | 'upper' | 'fhir';
   activeBlockCount: number;
   onClearCanvas: () => void;
   onCopyNormal: () => void;
   onCopyUpper: () => void;
+  onExportFhir: (downloadFile: boolean) => void;
   onPrint: () => void;
 }
 
@@ -18,8 +20,13 @@ export function HeaderBar({
   onClearCanvas,
   onCopyNormal,
   onCopyUpper,
+  onExportFhir,
   onPrint,
 }: HeaderBarProps) {
+  const handleFhirClick = (e: MouseEvent<HTMLButtonElement>) => {
+    onExportFhir(e.shiftKey);
+  };
+
   return (
     <header className={`${styles.header} no-print`}>
       <div className={styles.brandGroup}>
@@ -33,7 +40,7 @@ export function HeaderBar({
             <span>·</span>
             <span className={`${styles.statusPill} ${isOnline ? styles.online : styles.offline}`}>
               {isOnline ? <Wifi size={12} /> : <WifiOff size={12} />}
-              {isOnline ? 'PWA Offline lista' : 'Modo Offline'}
+              {isOnline ? 'PWA Offline + HL7 FHIR R4' : 'Modo Offline + FHIR R4'}
             </span>
           </div>
         </div>
@@ -68,6 +75,16 @@ export function HeaderBar({
         >
           {copiedMode === 'upper' ? <Check size={15} /> : <Copy size={15} />}
           Alt+M (MAYÚS)
+        </button>
+
+        <button
+          type="button"
+          className={`${styles.btn} ${copiedMode === 'fhir' ? styles.btnSuccess : ''}`}
+          onClick={handleFhirClick}
+          title="Copiar Bundle JSON HL7 FHIR R4 universal (Shift+Clic para descargar .fhir.json | Atajo: Alt+F)"
+        >
+          {copiedMode === 'fhir' ? <Check size={15} /> : <Database size={15} />}
+          {copiedMode === 'fhir' ? 'FHIR copiado' : 'HL7 FHIR'}
         </button>
 
         <button

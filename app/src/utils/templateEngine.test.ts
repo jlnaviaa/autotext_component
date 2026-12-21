@@ -14,7 +14,8 @@ import {
   QUICK_FILTERS,
   createEmptyCatalogsMap,
 } from '../data/clinicalCatalogs';
-import type { PersonalDataPolicy, TemplateVariable } from '../types/autotext';
+import { buildFhirBundleFromBlocks, extractIcd10Codes } from './fhirExporter';
+import type { InsertedBlock, PersonalDataPolicy, TemplateVariable } from '../types/autotext';
 
 const SAMPLE_POLICY: PersonalDataPolicy = {
   personal_label_regex:
@@ -123,5 +124,87 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
     });
     expect(text).toBe('Implante de LIO tórica Clareon +21.5 D en ojo derecho.');
     expect(interpolateText('OD {{pio_od}}', { pio_od: '14' })).toBe('OD 14');
+  });
+
+  it('exports universal HL7 FHIR R4 Bundle with LOINC, SNOMED CT, CIE-10, Category A de-identification and Master_Sheet bridge', () => {
+    expect(extractIcd10Codes('Diagnóstico H251 Catarata nuclear y H401 GPAA')).toEqual([
+      'H25.1',
+      'H40.1',
+    ]);
+
+    const blocks: InsertedBlock[] = [
+      {
+        uid: 'blk_1',
+        catalogId: 'dx_catarata',
+        catalogType: '05_analisis_diagnostico',
+        category: 'A',
+        label: 'Diagnóstico — H251 Catarata senil nuclear',
+        body: 'Impresión diagnóstica: H251 Catarata senil nuclear en {{ojo}}. PIO OD {{pio_od}} mmHg, PIO OI {{pio_oi}} mmHg.',
+        variables: [
+          { id: 'ojo', label: 'Lateralidad', type: 'select', defaultValue: 'ojo derecho' },
+          { id: 'pio_od', label: 'PIO OD (mmHg)', type: 'number', defaultValue: '15' },
+          { id: 'pio_oi', label: 'PIO OI (mmHg)', type: 'number', defaultValue: '14' },
+        ],
+        values: { ojo: 'ojo derecho', pio_od: '16', pio_oi: '14' },
+        renderer: 'template',
+      },
+      {
+        uid: 'blk_2',
+        catalogId: 'proc_faco',
+        catalogType: '07_descripcion_procedimiento',
+        category: 'A',
+        label: 'Facoemulsificación + LIO',
+        body: 'Facoemulsificación en {{ojo_intervenido}} con LIO {{lente_intraocular}} de {{poder_lio}} D.',
+        variables: [
+          { id: 'ojo_intervenido', label: 'Ojo', type: 'select', defaultValue: 'ojo derecho' },
+          {
+            id: 'lente_intraocular',
+            label: 'LIO',
+            type: 'combobox',
+            defaultValue: 'monofocal asférica plegable de una pieza',
+          },
+          { id: 'poder_lio', label: 'Poder LIO (D)', type: 'number', defaultValue: '21.5' },
+        ],
+        values: {
+          ojo_intervenido: 'ojo derecho',
+          lente_intraocular: 'monofocal tórica plegable',
+          poder_lio: '22.0',
+        },
+        renderer: 'template',
+      },
+    ];
+
+    const bundle = buildFhirBundleFromBlocks(blocks, {
+      bundleId: 'test-fhir-bundle',
+      timestamp: '2026-12-20T22:00:00-05:00',
+    });
+
+    expect(bundle.resourceType).toBe('Bundle');
+    expect(bundle.type).toBe('collection');
+
+    const resources = bundle.entry.map((e) => e.resource);
+    const patient = resources.find((r) => r.resourceType === 'Patient');
+    expect(patient?.id).toBe('patient-anonymous');
+    expect(patient?.name).toBeUndefined();
+
+    const composition = resources.find((r) => r.resourceType === 'Composition');
+    expect(composition).toBeDefined();
+
+    const condition = resources.find((r) => r.resourceType === 'Condition') as Record<
+      string,
+      unknown
+    >;
+    expect(condition).toBeDefined();
+    expect(JSON.stringify(condition.code)).toContain('H25.1');
+
+    const device = resources.find((r) => r.resourceType === 'Device') as Record<string, unknown>;
+    expect(device).toBeDefined();
+    expect(JSON.stringify(device.type)).toContain('monofocal tórica plegable');
+
+    const observations = resources.filter((r) => r.resourceType === 'Observation');
+    expect(observations.length).toBeGreaterThanOrEqual(3);
+    expect(JSON.stringify(observations)).toContain('79893-4'); // LOINC PIO OD
+    expect(JSON.stringify(observations)).toContain('79892-6'); // LOINC PIO OI
+    expect(JSON.stringify(observations)).toContain('79901-5'); // LOINC IOL Power
   });
 });

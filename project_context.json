@@ -1,12 +1,12 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "context_language": "en",
   "project_name": "autotext_component",
   "phase": "active",
   "updated_at": "2026-12-20",
-  "active_conversation_id": "52f32e45-d539-4fc2-b26e-b18fecbab9d7",
+  "active_conversation_id": "94fef1d6-f718-41dd-9c27-7a202488b229",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
-  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13). Sole source of truth for the 14 clinical .md catalogs (123/123 M1-M5 literal fidelity), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
+  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (100 clean active items), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
     "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
     "github_https": "https://github.com/jlnaviaa/autotext_component.git",

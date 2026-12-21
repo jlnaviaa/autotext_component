@@ -19,6 +19,7 @@ import type {
   PersonalDataPolicy,
   WorkSitesPayload,
 } from './types/autotext';
+import { buildFhirBundleFromBlocks } from './utils/fhirExporter';
 import { buildInitialBlockValues, renderBlockText } from './utils/templateEngine';
 import styles from './App.module.css';
 
@@ -44,7 +45,7 @@ export function App() {
   const [fontSizePt, setFontSizePt] = useState('10.5pt');
   const [useWatermark, setUseWatermark] = useState(true);
   const [printHtml, setPrintHtml] = useState('');
-  const [copiedMode, setCopiedMode] = useState<'none' | 'normal' | 'upper'>('none');
+  const [copiedMode, setCopiedMode] = useState<'none' | 'normal' | 'upper' | 'fhir'>('none');
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
 
   useEffect(() => {
@@ -97,12 +98,16 @@ export function App() {
       uid,
       catalogId: item.id,
       catalogType: item.catalogType,
+      category: item.category,
       label: item.label,
       body: item.body,
       variables: item.variables,
       values: initialValues,
       renderer: item.renderer,
       collapsed: false,
+      fhirResourceType: item.fhirResourceType,
+      fhirSectionLoinc: item.fhirSectionLoinc,
+      icd10Codes: item.icd10Codes,
     };
 
     const renderedText = renderBlockText(newBlock);
@@ -154,16 +159,44 @@ export function App() {
     }
   }, []);
 
+  const exportFhir = useCallback(
+    async (downloadFile: boolean) => {
+      if (blocks.length === 0) return;
+      const bundle = buildFhirBundleFromBlocks(blocks);
+      const jsonStr = JSON.stringify(bundle, null, 2);
+      if (downloadFile) {
+        const blob = new Blob([jsonStr], { type: 'application/fhir+json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${bundle.id}.fhir.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        setCopiedMode('fhir');
+        window.setTimeout(() => setCopiedMode('none'), 1800);
+      } catch {
+        // Fallback silencioso si el navegador restringe portapapeles
+      }
+    },
+    [blocks]
+  );
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && e.key.toLowerCase() === 'm') {
         e.preventDefault();
         void copyText(true);
+      } else if (e.altKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        void exportFhir(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [copyText]);
+  }, [copyText, exportFhir]);
 
   const handlePrint = async () => {
     syncPrintSnapshot();
@@ -187,6 +220,7 @@ export function App() {
           onClearCanvas={handleClearCanvas}
           onCopyNormal={() => void copyText(false)}
           onCopyUpper={() => void copyText(true)}
+          onExportFhir={(dl) => void exportFhir(dl)}
           onPrint={() => void handlePrint()}
         />
 

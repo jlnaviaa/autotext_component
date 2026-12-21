@@ -24,6 +24,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from audit_catalogs_md import CATALOGS_DIR, parse_frontmatter  # noqa: E402
+from fhir_mapper import infer_variable_fhir_descriptor  # noqa: E402
 
 DEFAULT_OUT_PATH = ROOT_DIR / "templates" / "variables_canonical.json"
 
@@ -90,6 +91,7 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
         best_label = b["labels"].most_common(1)[0][0] if b["labels"] else vid
         best_type = b["types"].most_common(1)[0][0] if b["types"] else "text"
         best_default = b["defaults"].most_common(1)[0][0] if b["defaults"] else ""
+        primary_cat = sorted(b["catalogs"])[0] if b["catalogs"] else ""
         rec: dict[str, Any] = {
             "id": vid,
             "label": best_label,
@@ -97,6 +99,12 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
             "defaultValue": best_default,
             "usageCount": b["count"],
             "catalogs": sorted(b["catalogs"]),
+            "fhir": infer_variable_fhir_descriptor(
+                var_id=vid,
+                label=best_label,
+                var_type=best_type,
+                catalog_id=primary_cat,
+            ),
         }
         if b["options_ordered"]:
             rec["options"] = b["options_ordered"]
@@ -112,13 +120,16 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
             "label": v["label"],
             "type": v["type"],
             "defaultValue": v["defaultValue"],
+            "fhirResource": v["fhir"]["resourceType"],
+            "fhirPath": v["fhir"]["fhirPath"],
         }
         if v.get("options"):
             compact["options"] = v["options"][:6]
         priority_summary.append(compact)
 
     return {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
+        "fhirVersion": "4.0.1",
         "generatedAt": datetime.now().isoformat(timespec="seconds"),
         "scannedFiles": scanned_files,
         "uniqueVariables": len(variables_map),
