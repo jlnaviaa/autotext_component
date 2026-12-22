@@ -1,5 +1,7 @@
 # AGENTS.md — Autotext
 
+> Contexto Global y Skills: @[AGENTS.md](../../AGENTS.md)
+
 Guía operativa para agentes de IA en este repositorio.
 
 ## 1. Stack y Arquitectura
