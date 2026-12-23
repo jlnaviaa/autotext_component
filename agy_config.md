@@ -4,11 +4,11 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (MedGemma 2 verificado en LEGION `:11434` + exportación universal HL7 FHIR R4 en CLI y PWA)
-- **Ultimo cambio**: 2026-12-20
-- **Proximo paso**: Validar en consulta clínica real `autotext_component` (100 fichas + exportación `HL7 FHIR` / `Alt+F`).
+- **Fase**: activo (E2E MedGemma 2 + HL7 FHIR R4 + PWA `200 OK` verificados; listo para validación en consulta real)
+- **Ultimo cambio**: 2026-12-21
+- **Proximo paso**: Confirmar checklist de 4 puntos en consulta clínica real (`https://jlnaviaa.github.io/autotext_component/`).
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [94fef1d6](conversation://94fef1d6-f718-41dd-9c27-7a202488b229)
+- **Conversacion activa**: [0c78bad0](conversation://0c78bad0-099d-49d6-bfeb-1b29cb59e40a)
 
 ## Flujo de Trabajo
 1. Editar o ingestar fichas en `templates/catalogs/01..14/` (o via OpenClaw `:18799`).
