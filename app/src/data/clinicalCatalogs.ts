@@ -145,7 +145,7 @@ export const CATALOG_TYPES: CatalogTypeMeta[] = [
     id: '12_signos_alarma',
     label: '12. Signos de alarma',
     shortBadge: 'Alarma',
-    description: 'Pautas de alerta temprana y ruta de urgencias (EPS y particular)',
+    description: 'Pautas de alerta temprana y ruta de urgencias',
   },
   {
     id: '13_interconsulta_remision_control',
@@ -211,14 +211,12 @@ export const QUICK_FILTERS: QuickFilterMeta[] = [
 ];
 
 export const DEFAULT_LIO_OPTIONS: string[] = [
-  'monofocal asférica plegable de una pieza',
-  'monofocal tórica plegable',
-  'de rango extendido (EDOF)',
-  'de rango extendido (EDOF) tórica',
-  'trifocal difractiva',
-  'trifocal tórica',
-  'acrílica de tres piezas en surco ciliar',
-  'rígida de PMMA de tres piezas',
+  'monofocal',
+  'monofocal tórico',
+  'de visión extendida',
+  'de visión extendida tórico',
+  'de visión continua',
+  'de visión continua tórico',
 ];
 
 export function createEmptyCatalogsMap(): Record<CatalogTypeId, CatalogItem[]> {

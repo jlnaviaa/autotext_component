@@ -115,7 +115,13 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
   it('identifies ephemeral personal data variables and editable LIO combobox accurately', () => {
     expect(isPersonalVariable({ id: 'nombre_paciente', label: 'Nombre del paciente' }, SAMPLE_POLICY)).toBe(true);
     expect(isPersonalVariable({ id: 'pio_od', label: 'PIO OD (mmHg)' }, SAMPLE_POLICY)).toBe(false);
-    expect(DEFAULT_LIO_OPTIONS.length).toBeGreaterThanOrEqual(6);
+    expect(DEFAULT_LIO_OPTIONS).toHaveLength(6);
+    expect(DEFAULT_LIO_OPTIONS).toContain('monofocal');
+    expect(DEFAULT_LIO_OPTIONS).toContain('de visión extendida');
+    expect(DEFAULT_LIO_OPTIONS).toContain('de visión continua');
+    for (const ct of CATALOG_TYPES) {
+      expect(ct.description).not.toMatch(/\bEPS\b/);
+    }
 
     const text = renderBlockText({
       body: 'Implante de LIO {{lente_intraocular}} en {{ojo_intervenido}}.',
@@ -161,13 +167,13 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
             id: 'lente_intraocular',
             label: 'LIO',
             type: 'combobox',
-            defaultValue: 'monofocal asférica plegable de una pieza',
+            defaultValue: 'monofocal',
           },
           { id: 'poder_lio', label: 'Poder LIO (D)', type: 'number', defaultValue: '21.5' },
         ],
         values: {
           ojo_intervenido: 'ojo derecho',
-          lente_intraocular: 'monofocal tórica plegable',
+          lente_intraocular: 'monofocal tórico',
           poder_lio: '22.0',
         },
         renderer: 'template',
@@ -199,7 +205,7 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
 
     const device = resources.find((r) => r.resourceType === 'Device') as Record<string, unknown>;
     expect(device).toBeDefined();
-    expect(JSON.stringify(device.type)).toContain('monofocal tórica plegable');
+    expect(JSON.stringify(device.type)).toContain('monofocal tórico');
 
     const observations = resources.filter((r) => r.resourceType === 'Observation');
     expect(observations.length).toBeGreaterThanOrEqual(3);
