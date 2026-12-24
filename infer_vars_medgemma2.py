@@ -110,13 +110,14 @@ BUILTIN_CANONICAL_FALLBACK: dict[str, dict[str, Any]] = {
         "id": "lente_intraocular",
         "label": "Lente intraocular (LIO)",
         "type": "combobox",
-        "defaultValue": "monofocal asférica plegable de una pieza",
+        "defaultValue": "monofocal",
         "options": [
-            "monofocal asférica plegable de una pieza",
-            "monofocal tórica plegable",
-            "rango extendido (EDOF) plegable",
-            "trifocal difractiva plegable",
-            "trifocal tórica plegable",
+            "monofocal",
+            "monofocal tórico",
+            "de visión extendida",
+            "de visión extendida tórico",
+            "de visión continua",
+            "de visión continua tórico",
         ],
     },
     "poder_lio": {
@@ -254,6 +255,7 @@ def select_fewshot_examples(
     catalog_id: str,
     max_examples: int = 2,
     gold_path: Path | None = None,
+    exclude_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Selecciona hasta max_examples priorizando el mismo catálogo y luego 1 positivo/1 negativo."""
     if max_examples <= 0:
@@ -263,10 +265,11 @@ def select_fewshot_examples(
         return []
     selected: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
+    blocked_ids = {str(x) for x in (exclude_ids or set()) if x}
 
     def _add(ex: dict[str, Any]) -> None:
         eid = str(ex.get("id") or "")
-        if len(selected) >= max_examples or (eid and eid in seen_ids):
+        if len(selected) >= max_examples or (eid and (eid in seen_ids or eid in blocked_ids)):
             return
         if eid:
             seen_ids.add(eid)
@@ -573,6 +576,7 @@ def infer_with_medgemma2(
     use_fewshot: bool = True,
     gold_path: Path | None = None,
     prefs_path: Path | None = None,
+    exclude_gold_ids: set[str] | None = None,
 ) -> tuple[str, list[dict[str, Any]]] | None:
     """Invoca MedGemma 2 en LEGION (:11434) con Structured Outputs (JSON Schema estricto)."""
     purity_rule = CATALOG_PURITY_INSTRUCTIONS.get(
@@ -634,7 +638,12 @@ def infer_with_medgemma2(
     fewshot_msgs: list[dict[str, str]] = []
     if use_fewshot:
         fewshot_msgs = format_fewshot_messages(
-            select_fewshot_examples(catalog_id, max_examples=2, gold_path=gold_path)
+            select_fewshot_examples(
+                catalog_id,
+                max_examples=2,
+                gold_path=gold_path,
+                exclude_ids=exclude_gold_ids,
+            )
         )
 
     is_thinking_arch = any(
@@ -1067,6 +1076,7 @@ def infer_document(
     preferred_model: str = "",
     canonical_registry: dict[str, Any] | None = None,
     use_fewshot: bool = True,
+    exclude_gold_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     """
     Infere variables para un cuerpo clínico usando MedGemma 2 (LEGION :11434) si está disponible,
@@ -1093,6 +1103,7 @@ def infer_document(
                     model=model,
                     existing_vars=existing_vars,
                     use_fewshot=use_fewshot,
+                    exclude_gold_ids=exclude_gold_ids,
                 )
                 if slm_res is not None:
                     raw_body, raw_vars = slm_res

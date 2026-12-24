@@ -7,7 +7,7 @@ group: "Catarata"
 vars:
   - {"id":"ojo","label":"Ojo operado","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo"]}
   - {"id":"cuchillete","label":"Incisión principal (mm)","type":"select","defaultValue":"2.75 mm","options":["2.2 mm","2.4 mm","2.75 mm"]}
-  - {"id":"lio","label":"LIO implantado","type":"combobox","defaultValue":"plegable monofocal de una pieza","options":["plegable monofocal de una pieza","plegable monofocal asférico","plegable tórico","plegable de rango extendido EDOF","plegable trifocal"]}
+  - {"id":"lio","label":"LIO implantado","type":"combobox","defaultValue":"monofocal","options":["monofocal","monofocal tórico","de visión extendida","de visión extendida tórico","de visión continua","de visión continua tórico"]}
 siteSection: procedimientos
 source: google_sites
 ---

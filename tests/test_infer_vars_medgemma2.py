@@ -397,6 +397,30 @@ class TestInferVarsMedGemma2(unittest.TestCase):
             self.assertEqual(len(gold_lines), 1)
             self.assertEqual(json.loads(gold_lines[0])["notes"], "Ajuste 2")
 
+    def test_select_fewshot_examples_respects_exclude_ids(self) -> None:
+        selected = ivm.select_fewshot_examples(
+            "07_descripcion_procedimiento",
+            max_examples=2,
+            exclude_ids={"gold_cu2_07_proc_faco"},
+        )
+        self.assertGreaterEqual(len(selected), 1)
+        self.assertNotIn("gold_cu2_07_proc_faco", [ex["id"] for ex in selected])
+
+    def test_builtin_lio_fallback_uses_six_approved_options(self) -> None:
+        lio = ivm.BUILTIN_CANONICAL_FALLBACK["lente_intraocular"]
+        self.assertEqual(lio["defaultValue"], "monofocal")
+        self.assertEqual(
+            lio["options"],
+            [
+                "monofocal",
+                "monofocal tórico",
+                "de visión extendida",
+                "de visión extendida tórico",
+                "de visión continua",
+                "de visión continua tórico",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

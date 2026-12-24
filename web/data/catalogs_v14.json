@@ -2,7 +2,7 @@
   "schemaVersion": "14.2-fhir-r4",
   "fhirVersion": "4.0.1",
   "catalogCount": 14,
-  "itemCount": 104,
+  "itemCount": 103,
   "catalogs": {
     "01_identificacion": [
       {
@@ -4017,13 +4017,14 @@
             "id": "lio",
             "label": "LIO implantado",
             "type": "combobox",
-            "defaultValue": "plegable monofocal de una pieza",
+            "defaultValue": "monofocal",
             "options": [
-              "plegable monofocal de una pieza",
-              "plegable monofocal asférico",
-              "plegable tórico",
-              "plegable de rango extendido EDOF",
-              "plegable trifocal"
+              "monofocal",
+              "monofocal tórico",
+              "de visión extendida",
+              "de visión extendida tórico",
+              "de visión continua",
+              "de visión continua tórico"
             ],
             "fhir": {
               "resourceType": "Device",
@@ -4214,16 +4215,14 @@
             "id": "lente_intraocular",
             "label": "LIO implantado (editable)",
             "type": "combobox",
-            "defaultValue": "rígida de PMMA de tres piezas",
+            "defaultValue": "monofocal",
             "options": [
-              "monofocal asférica plegable de una pieza",
-              "monofocal tórica plegable",
-              "de rango extendido (EDOF)",
-              "de rango extendido (EDOF) tórica",
-              "trifocal difractiva",
-              "trifocal tórica",
-              "acrílica de tres piezas en surco ciliar",
-              "rígida de PMMA de tres piezas"
+              "monofocal",
+              "monofocal tórico",
+              "de visión extendida",
+              "de visión extendida tórico",
+              "de visión continua",
+              "de visión continua tórico"
             ],
             "fhir": {
               "resourceType": "Device",
@@ -5389,18 +5388,6 @@
       }
     ],
     "12_signos_alarma": [
-      {
-        "id": "alarma_posoperatoria_eps",
-        "catalogType": "12_signos_alarma",
-        "category": "A",
-        "group": "Posoperatorio EPS",
-        "label": "Signos de alarma posoperatorios — Ruta urgencias EPS",
-        "body": "Signos de alarma: Si durante los primeros quince (15) días posteriores al procedimiento presenta dolor ocular intenso que no cede, secreción espesa amarillenta o verdosa, disminución brusca de la agudeza visual, aumento marcado del enrojecimiento o edema palpebral, aparición súbita de miodesopsias abundantes (moscas flotantes) o fotopsias (destellos luminosos), acuda de inmediato al servicio de urgencias de su EPS para valoración prioritaria por oftalmología.",
-        "variables": [],
-        "renderer": "template",
-        "fhirResourceType": "Communication",
-        "fhirSectionLoinc": "69730-0"
-      },
       {
         "id": "alarma_posoperatoria_particular",
         "catalogType": "12_signos_alarma",

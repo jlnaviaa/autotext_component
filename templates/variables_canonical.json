@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.2.0",
   "fhirVersion": "4.0.1",
-  "generatedAt": "2026-12-24T17:19:44",
-  "scannedFiles": 103,
+  "generatedAt": "2026-12-24T18:41:15",
+  "scannedFiles": 102,
   "uniqueVariables": 120,
   "alias_map": {
     "ojo_intervenido": "ojo",
@@ -809,15 +809,7 @@
         "de visión extendida",
         "de visión extendida tórico",
         "de visión continua",
-        "de visión continua tórico",
-        "monofocal asférica plegable de una pieza",
-        "monofocal tórica plegable",
-        "de rango extendido (EDOF)",
-        "de rango extendido (EDOF) tórica",
-        "trifocal difractiva",
-        "trifocal tórica",
-        "acrílica de tres piezas en surco ciliar",
-        "rígida de PMMA de tres piezas"
+        "de visión continua tórico"
       ],
       "aliases": [
         "lente",
@@ -1675,7 +1667,7 @@
       "id": "lio",
       "label": "LIO implantado",
       "type": "combobox",
-      "defaultValue": "plegable monofocal de una pieza",
+      "defaultValue": "monofocal",
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
@@ -1689,11 +1681,12 @@
         "masterSheetColumn": "Device.implant.type"
       },
       "options": [
-        "plegable monofocal de una pieza",
-        "plegable monofocal asférico",
-        "plegable tórico",
-        "plegable de rango extendido EDOF",
-        "plegable trifocal"
+        "monofocal",
+        "monofocal tórico",
+        "de visión extendida",
+        "de visión extendida tórico",
+        "de visión continua",
+        "de visión continua tórico"
       ]
     },
     "lio_recomendado": {

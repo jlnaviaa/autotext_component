@@ -6,7 +6,7 @@ category: A
 group: "Cirugía de catarata"
 vars:
   - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
-  - {"id":"lente_intraocular","label":"LIO implantado (editable)","type":"combobox","defaultValue":"rígida de PMMA de tres piezas","options":["monofocal asférica plegable de una pieza","monofocal tórica plegable","de rango extendido (EDOF)","de rango extendido (EDOF) tórica","trifocal difractiva","trifocal tórica","acrílica de tres piezas en surco ciliar","rígida de PMMA de tres piezas"]}
+  - {"id":"lente_intraocular","label":"LIO implantado (editable)","type":"combobox","defaultValue":"monofocal","options":["monofocal","monofocal tórico","de visión extendida","de visión extendida tórico","de visión continua","de visión continua tórico"]}
   - {"id":"poder_lio","label":"Poder del LIO","type":"text","defaultValue":"+21.0 D"}
 siteSection: procedimientos
 source: google_sites

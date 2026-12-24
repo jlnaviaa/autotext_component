@@ -104,6 +104,7 @@ def evaluate_target(
     ollama_url: str = "",
     model_name: str = "",
     use_fewshot: bool = True,
+    leave_one_out: bool = True,
 ) -> dict[str, Any]:
     """Ejecuta evaluación completa sobre examples y resume métricas agregadas."""
     rows: list[dict[str, Any]] = []
@@ -111,6 +112,8 @@ def evaluate_target(
 
     for ex in examples:
         t0 = time.perf_counter()
+        ex_id = str(ex.get("id") or "")
+        exclude_ids = {ex_id} if (leave_one_out and ex_id) else None
         res = infer_document(
             body=str(ex.get("input_draft") or ""),
             catalog_id=str(ex.get("catalog") or "05_analisis_diagnostico"),
@@ -121,21 +124,22 @@ def evaluate_target(
             preferred_model=model_name,
             canonical_registry=registry,
             use_fewshot=use_fewshot,
+            exclude_gold_ids=exclude_ids,
         )
         elapsed = time.perf_counter() - t0
         latencies.append(elapsed)
 
-        rendered = render_md_document(
-            {
-                "id": str(ex.get("id") or "eval_item"),
-                "catalog": str(ex.get("catalog") or "05_analisis_diagnostico"),
-                "title": str(ex.get("title") or ex.get("id") or "Evaluacion"),
-                "category": str(ex.get("category") or "A"),
-                "vars": res["variables"],
-                "varsInference": res["varsInference"],
-            },
-            res["body"],
-        )
+        doc_meta: dict[str, Any] = {
+            "id": ex_id or "eval_item",
+            "catalog": str(ex.get("catalog") or "05_analisis_diagnostico"),
+            "title": str(ex.get("title") or ex_id or "Evaluacion"),
+            "category": str(ex.get("category") or "A"),
+            "vars": res["variables"],
+            "varsInference": res["varsInference"],
+        }
+        if ex.get("source") or len(res["body"].encode("utf-8")) > 1500:
+            doc_meta["source"] = str(ex.get("source") or "google_sites")
+        rendered = render_md_document(doc_meta, res["body"])
         audit = validate_rendered_markdown(
             rendered,
             f"{ex.get('id', 'eval_item')}.md",
@@ -196,6 +200,7 @@ def main() -> int:
     parser.add_argument("--gold", default=str(GOLD_DATASET_PATH), help="Ruta al dataset JSONL gold.")
     parser.add_argument("--include-tier0", action="store_true", help="Incluir línea base heurística Tier 0.")
     parser.add_argument("--no-fewshot", action="store_true", help="Desactivar ejemplos few-shot en la evaluación.")
+    parser.add_argument("--allow-self-fewshot", action="store_true", help="Permitir que un ejemplo sea su propio few-shot (desactiva leave-one-out).")
     parser.add_argument("--export-qlora", default="", help="Ruta JSONL de salida para entrenamiento QLoRA futuro.")
     parser.add_argument("--out-report", default=str(DEFAULT_REPORT_PATH), help="Ruta JSON del reporte de benchmark.")
     args = parser.parse_args()
@@ -246,6 +251,7 @@ def main() -> int:
                 ollama_url=resolved_url,
                 model_name=matched_tag,
                 use_fewshot=not args.no_fewshot,
+                leave_one_out=not args.allow_self_fewshot,
             )
         )
 
@@ -260,6 +266,7 @@ def main() -> int:
         "gold_dataset": str(gold_path),
         "examples_count": len(examples),
         "fewshot_enabled": not args.no_fewshot,
+        "leave_one_out": not args.allow_self_fewshot,
         "qlora_exported_count": qlora_count,
         "results": results,
     }
