@@ -28,6 +28,54 @@ from fhir_mapper import infer_variable_fhir_descriptor  # noqa: E402
 
 DEFAULT_OUT_PATH = ROOT_DIR / "templates" / "variables_canonical.json"
 
+CANONICAL_ALIAS_MAP: dict[str, str] = {
+    # Lateralidad
+    "ojo_intervenido": "ojo",
+    "ojo_operado": "ojo",
+    "ojo_intervenir": "ojo",
+    "lateralidad": "ojo",
+    # Examen físico bilateral OD | OI
+    "cristalino_od": "cris_od",
+    "cristalino_oi": "cris_oi",
+    "excavacion_od": "exc_od",
+    "excavacion_oi": "exc_oi",
+    "avl_sc_od": "avsc_od",
+    "avl_sc_oi": "avsc_oi",
+    "od_av_sc_lejos": "avsc_od",
+    "oi_av_sc_lejos": "avsc_oi",
+    "avl_cc_od": "avcc_od",
+    "avl_cc_oi": "avcc_oi",
+    "od_av_cc_lejos": "avcc_od",
+    "oi_av_cc_lejos": "avcc_oi",
+    # Biometría y LIO
+    "tipo_lente": "lente_intraocular",
+    "lente": "lente_intraocular",
+    "tipo_lente_consentimiento": "lente_intraocular",
+    "poder_lente": "poder_lio",
+    "eje_lente": "eje_torico",
+    "longitud_axial": "longitud_axial_mm",
+    "al_mm": "longitud_axial_mm",
+    "acd": "acd_mm",
+    "queratometria": "queratometria_k1_k2",
+    # Formulación CU-2
+    "antibiotico": "nombre_comercial_antibiotico",
+    "antibiotico_topico": "nombre_comercial_antibiotico",
+    "corticoide": "nombre_comercial_corticoide",
+    "corticoide_topico": "nombre_comercial_corticoide",
+    "aine": "nombre_comercial_aine",
+    "aine_topico": "nombre_comercial_aine",
+    # Control y sede
+    "ubicacion_control": "sede_control",
+    "consultorio_control": "sede_control",
+    "hora_control": "control_hora",
+    "fecha_control": "control_fecha_texto",
+}
+
+
+def resolve_canonical_id(var_id: str) -> str:
+    """Devuelve el identificador canónico para un alias conocido, o el mismo id si no aplica."""
+    return CANONICAL_ALIAS_MAP.get(var_id, var_id)
+
 
 def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]:
     """Construye el diccionario canónico en memoria sin modificar ningún fichero `.md`."""
@@ -83,6 +131,10 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
                         entry["options_seen"].add(opt_s)
                         entry["options_ordered"].append(opt_s)
 
+    aliases_by_canonical: dict[str, list[str]] = {}
+    for alias_id, canon_id in CANONICAL_ALIAS_MAP.items():
+        aliases_by_canonical.setdefault(canon_id, []).append(alias_id)
+
     variables_map: dict[str, dict[str, Any]] = {}
     ranked_ids = sorted(buckets.keys(), key=lambda k: (-buckets[k]["count"], k))
 
@@ -110,6 +162,8 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
             rec["options"] = b["options_ordered"]
         if b["placeholders"]:
             rec["placeholder"] = b["placeholders"].most_common(1)[0][0]
+        if vid in aliases_by_canonical:
+            rec["aliases"] = sorted(aliases_by_canonical[vid])
         variables_map[vid] = rec
 
     priority_summary: list[dict[str, Any]] = []
@@ -128,11 +182,12 @@ def build_canonical_registry(catalogs_dir: Path | None = None) -> dict[str, Any]
         priority_summary.append(compact)
 
     return {
-        "schemaVersion": "1.1.0",
+        "schemaVersion": "1.2.0",
         "fhirVersion": "4.0.1",
         "generatedAt": datetime.now().isoformat(timespec="seconds"),
         "scannedFiles": scanned_files,
         "uniqueVariables": len(variables_map),
+        "alias_map": dict(CANONICAL_ALIAS_MAP),
         "priorityPromptSummary": priority_summary,
         "variables": variables_map,
     }

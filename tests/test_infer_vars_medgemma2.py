@@ -266,6 +266,137 @@ class TestInferVarsMedGemma2(unittest.TestCase):
         self.assertEqual(obs_power["valueQuantity"]["code"], "diop")
         self.assertEqual(obs_power["extension"][0]["valueString"], "Observation.lensPower")
 
+    def test_select_fewshot_examples_by_catalog_and_fallback(self) -> None:
+        exact = ivm.select_fewshot_examples("07_descripcion_procedimiento", max_examples=2)
+        self.assertGreaterEqual(len(exact), 1)
+        self.assertEqual(exact[0]["catalog"], "07_descripcion_procedimiento")
+
+        fallback = ivm.select_fewshot_examples("99_catalogo_inexistente", max_examples=2)
+        self.assertEqual(len(fallback), 2)
+        self.assertFalse(fallback[0]["is_negative_control"])
+        self.assertTrue(fallback[1]["is_negative_control"])
+
+    def test_alias_map_canonicalizes_legacy_ids_in_postprocess(self) -> None:
+        reg = {
+            "variables": {},
+            "alias_map": {"ojo_intervenido": "ojo", "poder_lente": "poder_lio"},
+        }
+        body = "Faco en {{ojo_intervenido}} con LIO de {{poder_lente}} D."
+        vars_in = [
+            {"id": "ojo_intervenido", "label": "Ojo", "type": "select", "defaultValue": "ojo derecho", "options": ["ojo derecho", "ojo izquierdo"]},
+            {"id": "poder_lente", "label": "Poder", "type": "number", "defaultValue": "21.0"},
+        ]
+        out_body, out_vars, notes = ivm.postprocess_inferred_result(
+            body, vars_in, "07_descripcion_procedimiento", "A", reg
+        )
+        self.assertIn("{{ojo}}", out_body)
+        self.assertIn("{{poder_lio}}", out_body)
+        self.assertNotIn("{{ojo_intervenido}}", out_body)
+        self.assertEqual([v["id"] for v in out_vars], ["ojo", "poder_lio"])
+        self.assertTrue(any("Alias canónico" in n for n in notes))
+
+    def test_infer_with_medgemma2_injects_fewshot_messages_into_payload(self) -> None:
+        captured: list[dict] = []
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self) -> bytes:
+                body = json.dumps(
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "body": "Nota en {{ojo}}.",
+                                    "variables": [
+                                        {
+                                            "id": "ojo",
+                                            "label": "Ojo",
+                                            "type": "select",
+                                            "defaultValue": "ojo derecho",
+                                            "options": ["ojo derecho", "ojo izquierdo"],
+                                        }
+                                    ],
+                                }
+                            )
+                        }
+                    }
+                )
+                return body.encode("utf-8")
+
+        def _fake_urlopen(req, timeout=180):
+            captured.append(json.loads(req.data.decode("utf-8")))
+            return _FakeResp()
+
+        with mock.patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            res_on = ivm.infer_with_medgemma2(
+                body="Nota en ojo derecho.",
+                catalog_id="07_descripcion_procedimiento",
+                title="Prueba fewshot",
+                category="A",
+                canonical_registry={"priorityPromptSummary": []},
+                base_url="http://LEGION:11434",
+                model="medgemma2-oftalmo:latest",
+                use_fewshot=True,
+            )
+            res_off = ivm.infer_with_medgemma2(
+                body="Nota en ojo derecho.",
+                catalog_id="07_descripcion_procedimiento",
+                title="Prueba sin fewshot",
+                category="A",
+                canonical_registry={"priorityPromptSummary": []},
+                base_url="http://LEGION:11434",
+                model="medgemma2-oftalmo:latest",
+                use_fewshot=False,
+            )
+
+        self.assertIsNotNone(res_on)
+        self.assertIsNotNone(res_off)
+        # Con few-shot: system + (user/assistant * N) + user final => > 2 mensajes
+        self.assertGreater(len(captured[0]["messages"]), 2)
+        self.assertEqual(captured[0]["messages"][1]["role"], "user")
+        self.assertEqual(captured[0]["messages"][2]["role"], "assistant")
+        # Sin few-shot: solo system + user
+        self.assertEqual(len(captured[1]["messages"]), 2)
+
+    def test_record_feedback_updates_prefs_and_optionally_appends_gold(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            md_file = tmp / "ficha_demo.md"
+            md_file.write_text(
+                "---\n"
+                "id: ficha_demo\n"
+                "catalog: 08_formulacion_medica\n"
+                'title: "Demo feedback"\n'
+                "category: B\n"
+                "vars:\n"
+                '  - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo"]}\n'
+                "---\n"
+                "Aplicar en {{ojo}}.\n",
+                encoding="utf-8",
+            )
+            prefs_file = tmp / "prefs.json"
+            gold_file = tmp / "gold.jsonl"
+
+            r1 = ivm.record_feedback(
+                md_file, prefs_path=prefs_file, gold_path=gold_file, notes="Ajuste 1", append_gold=True
+            )
+            r2 = ivm.record_feedback(
+                md_file, prefs_path=prefs_file, gold_path=gold_file, notes="Ajuste 2", append_gold=True
+            )
+            self.assertTrue(r1["ok"] and r2["ok"])
+            prefs = json.loads(prefs_file.read_text(encoding="utf-8"))
+            self.assertEqual(prefs["total_user_improvements_learned"], 2)
+            self.assertEqual(len(prefs["feedback_history"]), 2)
+            # Deduplicación por id en JSONL
+            gold_lines = [ln for ln in gold_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            self.assertEqual(len(gold_lines), 1)
+            self.assertEqual(json.loads(gold_lines[0])["notes"], "Ajuste 2")
+
 
 if __name__ == "__main__":
     unittest.main()

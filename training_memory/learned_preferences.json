@@ -1,7 +1,9 @@
 {
-  "schema_version": "1.0.0",
-  "agent_name": "template-assistant",
-  "updated_at": "2026-11-22 23:12:35",
+  "schema_version": "2.0.0",
+  "agent_name": "medgemma2-var-inference",
+  "updated_at": "2026-12-24",
+  "canonical_alias_ref": "templates/variables_canonical.json",
+  "gold_dataset_ref": "training_memory/var_inference_gold.jsonl",
   "total_templates_tracked": 17,
   "total_user_improvements_learned": 0,
   "learned_variable_defaults": {
@@ -241,9 +243,84 @@
       "defaultValue": "14 mmHg"
     },
     "ojo": {
-      "label": "Ojo Operado",
+      "label": "Ojo",
       "type": "select",
-      "defaultValue": "derecho"
+      "defaultValue": "ojo derecho"
+    },
+    "motivo_cirugia_cristalino": {
+      "label": "Motivo principal",
+      "type": "select",
+      "defaultValue": "disminución progresiva de la agudeza visual por catarata"
+    },
+    "sintomas_visuales": {
+      "label": "Síntomas visuales",
+      "type": "combobox",
+      "defaultValue": "visión borrosa y deslumbramiento nocturno"
+    },
+    "indicacion_cristalino": {
+      "label": "Indicación quirúrgica",
+      "type": "select",
+      "defaultValue": "catarata que compromete la agudeza visual"
+    },
+    "lio_recomendado": {
+      "label": "LIO recomendado",
+      "type": "combobox",
+      "defaultValue": "monofocal"
+    },
+    "lente_intraocular": {
+      "label": "Tipo de LIO",
+      "type": "combobox",
+      "defaultValue": "monofocal"
+    },
+    "proposito_qx": {
+      "label": "Propósito quirúrgico",
+      "type": "select",
+      "defaultValue": "cirugía de catarata"
+    },
+    "formula_biometria": {
+      "label": "Fórmula biométrica",
+      "type": "select",
+      "defaultValue": "Barrett Universal II"
+    },
+    "nombre_comercial_antibiotico": {
+      "label": "Antibiótico tópico",
+      "type": "combobox",
+      "defaultValue": "OFTAMOX (moxifloxacino 0.5% solución oftálmica)"
+    },
+    "nombre_comercial_corticoide": {
+      "label": "Corticoide tópico",
+      "type": "combobox",
+      "defaultValue": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)"
+    },
+    "nombre_comercial_aine": {
+      "label": "AINE tópico",
+      "type": "combobox",
+      "defaultValue": "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)"
+    },
+    "control_dia": {
+      "label": "Día de control (DD)",
+      "type": "text",
+      "defaultValue": "25"
+    },
+    "control_mes": {
+      "label": "Mes de control (MM)",
+      "type": "select",
+      "defaultValue": "diciembre"
+    },
+    "control_anio": {
+      "label": "Año de control (AAAA)",
+      "type": "text",
+      "defaultValue": "2026"
+    },
+    "control_hora": {
+      "label": "Hora de control (opcional)",
+      "type": "text",
+      "defaultValue": "8:00 a. m."
+    },
+    "sede_control": {
+      "label": "Sede de control",
+      "type": "select",
+      "defaultValue": "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; calle 5D # 38A-35, Santiago de Cali, Valle del Cauca."
     },
     "incision": {
       "label": "Incisión (mm)",
@@ -500,8 +577,77 @@
       "I"
     ],
     "ojo": [
-      "derecho",
-      "izquierdo"
+      "ojo derecho",
+      "ojo izquierdo",
+      "ambos ojos"
+    ],
+    "motivo_cirugia_cristalino": [
+      "disminución progresiva de la agudeza visual por catarata",
+      "deseo de independencia de gafas mediante extracción de cristalino con propósito refractivo"
+    ],
+    "indicacion_cristalino": [
+      "catarata que compromete la agudeza visual",
+      "extracción de cristalino con propósito refractivo"
+    ],
+    "lio_recomendado": [
+      "monofocal",
+      "monofocal tórico",
+      "de visión extendida",
+      "de visión extendida tórico",
+      "de visión continua",
+      "de visión continua tórico"
+    ],
+    "lente_intraocular": [
+      "monofocal",
+      "monofocal tórico",
+      "de visión extendida",
+      "de visión extendida tórico",
+      "de visión continua",
+      "de visión continua tórico"
+    ],
+    "proposito_qx": [
+      "cirugía de catarata",
+      "extracción de cristalino con propósito refractivo"
+    ],
+    "formula_biometria": [
+      "Barrett Universal II",
+      "Barrett Toric",
+      "Kane",
+      "SRK/T",
+      "Haigis"
+    ],
+    "nombre_comercial_antibiotico": [
+      "OFTAMOX (moxifloxacino 0.5% solución oftálmica)",
+      "Vigamox (moxifloxacino 0.5% solución oftálmica)",
+      "Moxifloxacino 0.5% solución oftálmica"
+    ],
+    "nombre_comercial_corticoide": [
+      "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+      "Prednefrin Forte (prednisolona 1% suspensión oftálmica)",
+      "Prednisolona 1% suspensión oftálmica"
+    ],
+    "nombre_comercial_aine": [
+      "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)",
+      "Nevanac (nepafenaco 0.1% suspensión oftálmica)",
+      "Nepafenaco 0.1% suspensión oftálmica"
+    ],
+    "control_mes": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "sede_control": [
+      "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; calle 5D # 38A-35, Santiago de Cali, Valle del Cauca.",
+      "Clínica Nuestra Señora del Palmar, consultorio 104; calle 31 # 31-63, Palmira, Valle del Cauca (WhatsApp 316 4499355 / Cel. 304 2502027)."
     ],
     "ojo_intervenido": [
       "ojo derecho",
@@ -574,5 +720,23 @@
     "Variables que incluyen ambos ojos o generales sin _od/_oi ocupan el 100% del ancho de la columna izquierda.",
     "Toda variable lleva defaultValue con su hallazgo fisiológico normal."
   ],
-  "recent_improvements": []
+  "pilot_defaults_cu2": {
+    "antibiotic": "OFTAMOX (moxifloxacino 0.5% solución oftálmica)",
+    "topical_corticosteroid": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+    "nsaid": "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)",
+    "control_date_format": "{{control_dia}} de {{control_mes}} de {{control_anio}}",
+    "sites": [
+      "Centro Profesional Edificio Vida (Edificio de Colores), torre 1, consultorio 1122; calle 5D # 38A-35, Santiago de Cali, Valle del Cauca.",
+      "Clínica Nuestra Señora del Palmar, consultorio 104; calle 31 # 31-63, Palmira, Valle del Cauca (WhatsApp 316 4499355 / Cel. 304 2502027)."
+    ]
+  },
+  "catalog_variable_policies": {
+    "01..07": "Categoría A estricta: prohibido crear variables de datos personales (PII).",
+    "03": "Usar pares bilaterales con sufijo _od y _oi para grilla 2 columnas (OD | OI).",
+    "08": "Horarios posológicos fijos estandarizados; parametrizar únicamente ojo y 3 combobox comerciales.",
+    "09": "Medidas generales no farmacológicas: evitar sobre-parametrización y fármacos.",
+    "14": "Directorio fijo de convenios y ópticas: evitar sobre-parametrización."
+  },
+  "recent_improvements": [],
+  "feedback_history": []
 }

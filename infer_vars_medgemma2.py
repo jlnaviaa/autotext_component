@@ -29,6 +29,7 @@ import sys
 import tempfile
 import unicodedata
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +62,8 @@ from fhir_mapper import (  # noqa: E402
 )
 
 CANONICAL_VARS_PATH = ROOT_DIR / "templates" / "variables_canonical.json"
+GOLD_DATASET_PATH = ROOT_DIR / "training_memory" / "var_inference_gold.jsonl"
+LEARNED_PREFERENCES_PATH = ROOT_DIR / "training_memory" / "learned_preferences.json"
 
 ALLOWED_VAR_TYPES = {"text", "textarea", "select", "combobox", "number", "date"}
 
@@ -224,6 +227,216 @@ def load_canonical_registry(registry_path: Path | None = None) -> dict[str, Any]
     return {
         "priorityPromptSummary": summary[:30],
         "variables": merged_vars,
+        "alias_map": dict(data.get("alias_map") or {}),
+    }
+
+
+def load_gold_examples(gold_path: Path | None = None) -> list[dict[str, Any]]:
+    """Carga ejemplos válidos desde training_memory/var_inference_gold.jsonl."""
+    path = gold_path or GOLD_DATASET_PATH
+    if not path.exists():
+        return []
+    examples: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = line.strip()
+        if not raw:
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and obj.get("input_draft") and "expected_body" in obj:
+            examples.append(obj)
+    return examples
+
+
+def select_fewshot_examples(
+    catalog_id: str,
+    max_examples: int = 2,
+    gold_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Selecciona hasta max_examples priorizando el mismo catálogo y luego 1 positivo/1 negativo."""
+    if max_examples <= 0:
+        return []
+    all_ex = load_gold_examples(gold_path)
+    if not all_ex:
+        return []
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def _add(ex: dict[str, Any]) -> None:
+        eid = str(ex.get("id") or "")
+        if len(selected) >= max_examples or (eid and eid in seen_ids):
+            return
+        if eid:
+            seen_ids.add(eid)
+        selected.append(ex)
+
+    for ex in all_ex:
+        if str(ex.get("catalog") or "") == catalog_id:
+            _add(ex)
+    if len(selected) < max_examples:
+        for ex in all_ex:
+            if not ex.get("is_negative_control"):
+                _add(ex)
+                break
+    if len(selected) < max_examples:
+        for ex in all_ex:
+            if ex.get("is_negative_control"):
+                _add(ex)
+                break
+    return selected[:max_examples]
+
+
+def format_fewshot_messages(examples: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Formatea ejemplos gold como pares user/assistant para /api/chat."""
+    msgs: list[dict[str, str]] = []
+    for ex in examples:
+        payload = {
+            "body": str(ex.get("expected_body") or ""),
+            "variables": list(ex.get("expected_vars") or []),
+        }
+        msgs.append({"role": "user", "content": str(ex.get("input_draft") or "").strip()})
+        msgs.append({"role": "assistant", "content": json.dumps(payload, ensure_ascii=False)})
+    return msgs
+
+
+def load_learned_preferences(prefs_path: Path | None = None) -> dict[str, Any]:
+    """Carga learned_preferences.json (si existe) con defaults seguros."""
+    path = prefs_path or LEARNED_PREFERENCES_PATH
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_catalog_policy(prefs: dict[str, Any], catalog_id: str) -> str:
+    policies = prefs.get("catalog_variable_policies")
+    if not isinstance(policies, dict):
+        return ""
+    num = catalog_id.split("_", 1)[0]
+    if num in policies:
+        return str(policies[num])
+    if catalog_id in policies:
+        return str(policies[catalog_id])
+    if num.isdigit() and 1 <= int(num) <= 7 and "01..07" in policies:
+        return str(policies["01..07"])
+    return ""
+
+
+def record_feedback(
+    md_path: Path,
+    *,
+    prefs_path: Path | None = None,
+    gold_path: Path | None = None,
+    notes: str = "",
+    append_gold: bool = False,
+    source_draft: str = "",
+) -> dict[str, Any]:
+    """Registra mejoras curadas de una ficha .md en learned_preferences.json (y opcionalmente var_inference_gold.jsonl)."""
+    if not md_path.exists():
+        return {"ok": False, "error": f"Archivo no encontrado: {md_path}"}
+    raw = md_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+    meta, body, fm_errors = parse_frontmatter(raw, md_path.name)
+    if fm_errors:
+        return {"ok": False, "error": "; ".join(fm_errors)}
+
+    catalog_id = str(meta.get("catalog") or md_path.parent.name).strip()
+    title = str(meta.get("title") or md_path.stem).strip()
+    category = str(meta.get("category") or "A").strip().upper()
+    vars_list = [v for v in (meta.get("vars") or []) if isinstance(v, dict) and v.get("id")]
+
+    p_path = prefs_path or LEARNED_PREFERENCES_PATH
+    prefs = load_learned_preferences(p_path)
+    if not prefs:
+        prefs = {
+            "schema_version": "2.0.0",
+            "agent_name": "medgemma2-var-inference",
+            "total_user_improvements_learned": 0,
+            "learned_variable_defaults": {},
+            "learned_select_options": {},
+            "feedback_history": [],
+        }
+
+    defaults = prefs.setdefault("learned_variable_defaults", {})
+    select_opts = prefs.setdefault("learned_select_options", {})
+    history = prefs.setdefault("feedback_history", [])
+
+    for v in vars_list:
+        vid = str(v["id"]).strip()
+        defaults[vid] = {
+            "label": str(v.get("label") or _humanize_id(vid)).strip(),
+            "type": str(v.get("type") or "text").strip(),
+            "defaultValue": str(v.get("defaultValue") or "").strip(),
+        }
+        if isinstance(v.get("options"), list) and v["options"]:
+            existing_o = list(select_opts.get(vid) or [])
+            for opt in v["options"]:
+                opt_s = str(opt).strip()
+                if opt_s and opt_s not in existing_o:
+                    existing_o.append(opt_s)
+            select_opts[vid] = existing_o
+
+    timestamp = datetime.now().isoformat(timespec="seconds")
+    history.append(
+        {
+            "timestamp": timestamp,
+            "file": str(md_path.name),
+            "catalog": catalog_id,
+            "vars_count": len(vars_list),
+            "notes": notes.strip(),
+            "appended_gold": bool(append_gold),
+        }
+    )
+    prefs["total_user_improvements_learned"] = int(prefs.get("total_user_improvements_learned") or 0) + 1
+    prefs["updated_at"] = datetime.now().strftime("%Y-%m-%d")
+    p_path.parent.mkdir(parents=True, exist_ok=True)
+    p_path.write_text(json.dumps(prefs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    gold_id = ""
+    if append_gold:
+        g_path = gold_path or GOLD_DATASET_PATH
+        cat_num = catalog_id.split("_", 1)[0]
+        gold_id = sanitize_var_id(f"feedback_{cat_num}_{md_path.stem}")
+        draft_text = source_draft.strip() or body.strip()
+        new_rec = {
+            "id": gold_id,
+            "use_case": "FEEDBACK",
+            "catalog": catalog_id,
+            "category": category,
+            "is_negative_control": len(vars_list) == 0,
+            "title": title,
+            "input_draft": draft_text,
+            "expected_body": body.strip(),
+            "expected_vars": vars_list,
+            "must_not_create_vars": [],
+            "notes": notes.strip() or "Ejemplo curado vía --record-feedback",
+        }
+        kept_lines: list[str] = []
+        if g_path.exists():
+            for ln in g_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if not ln.strip():
+                    continue
+                try:
+                    existing_obj = json.loads(ln)
+                    if isinstance(existing_obj, dict) and existing_obj.get("id") == gold_id:
+                        continue
+                except json.JSONDecodeError:
+                    pass
+                kept_lines.append(ln.strip())
+        kept_lines.append(json.dumps(new_rec, ensure_ascii=False))
+        g_path.parent.mkdir(parents=True, exist_ok=True)
+        g_path.write_text("\n".join(kept_lines) + "\n", encoding="utf-8")
+
+    return {
+        "ok": True,
+        "prefs_path": str(p_path),
+        "total_improvements": prefs["total_user_improvements_learned"],
+        "vars_recorded": len(vars_list),
+        "gold_id": gold_id,
     }
 
 
@@ -356,12 +569,19 @@ def infer_with_medgemma2(
     base_url: str,
     model: str,
     existing_vars: list[dict[str, Any]] | None = None,
+    *,
+    use_fewshot: bool = True,
+    gold_path: Path | None = None,
+    prefs_path: Path | None = None,
 ) -> tuple[str, list[dict[str, Any]]] | None:
     """Invoca MedGemma 2 en LEGION (:11434) con Structured Outputs (JSON Schema estricto)."""
     purity_rule = CATALOG_PURITY_INSTRUCTIONS.get(
         catalog_id,
         "Conserva únicamente la información clínica propia de este componente.",
     )
+    prefs = load_learned_preferences(prefs_path)
+    policy_note = _resolve_catalog_policy(prefs, catalog_id)
+    policy_hint = f"\nPolítica específica del catálogo ({catalog_id}): {policy_note}" if policy_note else ""
     cat_a_rule = (
         "CATEGORÍA A ESTRICTA: PROHIBIDO crear variables de datos personales "
         "(nombre, apellido, documento, cédula, identificación, fecha_actual, fecha_consulta)."
@@ -407,8 +627,15 @@ def infer_with_medgemma2(
         "y `fhirPath` estándar (ej. `Observation.valueQuantity`, `Device.type.text`, `Procedure.bodySite`).\n"
         "9. CORRESPONDENCIA 1:1: Cada `{{id}}` usado en `body` DEBE estar declarado en `variables`, y ninguna variable "
         "declarada debe quedar sin usar en `body`."
+        f"{policy_hint}"
         f"{existing_hint}"
     )
+
+    fewshot_msgs: list[dict[str, str]] = []
+    if use_fewshot:
+        fewshot_msgs = format_fewshot_messages(
+            select_fewshot_examples(catalog_id, max_examples=2, gold_path=gold_path)
+        )
 
     is_thinking_arch = any(
         k in model.lower() for k in ("medgemma", "gemma4", "qwen3", "deepseek", "qwq")
@@ -417,6 +644,7 @@ def infer_with_medgemma2(
         "model": model,
         "messages": [
             {"role": "system", "content": system_prompt},
+            *fewshot_msgs,
             {"role": "user", "content": body.strip()},
         ],
         "stream": False,
@@ -622,6 +850,7 @@ def postprocess_inferred_result(
     """
     notes: list[str] = []
     canonical_vars: dict[str, dict[str, Any]] = canonical_registry.get("variables") or {}
+    alias_map: dict[str, str] = canonical_registry.get("alias_map") or {}
     existing_map = {
         str(v["id"]).strip(): v
         for v in (existing_vars or [])
@@ -636,6 +865,11 @@ def postprocess_inferred_result(
             continue
         orig_id = str(raw_v["id"]).strip()
         clean_id = sanitize_var_id(orig_id)
+        if clean_id in alias_map:
+            canon_id = str(alias_map[clean_id]).strip()
+            if canon_id != clean_id:
+                notes.append(f"Alias canónico aplicado: '{clean_id}' -> '{canon_id}'")
+                clean_id = canon_id
         if clean_id != orig_id:
             work_body = re.sub(
                 r"\{\{\s*" + re.escape(orig_id) + r"\s*\}\}",
@@ -722,6 +956,18 @@ def postprocess_inferred_result(
             work_body = deterministic_tier0_clean(work_body, catalog_id)
             already_in_body.add(cand_id)
             notes.append(f"Enlazado placeholder omitido en cuerpo para variable declarada: '{{{{{cand_id}}}}}'")
+
+    # Remapear cualquier {{alias}} residual en work_body hacia su ID canónico
+    if alias_map:
+        for vid in list(dict.fromkeys(VAR_TOKEN_RE.findall(work_body))):
+            if vid in alias_map and alias_map[vid] != vid:
+                canon_id = str(alias_map[vid]).strip()
+                work_body = re.sub(
+                    r"\{\{\s*" + re.escape(vid) + r"\s*\}\}",
+                    f"{{{{{canon_id}}}}}",
+                    work_body,
+                )
+                notes.append(f"Alias canónico en cuerpo: '{vid}' -> '{canon_id}'")
 
     # Gate 4: Correspondencia estricta 1:1 con {{vars}} presentes en work_body
     used_ordered: list[str] = []
@@ -820,6 +1066,7 @@ def infer_document(
     ollama_url: str = "",
     preferred_model: str = "",
     canonical_registry: dict[str, Any] | None = None,
+    use_fewshot: bool = True,
 ) -> dict[str, Any]:
     """
     Infere variables para un cuerpo clínico usando MedGemma 2 (LEGION :11434) si está disponible,
@@ -845,6 +1092,7 @@ def infer_document(
                     base_url=resolved_url,
                     model=model,
                     existing_vars=existing_vars,
+                    use_fewshot=use_fewshot,
                 )
                 if slm_res is not None:
                     raw_body, raw_vars = slm_res
@@ -929,6 +1177,7 @@ def infer_file(
     dry_run: bool = False,
     auto_confirm: bool = True,
     canonical_registry: dict[str, Any] | None = None,
+    use_fewshot: bool = True,
 ) -> dict[str, Any]:
     """Infiere o refina variables sobre un archivo `.md` existente preservando sus metadatos."""
     original_raw = md_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
@@ -951,6 +1200,7 @@ def infer_file(
         ollama_url=ollama_url,
         preferred_model=preferred_model,
         canonical_registry=canonical_registry,
+        use_fewshot=use_fewshot,
     )
 
     new_meta = copy.deepcopy(meta)
@@ -1098,9 +1348,35 @@ def main() -> int:
     parser.add_argument("--json-summary", action="store_true", help="Imprimir resumen JSON compacto al final.")
     parser.add_argument("--fhir-out", default="", help="Ruta opcional para exportar Bundle HL7 FHIR R4 (.json).")
     parser.add_argument("--print-fhir", action="store_true", help="Imprimir Bundle HL7 FHIR R4 generado en consola.")
+    parser.add_argument("--record-feedback", default="", help="Registrar ficha .md curada en learned_preferences.json.")
+    parser.add_argument("--feedback-note", default="", help="Nota breve de mejora para --record-feedback.")
+    parser.add_argument("--append-gold", action="store_true", help="Agregar/reemplazar ejemplo en var_inference_gold.jsonl.")
+    parser.add_argument("--draft-source", default="", help="Texto borrador original opcional para --append-gold.")
+    parser.add_argument("--no-fewshot", action="store_true", help="Desactivar inyección de ejemplos few-shot.")
     args = parser.parse_args()
 
+    if args.record_feedback:
+        fb_path = Path(args.record_feedback)
+        if not fb_path.is_absolute():
+            fb_path = (ROOT_DIR / fb_path).resolve()
+        fb_res = record_feedback(
+            fb_path,
+            notes=args.feedback_note,
+            append_gold=args.append_gold,
+            source_draft=args.draft_source,
+        )
+        if not fb_res.get("ok"):
+            print(f"[ERROR] {fb_res.get('error')}", file=sys.stderr)
+            return 1
+        gold_tag = f" | gold={fb_res['gold_id']}" if fb_res.get("gold_id") else ""
+        print(
+            f"[FEEDBACK] Registrado {fb_path.name} ({fb_res['vars_recorded']} vars, "
+            f"total={fb_res['total_improvements']}{gold_tag})"
+        )
+        return 0
+
     registry = load_canonical_registry()
+    use_fewshot = not args.no_fewshot
 
     # Modo 1: Crear ficha nueva desde texto natural (--draft)
     if args.draft:
@@ -1121,6 +1397,7 @@ def main() -> int:
             ollama_url=args.ollama_url,
             preferred_model=args.model,
             canonical_registry=registry,
+            use_fewshot=use_fewshot,
         )
         meta: dict[str, Any] = {
             "id": fid,
@@ -1205,6 +1482,7 @@ def main() -> int:
             dry_run=args.dry_run,
             auto_confirm=args.yes,
             canonical_registry=registry,
+            use_fewshot=use_fewshot,
         )
         if info.get("error"):
             failures += 1

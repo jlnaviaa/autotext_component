@@ -1,21 +1,19 @@
 ---
 id: analisis_preconsulta_lio_premium
 catalog: 05_analisis_diagnostico
-title: "Prequirúrgico — Preconsulta de LIO convencional vs. premium"
+title: "Prequirúrgico — Análisis de cirugía de catarata / RLE y tipos de LIO"
 category: A
 group: "Prequirúrgico"
 siteSection: consulta_prequirurgico
 source: google_sites
 vars:
   - {"id":"ojo","label":"Ojo a intervenir","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
-  - {"id":"lio_recomendado","label":"LIO recomendado","type":"combobox","defaultValue":"con filtros (visión lejana)","options":["con filtros (visión lejana)","de visión o rango extendido EDOF (visión lejana e intermedia)","multifocal (visión lejos y cerca)","trifocal (visión lejos, intermedia y cerca)","tórico para corrección de astigmatismo"]}
+  - {"id":"indicacion_cristalino","label":"Indicación quirúrgica","type":"select","defaultValue":"catarata que compromete la agudeza visual","options":["catarata que compromete la agudeza visual","extracción de cristalino con propósito refractivo"]}
+  - {"id":"lio_recomendado","label":"LIO recomendado","type":"combobox","defaultValue":"monofocal","options":["monofocal","monofocal tórico","de visión extendida","de visión extendida tórico","de visión continua","de visión continua tórico"]}
 ---
-Motivo de consulta: Tiene pendiente cirugía de catarata.
-Enfermedad actual: Paciente interesado en mayor información acerca de LIO premium. Tiene pendiente cirugía de catarata con implante de LIO en {{ojo}}.
+Análisis prequirúrgico de cirugía de cristalino ({{ojo}}):
+Paciente candidato a facoemulsificación con implante de LIO en {{ojo}} por {{indicacion_cristalino}}.
 
-Análisis:
-Paciente con catarata significativa que compromete la AV. Se indica procedimiento de extracción de cristalino asistida por facoemulsificación con implante de LIO en {{ojo}}.
+Se explica el procedimiento quirúrgico y las opciones de LIO disponibles: monofocal, visión extendida y visión continua, cada una con o sin toricidad para corrección de astigmatismo. Se aclara que ningún LIO excluye por completo la posibilidad de requerir gafas posoperatorias, pues el resultado visual final depende también del resto de estructuras oculares y paraclínicos complementarios. Se informan riesgos y expectativas realistas: disfotopsias (halos o deslumbramiento), opacidad capsular posterior susceptible de capsulotomía con láser YAG, complicaciones intra y posoperatorias infrecuentes, y recambio de LIO únicamente en situaciones excepcionales y de común acuerdo con el equipo médico.
 
-Se explica que durante el procedimiento se puede implantar un lente ofrecido por la EPS (convencional) o un lente que posee mejores características, diseño y materiales. El uso de estos LIO no excluye la posibilidad de requerir el uso de gafas (corrección óptica) después del procedimiento quirúrgico, teniendo en cuenta que el resultado visual final no solo depende del desarrollo de la cirugía, sino que es indispensable evaluar y examinar (incluso con exámenes paraclínicos adicionales) el resto de estructuras del globo ocular después de la intervención.
-
-Después de haber interrogado al paciente sobre sus expectativas y ocupación se recomienda LIO {{lio_recomendado}} para implantar durante el procedimiento quirúrgico. También se le informa que el recambio del LIO es una opción, pero dicho procedimiento solo se realiza bajo condiciones excepcionales y de común acuerdo con el equipo médico a cargo de su caso.
+Según expectativas visuales y ocupación, se recomienda LIO {{lio_recomendado}}. Se vincula con consentimiento informado específico antes de la intervención.

@@ -4,7 +4,7 @@
   "project_name": "autotext_component",
   "phase": "active",
   "updated_at": "2026-12-24",
-  "active_conversation_id": "e6bebb83-0103-426d-a571-3878572c345e",
+  "active_conversation_id": "6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (100 clean active items), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
@@ -55,14 +55,14 @@
   "cu2_var_inference_plan": {
     "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
     "roadmap_json": "training_memory/cu2_var_inference_roadmap.json",
-    "execution_status": "awaiting_user_approval",
-    "next_atomic_task": "M1_cu2_clinical_catalog_cards",
+    "execution_status": "completed",
+    "next_atomic_task": "none",
     "frequent_use_cases_count": 8,
     "includes_lasers": ["YAG-láser (capsulotomía posterior, iridotomía periférica, vitreolisis)", "EXCIMER-láser (LASIK / PRK / ablación refractiva corneal)"],
     "pilot_case": "CU-2 (Catarata y extracción de cristalino con propósito refractivo / RLE)"
   },
   "next_steps": [
-    "[awaiting_user_approval] Execute CU-2 Catarata/RLE pilot & variable inference training in 4 micro-tasks (M1..M4) per docs/plan_cu2_catarata_rle_var_inference.md and training_memory/cu2_var_inference_roadmap.json",
+    "CU-2 Catarata/RLE pilot (M1..M4) completed; optional when LEGION :11434 is online: run eval_var_inference.py and ollama create medgemma2-autotext -f Modelfile.medgemma2-autotext",
     "Confirm 4-point clinical consultation sign-off on https://jlnaviaa.github.io/autotext_component/ (9 quick filters, OD-OI grid, editable LIO combobox, Plantilla_Verum.svg print & Alt+F HL7 FHIR R4 export)"
   ]
 }

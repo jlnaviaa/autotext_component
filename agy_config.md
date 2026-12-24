@@ -4,11 +4,11 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (plan CU-2 Catarata/RLE + inferencia `{{vars}}` guardado; E2E/FHIR/PWA verificados)
+- **Fase**: activo (piloto CU-2 `M1..M4` completado)
 - **Ultimo cambio**: 2026-12-24
-- **Proximo paso**: Al aprobar, ejecutar `M1_cu2_clinical_catalog_cards` (`docs/plan_cu2_catarata_rle_var_inference.md`, 4 micro-tareas `M1..M4`); checklist clínico 4 puntos en PWA.
-- **Bloqueadores**: ninguno (ejecución `M1..M4` en espera de aprobación explícita)
-- **Conversacion activa**: [e6bebb83](conversation://e6bebb83-0103-426d-a571-3878572c345e)
+- **Proximo paso**: Checklist clínico 4 puntos en PWA; opcional con LEGION online: benchmark SLM y `ollama create medgemma2-autotext`.
+- **Bloqueadores**: ninguno
+- **Conversacion activa**: [6fc7f1e5](conversation://6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81)
 
 ## Flujo de Trabajo
 1. Editar o ingestar fichas en `templates/catalogs/01..14/` (o via OpenClaw `:18799`).

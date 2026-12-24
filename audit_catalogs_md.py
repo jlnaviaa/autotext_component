@@ -185,12 +185,12 @@ MEDICAL_UPPER_ALLOWLIST = {
     "PPC", "DPAR", "PIRRLA", "LOCS", "IFIS", "DMRE", "DMAE", "GPAA", "GPAC", "GPN",
     "HTO", "OACR", "OVCR", "DR", "DVP", "EMQ", "RDP", "RDNP", "ROP", "DGM",
     "OSDI", "BSS", "OVD", "CCC", "CD", "MM", "PL", "NPL", "D", "K1", "K2",
-    "PMMA", "MSICS", "SICS", "EPR", "MEM", "NOIA", "FAZ", "SRK", "SITA",
+    "PMMA", "MSICS", "SICS", "EPR", "MEM", "NOIA", "FAZ", "SRK", "SITA", "RLE", "ACD",
     # Medicina general y farmacología clínica
     "HTA", "DM", "DM1", "DM2", "EPOC", "ERC", "IAM", "ACV", "VIH", "ASA",
     "INR", "PT", "PTT", "AINE", "VO", "IV", "IM", "SC", "PRN", "CIE", "SOAP",
     "HL7", "FHIR", "LOINC", "SNOMED", "UCUM", "UCI", "ECG", "EKG", "TC", "RMN", "RM", "RX", "BUN",
-    "TSH", "PCR", "VSG", "TORCH", "EPA",
+    "TSH", "PCR", "VSG", "TORCH", "EPA", "OFTAMOX", "CORTIOFTAL", "NEPAOFTAL",
     # Administrativos / identificación médica / estándares
     "EPS", "IPS", "ARL", "SOAT", "ADRES", "MIPRES", "PBS", "HC", "EHR",
     "MD", "PBX", "NIT", "CC", "TI", "CE", "RC", "PA", "AM", "PM", "SAS", "ID",
