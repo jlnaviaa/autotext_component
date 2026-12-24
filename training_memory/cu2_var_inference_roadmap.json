@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "project": "autotext_component",
+  "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
+  "updated_at": "2026-12-24",
+  "conversation_id": "e6bebb83-0103-426d-a571-3878572c345e",
+  "execution_status": "awaiting_user_approval",
+  "token_lifesaver_verdict": "PAUSAR - TRANSFERIR A session-init (chat > 30 turnos; iniciar M1 en chat fresco o tras /compact solo al aprobar)",
+  "frequent_use_cases": [
+    "CU-1: Consulta general adulto + refracción (01 -> 02 -> 03 -> 05 -> 08 -> 13)",
+    "CU-2: Catarata y extracción de cristalino con propósito refractivo / RLE [PILOTO UNICO] (01 -> 02 -> 03 -> 05 -> 06 -> 07 -> 08 -> 11 -> 12 -> 13)",
+    "CU-3: Glaucoma GPAA / GPAC (02 -> 03 -> 04 -> 05 -> 06 -> 07 -> 08 -> 12)",
+    "CU-4: Superficie ocular - ojo seco / blefaritis / pterigión (02 -> 05 -> 06 -> 07 -> 08 -> 09 -> 11)",
+    "CU-5: Retina médica y tamizaje - DMRE / RD / HTA / DVP (02 -> 04 -> 05 -> 09 -> 12 -> 13)",
+    "CU-6: Párpados y oculoplastia (05 -> 06 -> 07 -> 08 -> 11 -> 13)",
+    "CU-7: Procedimientos YAG-láser - capsulotomía posterior, iridotomía periférica y vitreolisis (05 -> 06 -> 07 -> 08 -> 10 -> 11 -> 12 -> 13)",
+    "CU-8: Procedimientos EXCIMER-láser - LASIK / PRK / ablación refractiva corneal (02 -> 04 -> 05 -> 06 -> 07 -> 08 -> 10 -> 11 -> 12 -> 13)"
+  ],
+  "pilot_medications_defaults": {
+    "antibiotic": "OFTAMOX (moxifloxacino 0.5% solución oftálmica)",
+    "topical_corticosteroid": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+    "nsaid": "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)"
+  },
+  "audit_allowlist_todo": [
+    "OFTAMOX",
+    "CORTIOFTAL",
+    "NEPAOFTAL",
+    "RLE"
+  ],
+  "microtasks_status": {
+    "M1_cu2_clinical_catalog_cards": "pending",
+    "M2_canonical_aliases_and_gold_dataset": "pending",
+    "M3_fewshot_and_feedback_loop": "pending",
+    "M4_legion_benchmark_and_modelfile": "pending"
+  },
+  "next_atomic_task": "M1_cu2_clinical_catalog_cards"
+}
