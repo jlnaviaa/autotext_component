@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "project": "autotext_component",
   "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
-  "updated_at": "2026-12-24",
-  "conversation_id": "6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81",
+  "updated_at": "2026-12-25",
+  "conversation_id": "a4ced05e-e5d5-464e-bf67-f869478f4882",
   "execution_status": "completed",
-  "token_lifesaver_verdict": "CU-2 + M5 + CU-7 YAG + CU-8 EXCÍMER + M8 PUREZA/CU-3 COMPLETADOS",
+  "token_lifesaver_verdict": "M1..M9 COMPLETADOS (VALIDACIÓN CLÍNICA 4/4 OK, EDITOR DEV-ONLY Y RAE POSOPERATORIO)",
   "frequent_use_cases": [
     "CU-1: Consulta general adulto + refracción (01 -> 02 -> 03 -> 05 -> 08 -> 13)",
     "CU-2: Catarata y extracción de cristalino con propósito refractivo / RLE [PILOTO UNICO] (01 -> 02 -> 03 -> 05 -> 06 -> 07 -> 08 -> 11 -> 12 -> 13)",
@@ -30,7 +30,8 @@
     "M5_global_0eps_3lio_and_loo_eval": "completed",
     "M6_cu7_yag_laser_and_gold_expansion": "completed",
     "M7_cu8_excimer_lasik_prk": "completed",
-    "M8_cu3_glaucoma_and_purity_cleanup": "completed"
+    "M8_cu3_glaucoma_and_purity_cleanup": "completed",
+    "M9_clinical_pwa_validation": "completed"
   },
-  "next_atomic_task": "M9_clinical_pwa_validation_and_cu4_cu5_cu6"
+  "next_atomic_task": "M10_optional_cu4_cu5_cu6_qlora"
 }

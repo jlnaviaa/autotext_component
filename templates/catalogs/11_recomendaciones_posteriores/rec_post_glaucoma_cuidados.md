@@ -3,7 +3,7 @@ id: rec_post_glaucoma_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Recomendaciones posteriores a cirugía de glaucoma"
 category: B
-group: "Postoperatorias glaucoma"
+group: "Posoperatorias glaucoma"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones

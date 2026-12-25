@@ -3,7 +3,7 @@ id: rx_posop_catarata_rle
 catalog: 08_formulacion_medica
 title: "Formulación posoperatoria — Catarata y RLE"
 category: B
-group: "Postoperatorio catarata y RLE"
+group: "Posoperatorio catarata y RLE"
 siteSection: formulacion
 vars:
   - {"id":"ojo","label":"Ojo tratado","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}

@@ -12,6 +12,7 @@ import {
   CATALOG_TYPES,
   DEFAULT_LIO_OPTIONS,
   QUICK_FILTERS,
+  SITE_SECTION_FILTERS,
   createEmptyCatalogsMap,
 } from '../data/clinicalCatalogs';
 import { applyCatalogOverrides } from './catalogOverrides';
@@ -122,7 +123,16 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
     expect(DEFAULT_LIO_OPTIONS).toContain('de visión continua');
     for (const ct of CATALOG_TYPES) {
       expect(ct.description).not.toMatch(/\bEPS\b/);
+      expect(ct.label).not.toMatch(/\bpost-?operatori/i);
+      expect(ct.description).not.toMatch(/\bpost-?operatori/i);
     }
+    for (const sf of SITE_SECTION_FILTERS) {
+      expect(sf.label).not.toMatch(/\bpost-?operatori/i);
+      expect(sf.description).not.toMatch(/\bpost-?operatori/i);
+    }
+    expect(
+      SITE_SECTION_FILTERS.find((sf) => sf.id === 'consulta_postoperatorio')?.label
+    ).toBe('Posop.');
 
     const text = renderBlockText({
       body: 'Implante de LIO {{lente_intraocular}} en {{ojo_intervenido}}.',

@@ -2029,9 +2029,9 @@
         "id": "analisis_posop_catarata_lio",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Postoperatorio",
-        "label": "Postoperatorio — Cirugía de catarata con implante de LIO",
-        "body": "Diagnóstico: Postoperatorio de cirugía de catarata con implante de LIO en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon. La visión le ha mejorado.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Agudeza visual (AV): {{av_posop}}.\n- Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal, LIO en cámara posterior centrado, sin evidencia de células en cámara anterior.\n- Fondo de ojo: retina adherida, vítreo transparente; sin otros detalles por miosis.\n- No se toma PIO por posoperatorio mediato.\n\nAnálisis: Paciente en postoperatorio inmediato de cirugía de catarata e implante de LIO en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: Valoración por optometría en {{control_optometria}}.",
+        "group": "Posoperatorio",
+        "label": "Posoperatorio — Cirugía de catarata con implante de LIO",
+        "body": "Diagnóstico: Posoperatorio de cirugía de catarata con implante de LIO en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon. La visión le ha mejorado.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Agudeza visual (AV): {{av_posop}}.\n- Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal, LIO en cámara posterior centrado, sin evidencia de células en cámara anterior.\n- Fondo de ojo: retina adherida, vítreo transparente; sin otros detalles por miosis.\n- No se toma PIO por posoperatorio mediato.\n\nAnálisis: Paciente en posoperatorio inmediato de cirugía de catarata e implante de LIO en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: Valoración por optometría en {{control_optometria}}.",
         "variables": [
           {
             "id": "ojo",
@@ -2094,9 +2094,9 @@
         "id": "analisis_posop_pterigion",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
-        "group": "Postoperatorio",
-        "label": "Postoperatorio — Resección de pterigión con injerto de conjuntiva",
-        "body": "Diagnóstico: Postoperatorio de resección de pterigión con injerto de conjuntiva en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Biomicroscopía: conjuntiva tranquila, injerto adherido, lecho donante normal, córnea transparente, cámara anterior amplia, iris normal.\n- Fondo de ojo: retina adherida; sin otros detalles por miosis.\n\nAnálisis: Paciente en postoperatorio inmediato de cirugía de resección de pterigión con injerto de conjuntiva en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: {{suturas}} Valoración por oftalmología en {{control_oft}}.",
+        "group": "Posoperatorio",
+        "label": "Posoperatorio — Resección de pterigión con injerto de conjuntiva",
+        "body": "Diagnóstico: Posoperatorio de resección de pterigión con injerto de conjuntiva en {{ojo}}.\n\nSubjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon.\n\nObjetivo — Examen oftalmológico en {{ojo}}:\n- Biomicroscopía: conjuntiva tranquila, injerto adherido, lecho donante normal, córnea transparente, cámara anterior amplia, iris normal.\n- Fondo de ojo: retina adherida; sin otros detalles por miosis.\n\nAnálisis: Paciente en posoperatorio inmediato de cirugía de resección de pterigión con injerto de conjuntiva en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.\n\nPlan: {{suturas}} Valoración por oftalmología en {{control_oft}}.",
         "variables": [
           {
             "id": "ojo",
@@ -5286,7 +5286,7 @@
         "id": "rx_posop_catarata_rle",
         "catalogType": "08_formulacion_medica",
         "category": "B",
-        "group": "Postoperatorio catarata y RLE",
+        "group": "Posoperatorio catarata y RLE",
         "label": "Formulación posoperatoria — Catarata y RLE",
         "body": "Formulación posoperatoria de cirugía de catarata / RLE ({{ojo}}):\n1. {{nombre_comercial_antibiotico}} — Cantidad: un (1) frasco. Aplicar una (1) gota en {{ojo}} a las 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. {{nombre_comercial_corticoide}} — Cantidad: un (1) frasco. Agitar antes de usar y aplicar una (1) gota en {{ojo}} a las 6:30, 9:30, 12:30, 15:30, 18:30 y 21:30 hasta terminar el frasco.\n3. {{nombre_comercial_aine}} — Cantidad: un (1) frasco. Aplicar una (1) gota en {{ojo}} a las 6:00 y 18:00, iniciando 10 días después de la cirugía hasta terminar el frasco.\nNota: Si dos gotas coinciden en horario, separarlas 10 minutos; no requiere despertarse en la madrugada.",
         "variables": [
@@ -5573,7 +5573,7 @@
         "id": "rec_post_blefaroplastia_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias párpados",
+        "group": "Posoperatorias párpados",
         "label": "Recomendaciones posteriores a blefaroplastia",
         "body": "Recomendaciones posteriores a blefaroplastia ({{ojo}}):\n1. Cuatro (4) horas después de su cirugía retire los adhesivos o parches que se encuentran sobre la herida en sentido horizontal.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de sus párpados. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa y aplique el ungüento sobre la herida.\n3. Si llega a presentar sangrado debe limpiarse con gasa estéril.\n4. Aplicar compresas de agua fría (no hielo) durante los dos (2) días posteriores a la cirugía y luego aplique compresas de agua tibia para reducir la inflamación y los hematomas que se hayan formado después de la cirugía.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n7. No debe bañar en río, piscina o mar por treinta (30) días.\n8. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n9. Puede ver televisión, leer, escribir, usar dispositivos electrónicos sin restricción.\n10. No se frote los ojos ni la herida.\n11. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n12. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n13. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
@@ -5607,7 +5607,7 @@
         "id": "rec_post_catarata_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias catarata",
+        "group": "Posoperatorias catarata",
         "label": "Cuidados generales posteriores a cirugía de catarata",
         "body": "Recomendaciones posteriores a cirugía de catarata ({{ojo}}):\n1. Traer los frascos de las gotas formuladas el día del control de cirugía.\n2. Todos los medicamentos en gotas que utilice deben ser nuevos, es decir, no pueden estar abiertos previamente, y deben aplicarse previo lavado estricto de manos.\n3. Asistir al control con los documentos que se le entregaron el día del procedimiento.\n4. Cuatro (4) horas después de su cirugía retire la concha dura y el apósito que se encuentran sobre el ojo, sin botar la concha. Hierva agua, déjela enfriar, humedezca una gasa estéril y limpie suavemente los residuos alrededor del ojo. Si presenta secreción, moco o restos de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por cinco (5) minutos; luego limpie con otra gasa e inicie el tratamiento con las gotas.\n5. Si posterior a la cirugía presenta párpado caído, visión borrosa o visión doble, estos hallazgos suelen deberse al efecto transitorio de la anestesia local y no requieren manejo adicional.\n6. En casos puntuales puede percibir una pequeña burbuja de aire dentro del ojo que desaparece progresivamente con el paso del tiempo sin afectar la visión.\n7. No deseche la concha dura (protector ocular), ya que debe utilizarla para dormir durante quince (15) noches.\n8. No se frote los ojos.\n9. No use parche ocular de tela.\n10. Use gafas oscuras con filtro UV cuando se encuentre en el exterior hasta completar noventa (90) días; no requiere gafas oscuras dentro de su casa, ni para leer ni para ver televisión.\n11. Utilice siempre pañuelos desechables secos; no utilice pañuelos de tela ni paños húmedos para limpiar sus párpados.\n12. Suspenda por quince (15) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, cocinar frente a vapores calientes, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n13. Conducir bicicleta, motocicleta o automóvil puede retomarse veinte (20) días después de la cirugía.\n14. Bañarse en río, piscina o mar debe suspenderse durante noventa (90) días.\n15. Si es fumador activo, usuario de sustancias recreativas o consumidor frecuente de alcohol, debe suspender estas actividades.\n16. Puede usar dispositivos electrónicos con pantallas realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n17. Duerma boca arriba o sobre el lado contrario a {{ojo}} durante quince (15) días.\n18. Lave el cabello inclinando la cabeza hacia atrás (como en salón de belleza) durante los primeros cinco (5) días para evitar el ingreso de agua o jabón al ojo.\n19. Suspenda el maquillaje ocular y los tintes capilares durante treinta (30) días.\n20. Puede mantener una alimentación normal; no existe restricción alimentaria.",
         "variables": [
@@ -5641,7 +5641,7 @@
         "id": "rec_post_glaucoma_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias glaucoma",
+        "group": "Posoperatorias glaucoma",
         "label": "Recomendaciones posteriores a cirugía de glaucoma",
         "body": "Recomendaciones posteriores a cirugía de glaucoma ({{ojo}}):\n1. Al día siguiente de su cirugía retire la concha dura y el parche que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n5. La concha dura debe ser utilizada por quince (15) noches.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni paños húmedos para limpiar sus ojos o sus párpados.\n8. Suspender por veinte (20) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. Conducir bicicleta, moto o carro puede realizarlo treinta (30) días después de su cirugía.\n10. Bañar en río, piscina o mar debe ser suspendido por noventa (90) días.\n11. Si usted es fumador activo, usuario de sustancias recreativas o bebedor frecuente de sustancias alcohólicas debe suspender estas actividades.\n12. Puede usar dispositivos electrónicos realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Dormir boca arriba o del lado contrario al ojo operado durante quince (15) días.\n14. Lavar el cabello como en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n16. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
@@ -5675,7 +5675,7 @@
         "id": "rec_post_laser_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias láser",
+        "group": "Posoperatorias láser",
         "label": "Cuidados generales posteriores a procedimiento láser oftalmológico",
         "body": "Recomendaciones posteriores a procedimiento láser ({{ojo}}):\n1. Durante las primeras 24 a 48 horas puede notar visión levemente borrosa por deslumbramiento o efecto de las gotas previas del procedimiento.\n2. Es frecuente percibir pequeñas sombras o puntos móviles transitorios que disminuyen de forma progresiva en los días siguientes.\n3. No frote ni presione {{ojo}}.\n4. Utilice gafas oscuras con filtro UV al salir a exteriores para mayor comodidad visual.\n5. Evite conducir vehículos o motocicletas durante el resto del día si la visión continúa borrosa.\n6. Cumpla puntualmente los horarios indicados en su fórmula médica y asista a su cita de control programada.\n7. Puede retomar sus actividades cotidianas habituales, lectura y pantallas de manera progresiva según tolerancia.",
         "variables": [
@@ -5709,7 +5709,7 @@
         "id": "rec_post_parpados_chalazion",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias párpados",
+        "group": "Posoperatorias párpados",
         "label": "Cuidados generales posteriores a cirugía de párpados o chalazión",
         "body": "Recomendaciones posteriores a cirugía palpebral ({{ojo}}):\n- Aplicar frío local indirecto (envuelto en paño limpio y seco, sin presionar el globo ocular) durante 10 minutos varias veces al día en las primeras 48 horas para reducir edema y equimosis.\n- Dormir con la cabecera ligeramente elevada durante los primeros cinco (5) días, evitar exposición solar directa sobre las cicatrices, no frotar los párpados y suspender maquillaje ocular por treinta (30) días.",
         "variables": [
@@ -5743,7 +5743,7 @@
         "id": "rec_post_pterigion_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias superficie",
+        "group": "Posoperatorias superficie",
         "label": "Recomendaciones posteriores a cirugía de pterigión",
         "body": "Recomendaciones posteriores a cirugía de pterigión ({{ojo}}):\n1. Retire el parche ocular al día siguiente de la cirugía.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. No requiere el uso de parche.\n5. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. Utilice siempre pañuelos desechables secos, no pañuelos de tela para limpiar sus ojos o párpados.\n7. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n8. No debe bañar en río, piscina o mar por treinta (30) días.\n9. Conducir bicicleta, moto o carro puede realizarlo cinco (5) días después de su cirugía.\n10. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n11. No hay restricciones para ver televisión, leer, escribir o usar dispositivos electrónicos.\n12. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n13. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n14. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
@@ -5777,7 +5777,7 @@
         "id": "rec_post_refractiva_cuidados",
         "catalogType": "11_recomendaciones_posteriores",
         "category": "B",
-        "group": "Postoperatorias refractiva",
+        "group": "Posoperatorias refractiva",
         "label": "Recomendaciones posteriores a cirugía refractiva (LASIK / PRK)",
         "body": "Recomendaciones posteriores a cirugía refractiva ({{ojo}}):\n1. Cuatro (4) horas después de su cirugía retire la concha dura que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. La concha dura debe ser utilizada por siete (7) noches.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n8. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. No debe bañar en río, piscina o mar por noventa (90) días.\n10. Conducir bicicleta, moto o carro puede realizarlo siete (7) días después de su cirugía.\n11. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n12. Puede ver televisión, leer, escribir y usar dispositivos electrónicos de manera progresiva realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n14. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [

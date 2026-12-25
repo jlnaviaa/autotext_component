@@ -3,7 +3,7 @@ id: rec_post_parpados_chalazion
 catalog: 11_recomendaciones_posteriores
 title: "Cuidados generales posteriores a cirugía de párpados o chalazión"
 category: B
-group: "Postoperatorias párpados"
+group: "Posoperatorias párpados"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones

@@ -3,7 +3,7 @@ id: rec_post_pterigion_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Recomendaciones posteriores a cirugía de pterigión"
 category: B
-group: "Postoperatorias superficie"
+group: "Posoperatorias superficie"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones

@@ -3,7 +3,7 @@ id: rec_post_laser_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Cuidados generales posteriores a procedimiento láser oftalmológico"
 category: B
-group: "Postoperatorias láser"
+group: "Posoperatorias láser"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones

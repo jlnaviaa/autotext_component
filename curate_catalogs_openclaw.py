@@ -57,10 +57,10 @@ CATALOG_PURITY_INSTRUCTIONS: dict[str, str] = {
     "07_descripcion_procedimiento": "Conserva únicamente la nota técnica quirúrgica o de procedimiento láser paso a paso. Elimina recomendaciones ambulatorias para el hogar o recetas de egreso.",
     "08_formulacion_medica": "Conserva exclusivamente medicamentos, concentraciones, presentaciones, vía ocular, frecuencia, duración y cantidades.",
     "09_recomendaciones_patologia": "Conserva únicamente medidas no farmacológicas y hábitos de autocuidado por patología. ELIMINA cualquier nombre de medicamento, gotas con principio activo, dosis o bloque de signos de alarma.",
-    "10_recomendaciones_previas": "Conserva únicamente preparación previa al procedimiento quirúrgico o láser. ELIMINA medicamentos posoperatorios específicos y signos de alarma postoperatorios.",
+    "10_recomendaciones_previas": "Conserva únicamente preparación previa al procedimiento quirúrgico o láser. ELIMINA medicamentos posoperatorios específicos y signos de alarma posoperatorios.",
     "11_recomendaciones_posteriores": "Conserva únicamente cuidados físicos e higiénicos generales posteriores al procedimiento. ELIMINA cualquier nombre de medicamento específico, concentración o frecuencia de gotas (que pertenecen a formulación médica) y ELIMINA párrafos de signos de alarma (que pertenecen a signos de alarma).",
     "12_signos_alarma": "Conserva únicamente síntomas de alarma temprana y ruta de atención de urgencias. ELIMINA nombres de medicamentos o esquemas posológicos.",
-    "13_interconsulta_remision_control": "Conserva únicamente orden clínica de interconsulta/remisión, cita de control postoperatorio o incapacidad médica. ELIMINA directorios comerciales de ópticas.",
+    "13_interconsulta_remision_control": "Conserva únicamente orden clínica de interconsulta/remisión, cita de control posoperatorio o incapacidad médica. ELIMINA directorios comerciales de ópticas.",
     "14_interconsulta_convenios": "Conserva únicamente datos de direccionamiento externo, convenios, ópticas aliadas, horarios, direcciones y teléfonos.",
 }
 

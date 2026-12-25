@@ -35,8 +35,8 @@ export const SITE_SECTION_FILTERS: SiteSectionMeta[] = [
   },
   {
     id: 'consulta_postoperatorio',
-    label: 'Postop.',
-    description: 'Sección Google Sites: Consulta / Postoperatorio',
+    label: 'Posop.',
+    description: 'Sección Google Sites: Consulta / Posoperatorio',
   },
   {
     id: 'consulta_prequirurgico',

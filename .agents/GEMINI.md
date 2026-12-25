@@ -84,3 +84,10 @@
   - Se completaron `M1..M4` (`CU-2` Catarata/RLE, 0 `EPS`, 3 familias LIO con/sin toricidad = 6 opciones, 20 recomendaciones numeradas), `M5` (paridad global 0-EPS/3-LIO y evaluación out-of-sample `leave-one-out`), `M6` (`CU-7` YAG-láser), `M7` (`CU-8` Excímer LASIK/PRK + `num_predict: 2048` eliminando truncamientos JSON) y `M8` (pureza total Cat. `11`, migración `ojo_intervenido -> ojo` en 12 fichas, `CU-3` Glaucoma y `Modelfile.medgemma2-autotext` reconstruido).
   - Se diseñó y publicó `app/public/editor.html` (`https://jlnaviaa.github.io/autotext_component/editor.html`) integrado con `catalogOverrides.ts` (`localStorage['autotext_v14_custom_overrides']`, escritura `.md` opcional en disco y auditoría `MedText_Audit` en vivo).
   - Verificación final: `120/120` fichas `.md` OK (`0` violaciones), `EPS=0`, `ojo_intervenido=0`, `Cat. 11` alarma/control=`0`, `unittest 13/13 OK`, `vitest 8/8 OK`, benchmark LOO `23 ej.` (`medgemma2-oftalmo F1=0.648 / audit=1.00`, `medgemma2-autotext F1=0.645 / forb=0`, `0` truncamientos), publicado en Gitea y GitHub Pages (`b6cead9`).
+
+### [2026-12-25] - Cierre M9 (4/4 OK), Editor Dev-Only y Estandarización RAE `posoperatorio`
+- **Conversación**: [a4ced05e](conversation://a4ced05e-e5d5-464e-bf67-f869478f4882)
+- **Decisiones**:
+  - Se validó **M9** en vivo (`4/4 OK`) en la PWA (`https://jlnaviaa.github.io/autotext_component/`).
+  - Se movió `app/public/editor.html` → `app/dev-tools/editor.html` y se expuso únicamente en `vite serve` mediante `devOnlyEditorPlugin` (`apply: 'serve'`); en producción (`import.meta.env.DEV === false`) se oculta el botón `Editar`, no se cargan overrides de `localStorage` y `dist/` no contiene `editor.html` ni referencias en `sw.js` o JS.
+  - Se unificó la forma preferida por la RAE (`posoperatorio/a/os/as`) en `11` `.md`, `clinicalCatalogs.ts` (`Posop.`), `curate_catalogs_openclaw.py` y se añadió regla permanente en `audit_catalogs_md.py` (`title`, `group`, `body`, `defaultValue`, `options`), preservando IDs internos (`consulta_postoperatorio`, `control_postoperatorio`).

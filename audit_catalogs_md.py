@@ -137,7 +137,7 @@ CATALOG_SPECS: dict[str, dict[str, Any]] = {
     },
     "11_recomendaciones_posteriores": {
         "order": 11,
-        "title": "Cuidados generales postoperatorios y post-láser",
+        "title": "Cuidados generales posoperatorios y posláser",
         "allowed_categories": {"A", "B"},
         "allow_drugs": False,
         "allow_intraop_agents": False,
@@ -251,6 +251,7 @@ TYPO_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\boftalmologic[oa]s?\b", re.IGNORECASE), "Falta tilde en 'oftalmológico/a'"),
     (re.compile(r"\bdiagnosticos?\b", re.IGNORECASE), "Falta tilde en 'diagnóstico/s'"),
     (re.compile(r"\besteril\b", re.IGNORECASE), "Falta tilde en 'estéril'"),
+    (re.compile(r"\bpost-?operatori[oa]s?\b", re.IGNORECASE), "Usar forma preferida por la RAE: 'posoperatorio/a/os/as'"),
     (re.compile(r"<!--\s*Source:", re.IGNORECASE), "Comentario residual de Google Sites"),
     (re.compile(r"\.pdf\s*$", re.IGNORECASE | re.MULTILINE), "Pie residual '.pdf' de Google Sites"),
 ]
@@ -520,10 +521,33 @@ def audit_file(md_path: Path, base_dir: Path = ROOT_DIR) -> dict[str, Any]:
 
     # Validar título y cuerpo en Tipo oración + siglas médicas
     title_str = str(meta.get("title") or "").strip()
+    group_str = str(meta.get("group") or "").strip()
     if title_str:
         violations.extend(check_sentence_case_and_uppercase(title_str, "title"))
     if body:
         violations.extend(check_sentence_case_and_uppercase(body, "body"))
+
+    # Validar preferencia RAE 'posoperatorio/a/os/as' en título, grupo y opciones
+    postop_re = re.compile(r"\bpost-?operatori[oa]s?\b", re.IGNORECASE)
+    for label, txt in (("title", title_str), ("group", group_str)):
+        m_po = postop_re.search(txt)
+        if m_po:
+            violations.append({
+                "type": "ORTHOGRAPHY_OR_STYLE",
+                "loc": label,
+                "detail": f"Usar forma preferida por la RAE: 'posoperatorio/a/os/as' -> '{m_po.group(0)}'",
+            })
+    for v in declared_vars:
+        if isinstance(v, dict):
+            vid = str(v.get("id") or "")
+            for opt in v.get("options") or []:
+                m_po = postop_re.search(str(opt))
+                if m_po:
+                    violations.append({
+                        "type": "ORTHOGRAPHY_OR_STYLE",
+                        "loc": f"opt:{vid}",
+                        "detail": f"Usar forma preferida por la RAE: 'posoperatorio/a/os/as' -> '{m_po.group(0)}'",
+                    })
 
     # Validar erratas ortográficas/tipográficas en cuerpo y defaultValues
     combined_check_text = body + "\n" + "\n".join(

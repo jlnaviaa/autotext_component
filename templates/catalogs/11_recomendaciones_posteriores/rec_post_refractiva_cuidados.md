@@ -3,7 +3,7 @@ id: rec_post_refractiva_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Recomendaciones posteriores a cirugía refractiva (LASIK / PRK)"
 category: B
-group: "Postoperatorias refractiva"
+group: "Posoperatorias refractiva"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones

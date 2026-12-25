@@ -3,7 +3,7 @@ id: rec_post_catarata_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Cuidados generales posteriores a cirugía de catarata"
 category: B
-group: "Postoperatorias catarata"
+group: "Posoperatorias catarata"
 siteSection: recomendaciones
 source: google_sites
 vars:

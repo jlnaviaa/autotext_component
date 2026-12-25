@@ -7,6 +7,7 @@ interface HeaderBarProps {
   copiedMode: 'none' | 'normal' | 'upper' | 'fhir';
   activeBlockCount: number;
   overrideCount?: number;
+  showEditor?: boolean;
   onClearCanvas: () => void;
   onCopyNormal: () => void;
   onCopyUpper: () => void;
@@ -19,6 +20,7 @@ export function HeaderBar({
   copiedMode,
   activeBlockCount,
   overrideCount = 0,
+  showEditor = false,
   onClearCanvas,
   onCopyNormal,
   onCopyUpper,
@@ -49,16 +51,18 @@ export function HeaderBar({
       </div>
 
       <div className={styles.actions}>
-        <a
-          href="./editor.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.btn}
-          title="Abrir editor visual para modificar los componentes finales"
-        >
-          <FileEdit size={15} />
-          {overrideCount > 0 ? `Editar (${overrideCount})` : 'Editar'}
-        </a>
+        {showEditor && (
+          <a
+            href="./editor.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.btn}
+            title="Abrir editor visual para modificar los componentes finales"
+          >
+            <FileEdit size={15} />
+            {overrideCount > 0 ? `Editar (${overrideCount})` : 'Editar'}
+          </a>
+        )}
 
         <button
           type="button"

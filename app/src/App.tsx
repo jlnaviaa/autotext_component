@@ -38,6 +38,8 @@ async function fetchJsonSafe<T>(url: string, fallback: T): Promise<T> {
   }
 }
 
+const isDevEditorEnabled = import.meta.env.DEV;
+
 export function App() {
   const canvasRef = useRef<RichClinicalCanvasHandle>(null);
   const watermarkImgRef = useRef<HTMLImageElement>(null);
@@ -91,13 +93,18 @@ export function App() {
       }
 
       baseItemsRef.current = nextMap;
-      const merged = applyCatalogOverrides(nextMap, loadCatalogOverrides());
-      setItemsByType(merged.map);
-      setOverrideCount(merged.overrideCount);
+      if (isDevEditorEnabled) {
+        const merged = applyCatalogOverrides(nextMap, loadCatalogOverrides());
+        setItemsByType(merged.map);
+        setOverrideCount(merged.overrideCount);
+      } else {
+        setItemsByType(nextMap);
+      }
     });
   }, []);
 
   useEffect(() => {
+    if (!isDevEditorEnabled) return;
     const syncOverrides = () => {
       const merged = applyCatalogOverrides(baseItemsRef.current, loadCatalogOverrides());
       setItemsByType(merged.map);
@@ -247,6 +254,7 @@ export function App() {
           copiedMode={copiedMode}
           activeBlockCount={blocks.length}
           overrideCount={overrideCount}
+          showEditor={isDevEditorEnabled}
           onClearCanvas={handleClearCanvas}
           onCopyNormal={() => void copyText(false)}
           onCopyUpper={() => void copyText(true)}

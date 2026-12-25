@@ -3,7 +3,7 @@ id: rec_post_blefaroplastia_cuidados
 catalog: 11_recomendaciones_posteriores
 title: "Recomendaciones posteriores a blefaroplastia"
 category: B
-group: "Postoperatorias párpados"
+group: "Posoperatorias párpados"
 vars:
   - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones
