@@ -662,7 +662,7 @@ def infer_with_medgemma2(
             "temperature": 0.1,
             "top_p": 0.85,
             "num_ctx": 8192,
-            "num_predict": 1200,
+            "num_predict": 2048,
         },
     }
     if is_thinking_arch:

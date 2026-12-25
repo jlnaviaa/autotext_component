@@ -2,7 +2,7 @@
   "schemaVersion": "14.2-fhir-r4",
   "fhirVersion": "4.0.1",
   "catalogCount": 14,
-  "itemCount": 104,
+  "itemCount": 108,
   "catalogs": {
     "01_identificacion": [
       {
@@ -2231,6 +2231,71 @@
         "source": "google_sites"
       },
       {
+        "id": "analisis_prequirurgico_excimer_refractiva",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Cirugía refractiva",
+        "label": "Análisis prequirúrgico — Cirugía refractiva con láser excímer (LASIK / PRK)",
+        "body": "Análisis prequirúrgico de cirugía refractiva con láser excímer ({{ojo}}):\nPaciente con {{defecto_refractivo}} en {{ojo}} y estabilidad refractiva documentada. Tras revisión de topografía, tomografía corneal y paquimetría se considera candidato a cirugía refractiva corneal mediante {{tecnica_excimer}}.\n\nSe explica que el objetivo es disminuir la dependencia de gafas o lentes de contacto, sin garantizar independencia absoluta de corrección óptica a todas las distancias (incluida la presbicia fisiológica). Se informan expectativas realistas y riesgos posibles: ojo seco transitorio, halos o deslumbramiento nocturno, hipo o hipercorrección, regresión refractiva, opacidad corneal superficial (haze en PRK), complicaciones del colgajo corneal en LASIK o ectasia corneal infrecuente. Se vincula con consentimiento informado específico antes de la intervención.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a intervenir",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ambos ojos",
+              "ojo derecho",
+              "ojo izquierdo"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.bodySite",
+              "system": "http://snomed.info/sct",
+              "code": "272741003",
+              "display": "Laterality",
+              "masterSheetColumn": "Procedure.bodySite"
+            }
+          },
+          {
+            "id": "defecto_refractivo",
+            "label": "Defecto refractivo",
+            "type": "combobox",
+            "defaultValue": "miopía con astigmatismo (H521 / H522)",
+            "options": [
+              "miopía con astigmatismo (H521 / H522)",
+              "miopía estable (H521)",
+              "astigmatismo refractivo (H522)",
+              "hipermetropía con o sin astigmatismo (H520)"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.valueString"
+            }
+          },
+          {
+            "id": "tecnica_excimer",
+            "label": "Técnica refractiva",
+            "type": "select",
+            "defaultValue": "LASIK",
+            "options": [
+              "LASIK",
+              "PRK",
+              "femto-LASIK"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.valueString"
+            }
+          }
+        ],
+        "renderer": "template",
+        "fhirResourceType": "Condition",
+        "fhirSectionLoinc": "29548-5",
+        "siteSection": "consulta_prequirurgico",
+        "source": "google_sites"
+      },
+      {
         "id": "analisis_procedimiento_yag_laser",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -3318,6 +3383,55 @@
         "source": "google_sites"
       },
       {
+        "id": "consentimiento_cirugia_refractiva_excimer",
+        "catalogType": "06_consentimiento_informado",
+        "category": "A",
+        "group": "Cirugía refractiva",
+        "label": "Información de riesgos y consentimiento — Cirugía refractiva con láser excímer",
+        "body": "Información de consentimiento informado (cirugía refractiva con láser excímer — {{tecnica_excimer}} en {{ojo}}):\nSe explica la naturaleza electiva de la ablación corneal con láser excímer y las alternativas ópticas no quirúrgicas disponibles (gafas y lentes de contacto). Se advierten posibles riesgos y eventos adversos: ojo seco transitorio o persistente, halos y deslumbramiento nocturno, hipo o hipercorrección, necesidad de retoque quirúrgico, regresión refractiva, alteraciones del colgajo corneal, haze corneal, infección o ectasia corneal. El paciente comprende y autoriza.",
+        "variables": [
+          {
+            "id": "tecnica_excimer",
+            "label": "Técnica refractiva",
+            "type": "select",
+            "defaultValue": "LASIK",
+            "options": [
+              "LASIK",
+              "PRK",
+              "femto-LASIK"
+            ],
+            "fhir": {
+              "resourceType": "Consent",
+              "fhirPath": "Consent.valueString"
+            }
+          },
+          {
+            "id": "ojo",
+            "label": "Ojo",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ambos ojos",
+              "ojo derecho",
+              "ojo izquierdo"
+            ],
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.bodySite",
+              "system": "http://snomed.info/sct",
+              "code": "272741003",
+              "display": "Laterality",
+              "masterSheetColumn": "Procedure.bodySite"
+            }
+          }
+        ],
+        "renderer": "template",
+        "fhirResourceType": "Consent",
+        "fhirSectionLoinc": "59284-0",
+        "siteSection": "consentimiento",
+        "source": "google_sites"
+      },
+      {
         "id": "consentimiento_laser_oftalmico",
         "catalogType": "06_consentimiento_informado",
         "category": "A",
@@ -3815,6 +3929,100 @@
             "options": [
               "Sin intervención sobre recto medio (cirugía simétrica bilateral).",
               "Peritomía nasal, reparo de recto medio con Vicryl 6-0, resección y reinserción a su inserción original."
+            ],
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.valueString"
+            }
+          }
+        ],
+        "renderer": "template",
+        "fhirResourceType": "Procedure",
+        "fhirSectionLoinc": "29554-3",
+        "siteSection": "procedimientos",
+        "source": "google_sites"
+      },
+      {
+        "id": "proc_excimer_lasik_prk",
+        "catalogType": "07_descripcion_procedimiento",
+        "category": "A",
+        "group": "Cirugía refractiva",
+        "label": "Descripción quirúrgica — Cirugía refractiva con láser excímer (LASIK / PRK)",
+        "body": "Descripción quirúrgica — Cirugía refractiva con láser excímer ({{tecnica_excimer}} en {{ojo}}):\nPrevia asepsia y antisepsia, campos estériles, blefarostato y anestesia tópica en {{ojo}}, se prepara la superficie corneal según técnica {{tecnica_excimer}} y se realiza fotoablación con láser excímer centrada sobre eje visual con zona óptica de {{zona_optica_mm}}, profundidad de ablación de {{ablacion_micras}} y lecho estromal residual estimado de {{lecho_residual_micras}}. Uso intraoperatorio de adyuvante: {{mitomicina_c}}. Lavado de interfase o lecho con BSS, verificación de alineación corneal y protección ocular final. Procedimiento ambulatorio bien tolerado y sin complicaciones inmediatas.",
+        "variables": [
+          {
+            "id": "tecnica_excimer",
+            "label": "Técnica refractiva",
+            "type": "select",
+            "defaultValue": "LASIK",
+            "options": [
+              "LASIK",
+              "PRK",
+              "femto-LASIK"
+            ],
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.valueString"
+            }
+          },
+          {
+            "id": "ojo",
+            "label": "Ojo",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ambos ojos",
+              "ojo derecho",
+              "ojo izquierdo"
+            ],
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.bodySite",
+              "system": "http://snomed.info/sct",
+              "code": "272741003",
+              "display": "Laterality",
+              "masterSheetColumn": "Procedure.bodySite"
+            }
+          },
+          {
+            "id": "zona_optica_mm",
+            "label": "Zona óptica",
+            "type": "text",
+            "defaultValue": "6.5 mm",
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.valueString"
+            }
+          },
+          {
+            "id": "ablacion_micras",
+            "label": "Profundidad de ablación",
+            "type": "text",
+            "defaultValue": "58 micras",
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.valueString"
+            }
+          },
+          {
+            "id": "lecho_residual_micras",
+            "label": "Lecho estromal residual",
+            "type": "text",
+            "defaultValue": "340 micras",
+            "fhir": {
+              "resourceType": "Procedure",
+              "fhirPath": "Procedure.valueString"
+            }
+          },
+          {
+            "id": "mitomicina_c",
+            "label": "Adyuvante intraoperatorio",
+            "type": "select",
+            "defaultValue": "no aplica",
+            "options": [
+              "no aplica",
+              "mitomicina C al 0.02 % durante 20 segundos con lavado abundante con BSS",
+              "mitomicina C al 0.02 % durante 30 segundos con lavado abundante con BSS"
             ],
             "fhir": {
               "resourceType": "Procedure",
@@ -5151,6 +5359,85 @@
         "fhirResourceType": "MedicationRequest",
         "fhirSectionLoinc": "57833-6",
         "siteSection": "formulacion"
+      },
+      {
+        "id": "rx_posop_refractiva_excimer",
+        "catalogType": "08_formulacion_medica",
+        "category": "B",
+        "group": "Cirugía refractiva",
+        "label": "Formulación posoperatoria — Cirugía refractiva con láser excímer (LASIK / PRK)",
+        "body": "Formulación posoperatoria de cirugía refractiva con láser excímer ({{ojo}}):\n1. {{nombre_comercial_antibiotico}} — Cantidad: un (1) frasco. Aplicar una (1) gota cada 4 horas en {{ojo}} durante 7 días.\n2. {{nombre_comercial_corticoide}} — Cantidad: un (1) frasco. Agitar antes de usar y aplicar una (1) gota cada 4 horas en {{ojo}} durante 7 días y luego esquema descendente según control médico.\n3. {{nombre_comercial_lubricante}} — Cantidad: dos (2) frascos. Aplicar una (1) gota cada 2 horas en {{ojo}} mientras permanezca despierto durante 30 días.\nNota: Si dos gotas coinciden en horario, separarlas 10 minutos; no requiere despertarse en la madrugada.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo tratado",
+            "type": "select",
+            "defaultValue": "ambos ojos",
+            "options": [
+              "ambos ojos",
+              "ojo derecho",
+              "ojo izquierdo"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.bodySite",
+              "system": "http://snomed.info/sct",
+              "code": "272741003",
+              "display": "Laterality",
+              "masterSheetColumn": "Procedure.bodySite"
+            }
+          },
+          {
+            "id": "nombre_comercial_antibiotico",
+            "label": "Antibiótico tópico",
+            "type": "combobox",
+            "defaultValue": "OFTAMOX (moxifloxacino 0.5% solución oftálmica)",
+            "options": [
+              "OFTAMOX (moxifloxacino 0.5% solución oftálmica)",
+              "Vigamox (moxifloxacino 0.5% solución oftálmica)",
+              "Moxifloxacino 0.5% solución oftálmica"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.valueString"
+            }
+          },
+          {
+            "id": "nombre_comercial_corticoide",
+            "label": "Corticoide tópico",
+            "type": "combobox",
+            "defaultValue": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+            "options": [
+              "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+              "Fluorometolona 0.1% suspensión oftálmica",
+              "Loteprednol 0.5% suspensión oftálmica"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.valueString"
+            }
+          },
+          {
+            "id": "nombre_comercial_lubricante",
+            "label": "Lubricante ocular",
+            "type": "combobox",
+            "defaultValue": "Hialuronato de sodio 0.4% solución oftálmica sin preservantes",
+            "options": [
+              "Hialuronato de sodio 0.4% solución oftálmica sin preservantes",
+              "Carboximetilcelulosa 0.5% solución oftálmica sin preservantes",
+              "Trehalosa con hialuronato solución oftálmica sin preservantes"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.valueString"
+            }
+          }
+        ],
+        "renderer": "template",
+        "fhirResourceType": "MedicationRequest",
+        "fhirSectionLoinc": "57833-6",
+        "siteSection": "consulta_medicamentos",
+        "source": "google_sites"
       }
     ],
     "09_recomendaciones_patologia": [
@@ -5492,10 +5779,10 @@
         "category": "B",
         "group": "Postoperatorias refractiva",
         "label": "Recomendaciones posteriores a cirugía refractiva (LASIK / PRK)",
-        "body": "Recomendaciones posteriores a cirugía refractiva ({{ojo_intervenido}}):\n1. Cuatro (4) horas después de su cirugía retire la concha dura que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. La concha dura debe ser utilizada por siete (7) noches.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n8. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. No debe bañar en río, piscina o mar por noventa (90) días.\n10. Conducir bicicleta, moto o carro puede realizarlo siete (7) días después de su cirugía.\n11. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n12. Puede ver televisión, leer, escribir y usar dispositivos electrónicos de manera progresiva realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n14. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Puede consumir cualquier alimento, no existe restricción.\n16. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "body": "Recomendaciones posteriores a cirugía refractiva ({{ojo}}):\n1. Cuatro (4) horas después de su cirugía retire la concha dura que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. La concha dura debe ser utilizada por siete (7) noches.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n8. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. No debe bañar en río, piscina o mar por noventa (90) días.\n10. Conducir bicicleta, moto o carro puede realizarlo siete (7) días después de su cirugía.\n11. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n12. Puede ver televisión, leer, escribir y usar dispositivos electrónicos de manera progresiva realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n14. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ambos ojos",

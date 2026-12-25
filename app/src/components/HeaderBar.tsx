@@ -1,4 +1,4 @@
-import { Check, Copy, Database, Eraser, Eye, Printer, Wifi, WifiOff } from 'lucide-react';
+import { Check, Copy, Database, Eraser, Eye, FileEdit, Printer, Wifi, WifiOff } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import styles from './HeaderBar.module.css';
 
@@ -6,6 +6,7 @@ interface HeaderBarProps {
   isOnline: boolean;
   copiedMode: 'none' | 'normal' | 'upper' | 'fhir';
   activeBlockCount: number;
+  overrideCount?: number;
   onClearCanvas: () => void;
   onCopyNormal: () => void;
   onCopyUpper: () => void;
@@ -17,6 +18,7 @@ export function HeaderBar({
   isOnline,
   copiedMode,
   activeBlockCount,
+  overrideCount = 0,
   onClearCanvas,
   onCopyNormal,
   onCopyUpper,
@@ -47,6 +49,17 @@ export function HeaderBar({
       </div>
 
       <div className={styles.actions}>
+        <a
+          href="./editor.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.btn}
+          title="Abrir editor visual para modificar los componentes finales"
+        >
+          <FileEdit size={15} />
+          {overrideCount > 0 ? `Editar (${overrideCount})` : 'Editar'}
+        </a>
+
         <button
           type="button"
           className={styles.btn}

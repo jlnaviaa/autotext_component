@@ -5,11 +5,11 @@ title: "Recomendaciones posteriores a cirugía refractiva (LASIK / PRK)"
 category: B
 group: "Postoperatorias refractiva"
 vars:
-  - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones
 source: google_sites
 ---
-Recomendaciones posteriores a cirugía refractiva ({{ojo_intervenido}}):
+Recomendaciones posteriores a cirugía refractiva ({{ojo}}):
 1. Cuatro (4) horas después de su cirugía retire la concha dura que se encuentra sobre el ojo.
 2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.
 3. No se frote los ojos.
@@ -25,9 +25,3 @@ Recomendaciones posteriores a cirugía refractiva ({{ojo_intervenido}}):
 13. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.
 14. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.
 15. Puede consumir cualquier alimento, no existe restricción.
-16. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.
-
-Tu próximo control:
-- Día:
-- Hora:
-- Lugar:

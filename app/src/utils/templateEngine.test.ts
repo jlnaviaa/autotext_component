@@ -14,8 +14,9 @@ import {
   QUICK_FILTERS,
   createEmptyCatalogsMap,
 } from '../data/clinicalCatalogs';
+import { applyCatalogOverrides } from './catalogOverrides';
 import { buildFhirBundleFromBlocks, extractIcd10Codes } from './fhirExporter';
-import type { InsertedBlock, PersonalDataPolicy, TemplateVariable } from '../types/autotext';
+import type { CatalogItem, InsertedBlock, PersonalDataPolicy, TemplateVariable } from '../types/autotext';
 
 const SAMPLE_POLICY: PersonalDataPolicy = {
   personal_label_regex:
@@ -212,5 +213,64 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
     expect(JSON.stringify(observations)).toContain('79893-4'); // LOINC PIO OD
     expect(JSON.stringify(observations)).toContain('79892-6'); // LOINC PIO OI
     expect(JSON.stringify(observations)).toContain('79901-5'); // LOINC IOL Power
+  });
+
+  it('applies local catalog overrides in-place, appends custom items, and leaves base intact when null', () => {
+    const base = createEmptyCatalogsMap();
+    const original: CatalogItem = {
+      id: 'item_a',
+      catalogType: '05_analisis_diagnostico',
+      category: 'A',
+      label: 'Original A',
+      body: 'Texto original {{ojo}}.',
+      variables: [{ id: 'ojo', label: 'Ojo', type: 'select', defaultValue: 'ojo derecho' }],
+      renderer: 'template',
+    };
+    const sibling: CatalogItem = {
+      id: 'item_b',
+      catalogType: '05_analisis_diagnostico',
+      category: 'A',
+      label: 'Original B',
+      body: 'Texto B.',
+      variables: [],
+      renderer: 'template',
+    };
+    base['05_analisis_diagnostico'] = [original, sibling];
+
+    const unchanged = applyCatalogOverrides(base, null);
+    expect(unchanged.overrideCount).toBe(0);
+    expect(unchanged.map['05_analisis_diagnostico']).toEqual([original, sibling]);
+
+    const replaced: CatalogItem = {
+      ...original,
+      label: 'Editado A',
+      body: 'Texto editado {{ojo}}.',
+    };
+    const customNew: CatalogItem = {
+      id: 'custom_c',
+      catalogType: '05_analisis_diagnostico',
+      category: 'A',
+      label: 'Nuevo C',
+      body: 'Texto nuevo.',
+      variables: [],
+      renderer: 'template',
+    };
+
+    const merged = applyCatalogOverrides(base, {
+      schemaVersion: '14.2-overrides',
+      overrides: {
+        '05_analisis_diagnostico/item_a': replaced,
+        '05_analisis_diagnostico/custom_c': customNew,
+      },
+    });
+    expect(merged.overrideCount).toBe(2);
+    expect(merged.map['05_analisis_diagnostico'].map((i) => i.id)).toEqual([
+      'item_a',
+      'item_b',
+      'custom_c',
+    ]);
+    expect(merged.map['05_analisis_diagnostico'][0].label).toBe('Editado A');
+    expect(merged.map['05_analisis_diagnostico'][0].body).toBe('Texto editado {{ojo}}.');
+    expect(base['05_analisis_diagnostico'][0].label).toBe('Original A');
   });
 });

@@ -19,6 +19,11 @@ import type {
   PersonalDataPolicy,
   WorkSitesPayload,
 } from './types/autotext';
+import {
+  CATALOG_OVERRIDES_STORAGE_KEY,
+  applyCatalogOverrides,
+  loadCatalogOverrides,
+} from './utils/catalogOverrides';
 import { buildFhirBundleFromBlocks } from './utils/fhirExporter';
 import { buildInitialBlockValues, renderBlockText } from './utils/templateEngine';
 import styles from './App.module.css';
@@ -36,11 +41,13 @@ async function fetchJsonSafe<T>(url: string, fallback: T): Promise<T> {
 export function App() {
   const canvasRef = useRef<RichClinicalCanvasHandle>(null);
   const watermarkImgRef = useRef<HTMLImageElement>(null);
+  const baseItemsRef = useRef<Record<CatalogTypeId, CatalogItem[]>>(createEmptyCatalogsMap());
 
   const [policy, setPolicy] = useState<PersonalDataPolicy | null>(null);
   const [itemsByType, setItemsByType] = useState<Record<CatalogTypeId, CatalogItem[]>>(() =>
     createEmptyCatalogsMap()
   );
+  const [overrideCount, setOverrideCount] = useState(0);
   const [blocks, setBlocks] = useState<InsertedBlock[]>([]);
   const [fontSizePt, setFontSizePt] = useState('10.5pt');
   const [useWatermark, setUseWatermark] = useState(true);
@@ -83,8 +90,30 @@ export function App() {
         }
       }
 
-      setItemsByType(nextMap);
+      baseItemsRef.current = nextMap;
+      const merged = applyCatalogOverrides(nextMap, loadCatalogOverrides());
+      setItemsByType(merged.map);
+      setOverrideCount(merged.overrideCount);
     });
+  }, []);
+
+  useEffect(() => {
+    const syncOverrides = () => {
+      const merged = applyCatalogOverrides(baseItemsRef.current, loadCatalogOverrides());
+      setItemsByType(merged.map);
+      setOverrideCount(merged.overrideCount);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === CATALOG_OVERRIDES_STORAGE_KEY) {
+        syncOverrides();
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('focus', syncOverrides);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('focus', syncOverrides);
+    };
   }, []);
 
   const syncPrintSnapshot = useCallback(() => {
@@ -217,6 +246,7 @@ export function App() {
           isOnline={isOnline}
           copiedMode={copiedMode}
           activeBlockCount={blocks.length}
+          overrideCount={overrideCount}
           onClearCanvas={handleClearCanvas}
           onCopyNormal={() => void copyText(false)}
           onCopyUpper={() => void copyText(true)}
