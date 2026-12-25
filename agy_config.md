@@ -4,9 +4,9 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (CU-2 M1..M4, M5 0-EPS/3-LIO y M6 CU-7 YAG-láser completados)
+- **Fase**: activo (CU-2 M1..M4, M5 0-EPS/3-LIO, M6 CU-7 YAG, M7 CU-8 Excímer + editor.html publicados)
 - **Ultimo cambio**: 2026-12-24
-- **Proximo paso**: Checklist clínico 4 puntos en PWA; siguiente micro-tarea M7: CU-8 EXCIMER-láser (LASIK/PRK) + num_predict 2048.
+- **Proximo paso**: Validar PWA + editor.html; siguiente micro-tarea M8: pureza Cat. 11 + ojo canónico + CU-3 Glaucoma.
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [6fc7f1e5](conversation://6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81)
 

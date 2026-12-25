@@ -6,7 +6,7 @@
   "updated_at": "2026-12-24",
   "active_conversation_id": "6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
-  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (100 clean active items), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
+  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (108 compiled items / 120 .md audited), live component editor HTML (editor.html + localStorage overrides), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
     "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
     "github_https": "https://github.com/jlnaviaa/autotext_component.git",
@@ -16,6 +16,7 @@
   },
   "key_files": {
     "react_app_dir": "app",
+    "component_editor_html": "app/public/editor.html",
     "modular_compiler": "build_modular.py",
     "catalog_auditor_tier0": "audit_catalogs_md.py",
     "openclaw_curator": "curate_catalogs_openclaw.py",
@@ -56,13 +57,13 @@
     "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
     "roadmap_json": "training_memory/cu2_var_inference_roadmap.json",
     "execution_status": "completed",
-    "next_atomic_task": "M7_cu8_excimer_lasik_prk",
+    "next_atomic_task": "M8_cu3_glaucoma_and_purity_cleanup",
     "frequent_use_cases_count": 8,
     "includes_lasers": ["YAG-láser (capsulotomía posterior, iridotomía periférica, vitreolisis)", "EXCIMER-láser (LASIK / PRK / ablación refractiva corneal)"],
     "pilot_case": "CU-2 (Catarata y extracción de cristalino con propósito refractivo / RLE)"
   },
   "next_steps": [
-    "CU-2 (M1..M4), M5 (paridad 0-EPS/3-LIO + eval LOO) y M6 (CU-7 YAG-láser, 13 gold) completados; siguiente: M7 CU-8 EXCIMER-láser (LASIK/PRK) + num_predict=2048",
-    "Confirm 4-point clinical consultation sign-off on https://jlnaviaa.github.io/autotext_component/ (9 quick filters, OD-OI grid, editable LIO combobox, Plantilla_Verum.svg print & Alt+F HL7 FHIR R4 export)"
+    "CU-2 (M1..M4), M5 (paridad 0-EPS/3-LIO + eval LOO), M6 (CU-7 YAG-láser, 13 gold), M7 (CU-8 Excímer LASIK/PRK, 18 gold, num_predict=2048) y editor.html publicados en GitHub Pages; siguiente: M8 pureza Cat. 11 + ojo canónico + CU-3 Glaucoma",
+    "Confirm 4-point clinical consultation sign-off on https://jlnaviaa.github.io/autotext_component/ and test direct edits in https://jlnaviaa.github.io/autotext_component/editor.html"
   ]
 }
