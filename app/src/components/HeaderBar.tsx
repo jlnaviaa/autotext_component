@@ -51,7 +51,7 @@ export function HeaderBar({
       </div>
 
       <div className={styles.actions}>
-        {showEditor && (
+        {import.meta.env.DEV && showEditor && (
           <a
             href="./editor.html"
             target="_blank"
