@@ -3,7 +3,7 @@
   "context_language": "en",
   "project_name": "autotext_component",
   "phase": "active",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "active_conversation_id": "6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (108 compiled items / 120 .md audited), live component editor HTML (editor.html + localStorage overrides), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
@@ -57,13 +57,13 @@
     "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
     "roadmap_json": "training_memory/cu2_var_inference_roadmap.json",
     "execution_status": "completed",
-    "next_atomic_task": "M8_cu3_glaucoma_and_purity_cleanup",
+    "next_atomic_task": "M9_clinical_pwa_validation_and_cu4_cu5_cu6",
     "frequent_use_cases_count": 8,
     "includes_lasers": ["YAG-láser (capsulotomía posterior, iridotomía periférica, vitreolisis)", "EXCIMER-láser (LASIK / PRK / ablación refractiva corneal)"],
     "pilot_case": "CU-2 (Catarata y extracción de cristalino con propósito refractivo / RLE)"
   },
   "next_steps": [
-    "CU-2 (M1..M4), M5 (paridad 0-EPS/3-LIO + eval LOO), M6 (CU-7 YAG-láser, 13 gold), M7 (CU-8 Excímer LASIK/PRK, 18 gold, num_predict=2048) y editor.html publicados en GitHub Pages; siguiente: M8 pureza Cat. 11 + ojo canónico + CU-3 Glaucoma",
-    "Confirm 4-point clinical consultation sign-off on https://jlnaviaa.github.io/autotext_component/ and test direct edits in https://jlnaviaa.github.io/autotext_component/editor.html"
+    "M8 completado y publicado (b6cead9): 23 ejemplos gold/QLoRA, 0 EPS, 0 ojo_intervenido, pureza Cat. 11, benchmark LOO medgemma2-oftalmo F1=0.648 (audit=1.00) y medgemma2-autotext F1=0.645 (forb=0)",
+    "M9: Confirm 4-point clinical consultation sign-off on https://jlnaviaa.github.io/autotext_component/ and https://jlnaviaa.github.io/autotext_component/editor.html; optional M10: CU-4/5/6 (~30 QLoRA examples)"
   ]
 }

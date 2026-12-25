@@ -4,9 +4,9 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (CU-2 M1..M4, M5 0-EPS/3-LIO, M6 CU-7 YAG, M7 CU-8 Excímer + editor.html publicados)
-- **Ultimo cambio**: 2026-12-24
-- **Proximo paso**: Validar PWA + editor.html; siguiente micro-tarea M8: pureza Cat. 11 + ojo canónico + CU-3 Glaucoma.
+- **Fase**: activo (CU-2 M1..M4, M5 0-EPS/3-LIO, M6 CU-7 YAG, M7 CU-8 Excímer + editor.html, M8 pureza Cat. 11/ojo/CU-3 completados)
+- **Ultimo cambio**: 2026-12-25
+- **Proximo paso**: M9 validación clínica 4 puntos en PWA + editor.html; opcional M10 CU-4/5/6 (~30 ej. QLoRA).
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [6fc7f1e5](conversation://6fc7f1e5-b9a2-4dbb-8456-bdb7ee280f81)
 
