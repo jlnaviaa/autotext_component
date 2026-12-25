@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.2.0",
   "fhirVersion": "4.0.1",
-  "generatedAt": "2026-12-24T18:41:15",
-  "scannedFiles": 102,
-  "uniqueVariables": 120,
+  "generatedAt": "2026-12-24T18:53:58",
+  "scannedFiles": 103,
+  "uniqueVariables": 126,
   "alias_map": {
     "ojo_intervenido": "ojo",
     "ojo_operado": "ojo",
@@ -39,6 +39,9 @@
     "ubicacion_control": "sede_control",
     "consultorio_control": "sede_control",
     "hora_control": "control_hora",
+    "energia_laser": "energia_mj",
+    "numero_disparos": "cantidad_disparos",
+    "disparos": "cantidad_disparos",
     "fecha_control": "control_fecha_texto"
   },
   "priorityPromptSummary": [
@@ -56,12 +59,12 @@
       ]
     },
     {
-      "id": "ojo_intervenido",
-      "label": "Ojo",
+      "id": "lateralidad",
+      "label": "Lateralidad",
       "type": "select",
-      "defaultValue": "ojo derecho",
-      "fhirResource": "Procedure",
-      "fhirPath": "Procedure.bodySite",
+      "defaultValue": "ambos ojos",
+      "fhirResource": "ServiceRequest",
+      "fhirPath": "ServiceRequest.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -69,12 +72,12 @@
       ]
     },
     {
-      "id": "lateralidad",
-      "label": "Lateralidad",
+      "id": "ojo_intervenido",
+      "label": "Ojo",
       "type": "select",
-      "defaultValue": "ambos ojos",
-      "fhirResource": "ServiceRequest",
-      "fhirPath": "ServiceRequest.bodySite",
+      "defaultValue": "ojo derecho",
+      "fhirResource": "Procedure",
+      "fhirPath": "Procedure.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -318,7 +321,7 @@
       "label": "Lateralidad",
       "type": "select",
       "defaultValue": "ojo derecho",
-      "usageCount": 29,
+      "usageCount": 34,
       "catalogs": [
         "02_anamnesis_antecedentes",
         "03_examen_fisico",
@@ -348,33 +351,6 @@
         "ojo_operado"
       ]
     },
-    "ojo_intervenido": {
-      "id": "ojo_intervenido",
-      "label": "Ojo",
-      "type": "select",
-      "defaultValue": "ojo derecho",
-      "usageCount": 20,
-      "catalogs": [
-        "06_consentimiento_informado",
-        "07_descripcion_procedimiento",
-        "08_formulacion_medica",
-        "10_recomendaciones_previas",
-        "11_recomendaciones_posteriores"
-      ],
-      "fhir": {
-        "resourceType": "Procedure",
-        "fhirPath": "Procedure.bodySite",
-        "system": "http://snomed.info/sct",
-        "code": "272741003",
-        "display": "Laterality",
-        "masterSheetColumn": "Procedure.bodySite"
-      },
-      "options": [
-        "ojo derecho",
-        "ojo izquierdo",
-        "ambos ojos"
-      ]
-    },
     "lateralidad": {
       "id": "lateralidad",
       "label": "Lateralidad",
@@ -389,6 +365,33 @@
       "fhir": {
         "resourceType": "ServiceRequest",
         "fhirPath": "ServiceRequest.bodySite",
+        "system": "http://snomed.info/sct",
+        "code": "272741003",
+        "display": "Laterality",
+        "masterSheetColumn": "Procedure.bodySite"
+      },
+      "options": [
+        "ojo derecho",
+        "ojo izquierdo",
+        "ambos ojos"
+      ]
+    },
+    "ojo_intervenido": {
+      "id": "ojo_intervenido",
+      "label": "Ojo",
+      "type": "select",
+      "defaultValue": "ojo derecho",
+      "usageCount": 16,
+      "catalogs": [
+        "06_consentimiento_informado",
+        "07_descripcion_procedimiento",
+        "08_formulacion_medica",
+        "10_recomendaciones_previas",
+        "11_recomendaciones_posteriores"
+      ],
+      "fhir": {
+        "resourceType": "Procedure",
+        "fhirPath": "Procedure.bodySite",
         "system": "http://snomed.info/sct",
         "code": "272741003",
         "display": "Laterality",
@@ -995,6 +998,29 @@
         "fhirPath": "Communication.valueString"
       }
     },
+    "cantidad_disparos": {
+      "id": "cantidad_disparos",
+      "label": "Cantidad de disparos",
+      "type": "text",
+      "defaultValue": "18 disparos",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "fhir": {
+        "resourceType": "Observation",
+        "fhirPath": "Observation.valueQuantity",
+        "system": "http://snomed.info/sct",
+        "code": "258104002",
+        "display": "Laser pulse count",
+        "unit": "shots",
+        "ucumCode": "{shots}"
+      },
+      "aliases": [
+        "disparos",
+        "numero_disparos"
+      ]
+    },
     "compromiso": {
       "id": "compromiso",
       "label": "Compromiso del eje visual",
@@ -1278,6 +1304,26 @@
         "durante 3 meses"
       ]
     },
+    "duracion_poslaser": {
+      "id": "duracion_poslaser",
+      "label": "Duración",
+      "type": "select",
+      "defaultValue": "7 días",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
+      "options": [
+        "5 días",
+        "7 días",
+        "10 días",
+        "15 días"
+      ]
+    },
     "eje_torico": {
       "id": "eje_torico",
       "label": "Eje tórico",
@@ -1300,8 +1346,8 @@
         "eje_lente"
       ]
     },
-    "energia_laser": {
-      "id": "energia_laser",
+    "energia_mj": {
+      "id": "energia_mj",
       "label": "Energía por pulso",
       "type": "text",
       "defaultValue": "1.6 mJ",
@@ -1317,7 +1363,10 @@
         "display": "Laser pulse energy",
         "unit": "mJ",
         "ucumCode": "mJ"
-      }
+      },
+      "aliases": [
+        "energia_laser"
+      ]
     },
     "entidad_aseguradora": {
       "id": "entidad_aseguradora",
@@ -1567,6 +1616,25 @@
         "fhirPath": "Observation.valueQuantity"
       }
     },
+    "frecuencia_poslaser": {
+      "id": "frecuencia_poslaser",
+      "label": "Frecuencia",
+      "type": "select",
+      "defaultValue": "cada 6 horas",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.dosageInstruction.text"
+      },
+      "options": [
+        "cada 6 horas",
+        "cada 8 horas",
+        "cada 12 horas"
+      ]
+    },
     "hallazgo": {
       "id": "hallazgo",
       "label": "Estado retiniano",
@@ -1661,6 +1729,48 @@
       "options": [
         "catarata que compromete la agudeza visual",
         "extracción de cristalino con propósito refractivo"
+      ]
+    },
+    "indicacion_yag": {
+      "id": "indicacion_yag",
+      "label": "Indicación clínica",
+      "type": "combobox",
+      "defaultValue": "opacidad de cápsula posterior (H264) que compromete la AV",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
+      "options": [
+        "opacidad de cápsula posterior (H264) que compromete la AV",
+        "ángulo camerular estrecho o riesgo de cierre angular (H402)",
+        "opacidad vítrea sintomática bien definida (H433)"
+      ]
+    },
+    "lente_contacto_laser": {
+      "id": "lente_contacto_laser",
+      "label": "Lente de contacto",
+      "type": "select",
+      "defaultValue": "lente de capsulotomía",
+      "usageCount": 1,
+      "catalogs": [
+        "07_descripcion_procedimiento"
+      ],
+      "fhir": {
+        "resourceType": "Device",
+        "fhirPath": "Device.type.text",
+        "system": "http://snomed.info/sct",
+        "code": "313236002",
+        "display": "Intraocular lens implant",
+        "masterSheetColumn": "Device.implant.type"
+      },
+      "options": [
+        "lente de capsulotomía",
+        "lente de iridotomía",
+        "lente de vitreolisis"
       ]
     },
     "lio": {
@@ -1787,6 +1897,26 @@
         "Zeiss At Lisa"
       ]
     },
+    "medicamento_poslaser": {
+      "id": "medicamento_poslaser",
+      "label": "Medicamento tópico",
+      "type": "combobox",
+      "defaultValue": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+      "usageCount": 1,
+      "catalogs": [
+        "08_formulacion_medica"
+      ],
+      "fhir": {
+        "resourceType": "MedicationRequest",
+        "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+      },
+      "options": [
+        "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+        "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)",
+        "Prednisolona acetato 1 % suspensión oftálmica",
+        "Brimonidina 0.2 % solución oftálmica"
+      ]
+    },
     "medicamentos_uso": {
       "id": "medicamentos_uso",
       "label": "Medicamentos en uso",
@@ -1864,7 +1994,27 @@
       "options": [
         "Capsulotomía posterior con láser YAG",
         "Iridotomía periférica con láser YAG",
+        "Vitreolisis con láser YAG",
         "Iridoplastia periférica con láser"
+      ]
+    },
+    "modalidad_yag": {
+      "id": "modalidad_yag",
+      "label": "Modalidad YAG",
+      "type": "select",
+      "defaultValue": "capsulotomía posterior con láser YAG",
+      "usageCount": 1,
+      "catalogs": [
+        "05_analisis_diagnostico"
+      ],
+      "fhir": {
+        "resourceType": "Condition",
+        "fhirPath": "Condition.valueString"
+      },
+      "options": [
+        "capsulotomía posterior con láser YAG",
+        "iridotomía periférica con láser YAG",
+        "vitreolisis con láser YAG"
       ]
     },
     "motivo_cirugia_cristalino": {
@@ -2045,25 +2195,6 @@
       "fhir": {
         "resourceType": "MedicationRequest",
         "fhirPath": "MedicationRequest.dosageInstruction.text"
-      }
-    },
-    "numero_disparos": {
-      "id": "numero_disparos",
-      "label": "Número de disparos",
-      "type": "text",
-      "defaultValue": "18 disparos",
-      "usageCount": 1,
-      "catalogs": [
-        "07_descripcion_procedimiento"
-      ],
-      "fhir": {
-        "resourceType": "Observation",
-        "fhirPath": "Observation.valueQuantity",
-        "system": "http://snomed.info/sct",
-        "code": "258104002",
-        "display": "Laser pulse count",
-        "unit": "shots",
-        "ucumCode": "{shots}"
       }
     },
     "oculares": {
@@ -2300,6 +2431,8 @@
       "options": [
         "capsulotomía posterior con láser YAG",
         "iridotomía periférica con láser YAG",
+        "vitreolisis con láser YAG",
+        "iridoplastia periférica con láser",
         "trabeculoplastia selectiva con láser (SLT)"
       ]
     },
@@ -2415,7 +2548,7 @@
       "id": "resultado_laser",
       "label": "Resultado inmediato",
       "type": "combobox",
-      "defaultValue": "eje visual central libre y transparente sin marcas en el LIO",
+      "defaultValue": "capsulotomía en raqueta con base inferior dejando eje visual central libre y transparente sin marcas en el LIO",
       "usageCount": 1,
       "catalogs": [
         "07_descripcion_procedimiento"
@@ -2425,8 +2558,9 @@
         "fhirPath": "Procedure.valueString"
       },
       "options": [
-        "eje visual central libre y transparente sin marcas en el LIO",
-        "iridotomía permeable con paso franco de humor acuoso y pigmento desde cámara posterior",
+        "capsulotomía en raqueta con base inferior dejando eje visual central libre y transparente sin marcas en el LIO",
+        "iridotomía permeable con paso franco de humor acuoso y pigmento de cámara posterior a cámara anterior",
+        "fragmentación y vaporización satisfactoria de la opacidad vítrea sin compromiso lenticular ni retiniano",
         "contracción estromal periférica con ampliación del ángulo camerular"
       ]
     },

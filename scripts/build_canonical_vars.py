@@ -68,6 +68,10 @@ CANONICAL_ALIAS_MAP: dict[str, str] = {
     "ubicacion_control": "sede_control",
     "consultorio_control": "sede_control",
     "hora_control": "control_hora",
+    # Láser YAG
+    "energia_laser": "energia_mj",
+    "numero_disparos": "cantidad_disparos",
+    "disparos": "cantidad_disparos",
     "fecha_control": "control_fecha_texto",
 }
 

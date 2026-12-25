@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T18:43:19",
+  "generated_at": "2026-12-24T18:56:43",
   "ollama_url": "http://127.0.0.1:11434",
   "gold_dataset": "\\\\NAS-760025.local\\Desarrollo\\Proyectos\\autotext_component\\training_memory\\var_inference_gold.jsonl",
-  "examples_count": 8,
+  "examples_count": 13,
   "fewshot_enabled": true,
   "leave_one_out": true,
-  "qlora_exported_count": 8,
+  "qlora_exported_count": 13,
   "results": [
     {
       "model": "tier0_heuristics",
       "status": "evaluated",
-      "examples_count": 8,
-      "precision": 0.75,
-      "recall": 0.3742,
-      "f1": 0.4429,
+      "examples_count": 13,
+      "precision": 0.8462,
+      "recall": 0.4033,
+      "f1": 0.4919,
       "forbidden_hits": 0,
       "audit_pass_rate": 1.0,
       "avg_latency_s": 0.001,
@@ -130,19 +130,89 @@
           "audit_passed": true,
           "engine": "tier0_pending",
           "latency_s": 0.0
+        },
+        {
+          "id": "gold_cu7_05_analisis_yag",
+          "catalog": "05_analisis_diagnostico",
+          "is_negative_control": false,
+          "expected_count": 3,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "tier0_pending",
+          "latency_s": 0.001
+        },
+        {
+          "id": "gold_cu7_06_consentimiento_yag",
+          "catalog": "06_consentimiento_informado",
+          "is_negative_control": false,
+          "expected_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "tier0_pending",
+          "latency_s": 0.0
+        },
+        {
+          "id": "gold_cu7_07_proc_yag",
+          "catalog": "07_descripcion_procedimiento",
+          "is_negative_control": false,
+          "expected_count": 6,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.1667,
+          "f1": 0.2857,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "tier0_pending",
+          "latency_s": 0.0
+        },
+        {
+          "id": "gold_cu7_08_rx_poslaser",
+          "catalog": "08_formulacion_medica",
+          "is_negative_control": false,
+          "expected_count": 4,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "tier0_pending",
+          "latency_s": 0.0
+        },
+        {
+          "id": "gold_cu7_11_rec_poslaser",
+          "catalog": "11_recomendaciones_posteriores",
+          "is_negative_control": false,
+          "expected_count": 1,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "tier0_pending",
+          "latency_s": 0.0
         }
       ]
     },
     {
       "model": "medgemma2-oftalmo:latest",
       "status": "evaluated",
-      "examples_count": 8,
+      "examples_count": 13,
       "precision": 0.625,
-      "recall": 0.3838,
-      "f1": 0.4333,
+      "recall": 0.3757,
+      "f1": 0.4495,
       "forbidden_hits": 0,
       "audit_pass_rate": 1.0,
-      "avg_latency_s": 6.358,
+      "avg_latency_s": 5.28,
       "details": [
         {
           "id": "gold_cu2_02_anamnesis",
@@ -156,7 +226,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 13.288
+          "latency_s": 8.11
         },
         {
           "id": "gold_cu2_03_examen_fisico",
@@ -170,7 +240,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 13.883
+          "latency_s": 13.854
         },
         {
           "id": "gold_cu2_05_analisis",
@@ -184,21 +254,21 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 4.397
+          "latency_s": 4.412
         },
         {
           "id": "gold_cu2_07_proc_faco",
           "catalog": "07_descripcion_procedimiento",
           "is_negative_control": false,
           "expected_count": 13,
-          "predicted_count": 2,
-          "precision": 1.0,
-          "recall": 0.1538,
-          "f1": 0.2667,
+          "predicted_count": 8,
+          "precision": 0.625,
+          "recall": 0.3846,
+          "f1": 0.4762,
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 7.092
+          "latency_s": 7.547
         },
         {
           "id": "gold_cu2_08_rx_posop",
@@ -211,8 +281,8 @@
           "f1": 0.4,
           "forbidden_hits": [],
           "audit_passed": true,
-          "engine": "medgemma2",
-          "latency_s": 6.467
+          "engine": "tier0_pending",
+          "latency_s": 16.247
         },
         {
           "id": "gold_cu2_13_control_sede",
@@ -226,7 +296,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 2.378
+          "latency_s": 2.416
         },
         {
           "id": "gold_neg_09_ojo_seco_no_overparam",
@@ -240,7 +310,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 2.147
+          "latency_s": 2.107
         },
         {
           "id": "gold_neg_14_convenio_directorio",
@@ -254,34 +324,104 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 1.213
+          "latency_s": 1.207
+        },
+        {
+          "id": "gold_cu7_05_analisis_yag",
+          "catalog": "05_analisis_diagnostico",
+          "is_negative_control": false,
+          "expected_count": 3,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 2.136
+        },
+        {
+          "id": "gold_cu7_06_consentimiento_yag",
+          "catalog": "06_consentimiento_informado",
+          "is_negative_control": false,
+          "expected_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 1.696
+        },
+        {
+          "id": "gold_cu7_07_proc_yag",
+          "catalog": "07_descripcion_procedimiento",
+          "is_negative_control": false,
+          "expected_count": 6,
+          "predicted_count": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 3.26
+        },
+        {
+          "id": "gold_cu7_08_rx_poslaser",
+          "catalog": "08_formulacion_medica",
+          "is_negative_control": false,
+          "expected_count": 4,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 3.302
+        },
+        {
+          "id": "gold_cu7_11_rec_poslaser",
+          "catalog": "11_recomendaciones_posteriores",
+          "is_negative_control": false,
+          "expected_count": 1,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 2.344
         }
       ]
     },
     {
       "model": "medgemma2-autotext:latest",
       "status": "evaluated",
-      "examples_count": 8,
-      "precision": 0.4286,
-      "recall": 0.3622,
-      "f1": 0.3875,
+      "examples_count": 13,
+      "precision": 0.6731,
+      "recall": 0.3816,
+      "f1": 0.4645,
       "forbidden_hits": 0,
       "audit_pass_rate": 1.0,
-      "avg_latency_s": 4.825,
+      "avg_latency_s": 4.775,
       "details": [
         {
           "id": "gold_cu2_02_anamnesis",
           "catalog": "02_anamnesis_antecedentes",
           "is_negative_control": false,
           "expected_count": 3,
-          "predicted_count": 2,
-          "precision": 0.5,
+          "predicted_count": 1,
+          "precision": 1.0,
           "recall": 0.3333,
-          "f1": 0.4,
+          "f1": 0.5,
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 3.061
+          "latency_s": 3.7
         },
         {
           "id": "gold_cu2_03_examen_fisico",
@@ -295,7 +435,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 10.564
+          "latency_s": 10.672
         },
         {
           "id": "gold_cu2_05_analisis",
@@ -309,35 +449,35 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 3.628
+          "latency_s": 3.663
         },
         {
           "id": "gold_cu2_07_proc_faco",
           "catalog": "07_descripcion_procedimiento",
           "is_negative_control": false,
           "expected_count": 13,
-          "predicted_count": 7,
-          "precision": 0.4286,
-          "recall": 0.2308,
-          "f1": 0.3,
+          "predicted_count": 8,
+          "precision": 0.75,
+          "recall": 0.4615,
+          "f1": 0.5714,
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 7.176
+          "latency_s": 7.995
         },
         {
           "id": "gold_cu2_08_rx_posop",
           "catalog": "08_formulacion_medica",
           "is_negative_control": false,
           "expected_count": 4,
-          "predicted_count": 5,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
           "forbidden_hits": [],
           "audit_passed": true,
-          "engine": "medgemma2",
-          "latency_s": 8.202
+          "engine": "tier0_pending",
+          "latency_s": 16.8
         },
         {
           "id": "gold_cu2_13_control_sede",
@@ -351,7 +491,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 2.487
+          "latency_s": 2.512
         },
         {
           "id": "gold_neg_09_ojo_seco_no_overparam",
@@ -365,7 +505,7 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 2.22
+          "latency_s": 2.181
         },
         {
           "id": "gold_neg_14_convenio_directorio",
@@ -379,7 +519,77 @@
           "forbidden_hits": [],
           "audit_passed": true,
           "engine": "medgemma2",
-          "latency_s": 1.26
+          "latency_s": 1.259
+        },
+        {
+          "id": "gold_cu7_05_analisis_yag",
+          "catalog": "05_analisis_diagnostico",
+          "is_negative_control": false,
+          "expected_count": 3,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 2.31
+        },
+        {
+          "id": "gold_cu7_06_consentimiento_yag",
+          "catalog": "06_consentimiento_informado",
+          "is_negative_control": false,
+          "expected_count": 2,
+          "predicted_count": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 1.757
+        },
+        {
+          "id": "gold_cu7_07_proc_yag",
+          "catalog": "07_descripcion_procedimiento",
+          "is_negative_control": false,
+          "expected_count": 6,
+          "predicted_count": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 3.372
+        },
+        {
+          "id": "gold_cu7_08_rx_poslaser",
+          "catalog": "08_formulacion_medica",
+          "is_negative_control": false,
+          "expected_count": 4,
+          "predicted_count": 2,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 3.433
+        },
+        {
+          "id": "gold_cu7_11_rec_poslaser",
+          "catalog": "11_recomendaciones_posteriores",
+          "is_negative_control": false,
+          "expected_count": 1,
+          "predicted_count": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "forbidden_hits": [],
+          "audit_passed": true,
+          "engine": "medgemma2",
+          "latency_s": 2.424
         }
       ]
     }

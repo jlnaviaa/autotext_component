@@ -2,7 +2,7 @@
   "schemaVersion": "14.2-fhir-r4",
   "fhirVersion": "4.0.1",
   "catalogCount": 14,
-  "itemCount": 103,
+  "itemCount": 104,
   "catalogs": {
     "01_identificacion": [
       {
@@ -2231,6 +2231,70 @@
         "source": "google_sites"
       },
       {
+        "id": "analisis_procedimiento_yag_laser",
+        "catalogType": "05_analisis_diagnostico",
+        "category": "A",
+        "group": "Procedimientos láser",
+        "label": "Análisis preprocedimiento — Láser YAG (capsulotomía, iridotomía, vitreolisis)",
+        "body": "Análisis preprocedimiento de láser YAG ({{ojo}}):\nPaciente con {{indicacion_yag}} en {{ojo}}; se indica {{modalidad_yag}}.\n\nSe explica que es un procedimiento ambulatorio sin incisiones realizado en lámpara de hendidura bajo anestesia tópica. Se informan beneficios esperados y riesgos posibles: elevación transitoria de la PIO, inflamación intraocular leve, miodesopsias temporales, microhemorragia iridiana, marcas puntiformes en el LIO, edema macular o requerimiento de una sesión complementaria. Se vincula con consentimiento informado específico antes del procedimiento.",
+        "variables": [
+          {
+            "id": "ojo",
+            "label": "Ojo a tratar",
+            "type": "select",
+            "defaultValue": "ojo derecho",
+            "options": [
+              "ojo derecho",
+              "ojo izquierdo",
+              "ambos ojos"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.bodySite",
+              "system": "http://snomed.info/sct",
+              "code": "272741003",
+              "display": "Laterality",
+              "masterSheetColumn": "Procedure.bodySite"
+            }
+          },
+          {
+            "id": "modalidad_yag",
+            "label": "Modalidad YAG",
+            "type": "select",
+            "defaultValue": "capsulotomía posterior con láser YAG",
+            "options": [
+              "capsulotomía posterior con láser YAG",
+              "iridotomía periférica con láser YAG",
+              "vitreolisis con láser YAG"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.valueString"
+            }
+          },
+          {
+            "id": "indicacion_yag",
+            "label": "Indicación clínica",
+            "type": "combobox",
+            "defaultValue": "opacidad de cápsula posterior (H264) que compromete la AV",
+            "options": [
+              "opacidad de cápsula posterior (H264) que compromete la AV",
+              "ángulo camerular estrecho o riesgo de cierre angular (H402)",
+              "opacidad vítrea sintomática bien definida (H433)"
+            ],
+            "fhir": {
+              "resourceType": "Condition",
+              "fhirPath": "Condition.valueString"
+            }
+          }
+        ],
+        "renderer": "template",
+        "fhirResourceType": "Condition",
+        "fhirSectionLoinc": "29548-5",
+        "siteSection": "consulta_prequirurgico",
+        "source": "google_sites"
+      },
+      {
         "id": "dx_h000_orzuelo",
         "catalogType": "05_analisis_diagnostico",
         "category": "A",
@@ -3259,7 +3323,7 @@
         "category": "A",
         "group": "Procedimientos láser",
         "label": "Información de riesgos y consentimiento — Capsulotomía / Iridotomía láser YAG",
-        "body": "Información de consentimiento informado ({{proc_laser_consent}} en {{ojo_intervenido}}): Se explica el objetivo óptico o hipotensor del tratamiento con láser ambulatorio. Se advierten posibles eventos adversos como elevación transitoria de la PIO, inflamación intraocular leve, miodesopsias temporales, microhemorragia iridiana, marcas en el LIO, edema macular cistoide o bajo riesgo de desgarro/desprendimiento de retina. El paciente comprende y autoriza.",
+        "body": "Información de consentimiento informado ({{proc_laser_consent}} en {{ojo}}): Se explica el objetivo óptico o hipotensor del tratamiento con láser ambulatorio. Se advierten posibles eventos adversos como elevación transitoria de la PIO, inflamación intraocular leve, miodesopsias temporales, microhemorragia iridiana, marcas en el LIO, edema macular cistoide o bajo riesgo de desgarro/desprendimiento de retina. El paciente comprende y autoriza.",
         "variables": [
           {
             "id": "proc_laser_consent",
@@ -3269,6 +3333,8 @@
             "options": [
               "capsulotomía posterior con láser YAG",
               "iridotomía periférica con láser YAG",
+              "vitreolisis con láser YAG",
+              "iridoplastia periférica con láser",
               "trabeculoplastia selectiva con láser (SLT)"
             ],
             "fhir": {
@@ -3277,7 +3343,7 @@
             }
           },
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -3389,7 +3455,7 @@
         "category": "A",
         "group": "Procedimientos láser",
         "label": "Nota de procedimiento — Capsulotomía o iridotomía con láser YAG",
-        "body": "Nota de procedimiento — {{modalidad_laser}} ({{ojo_intervenido}}):\nPrevia instilación de anestesia tópica y colocación de lente de contacto específico en {{ojo_intervenido}}, se aplican {{numero_disparos}} con energía de {{energia_laser}}, logrando {{resultado_laser}}. Procedimiento bien tolerado y sin complicaciones inmediatas.",
+        "body": "Nota de procedimiento — {{modalidad_laser}} ({{ojo}}):\nPrevia instilación de anestesia tópica y colocación de {{lente_contacto_laser}} en {{ojo}}, se aplican {{cantidad_disparos}} con energía de {{energia_mj}}, logrando {{resultado_laser}}. Procedimiento ambulatorio bien tolerado y sin complicaciones inmediatas.",
         "variables": [
           {
             "id": "modalidad_laser",
@@ -3399,6 +3465,7 @@
             "options": [
               "Capsulotomía posterior con láser YAG",
               "Iridotomía periférica con láser YAG",
+              "Vitreolisis con láser YAG",
               "Iridoplastia periférica con láser"
             ],
             "fhir": {
@@ -3407,7 +3474,7 @@
             }
           },
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -3426,7 +3493,26 @@
             }
           },
           {
-            "id": "energia_laser",
+            "id": "lente_contacto_laser",
+            "label": "Lente de contacto",
+            "type": "select",
+            "defaultValue": "lente de capsulotomía",
+            "options": [
+              "lente de capsulotomía",
+              "lente de iridotomía",
+              "lente de vitreolisis"
+            ],
+            "fhir": {
+              "resourceType": "Device",
+              "fhirPath": "Device.type.text",
+              "system": "http://snomed.info/sct",
+              "code": "313236002",
+              "display": "Intraocular lens implant",
+              "masterSheetColumn": "Device.implant.type"
+            }
+          },
+          {
+            "id": "energia_mj",
             "label": "Energía por pulso",
             "type": "text",
             "defaultValue": "1.6 mJ",
@@ -3441,8 +3527,8 @@
             }
           },
           {
-            "id": "numero_disparos",
-            "label": "Número de disparos",
+            "id": "cantidad_disparos",
+            "label": "Cantidad de disparos",
             "type": "text",
             "defaultValue": "18 disparos",
             "fhir": {
@@ -3459,10 +3545,11 @@
             "id": "resultado_laser",
             "label": "Resultado inmediato",
             "type": "combobox",
-            "defaultValue": "eje visual central libre y transparente sin marcas en el LIO",
+            "defaultValue": "capsulotomía en raqueta con base inferior dejando eje visual central libre y transparente sin marcas en el LIO",
             "options": [
-              "eje visual central libre y transparente sin marcas en el LIO",
-              "iridotomía permeable con paso franco de humor acuoso y pigmento desde cámara posterior",
+              "capsulotomía en raqueta con base inferior dejando eje visual central libre y transparente sin marcas en el LIO",
+              "iridotomía permeable con paso franco de humor acuoso y pigmento de cámara posterior a cámara anterior",
+              "fragmentación y vaporización satisfactoria de la opacidad vítrea sin compromiso lenticular ni retiniano",
               "contracción estromal periférica con ampliación del ángulo camerular"
             ],
             "fhir": {
@@ -4584,10 +4671,10 @@
         "category": "B",
         "group": "Procedimientos láser",
         "label": "Esquema farmacológico — Posterior a procedimiento láser (YAG / SLT)",
-        "body": "Fórmula médica posláser ({{ojo_intervenido}}):\n1. Prednisolona acetato 1 % o nepafenaco 0.1 % suspensión oftálmica, frasco gotero #1. Aplicar 1 gota cada 6 horas en {{ojo_intervenido}} durante 7 días.",
+        "body": "Formulación médica posláser ({{ojo}}):\n1. {{medicamento_poslaser}} — Cantidad: un (1) frasco. Aplicar una (1) gota {{frecuencia_poslaser}} en {{ojo}} durante {{duracion_poslaser}}.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -4603,6 +4690,53 @@
               "code": "272741003",
               "display": "Laterality",
               "masterSheetColumn": "Procedure.bodySite"
+            }
+          },
+          {
+            "id": "medicamento_poslaser",
+            "label": "Medicamento tópico",
+            "type": "combobox",
+            "defaultValue": "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+            "options": [
+              "CORTIOFTAL (prednisolona 1% suspensión oftálmica)",
+              "NEPAOFTAL (nepafenaco 0.1% suspensión oftálmica)",
+              "Prednisolona acetato 1 % suspensión oftálmica",
+              "Brimonidina 0.2 % solución oftálmica"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.medicationCodeableConcept.text"
+            }
+          },
+          {
+            "id": "frecuencia_poslaser",
+            "label": "Frecuencia",
+            "type": "select",
+            "defaultValue": "cada 6 horas",
+            "options": [
+              "cada 6 horas",
+              "cada 8 horas",
+              "cada 12 horas"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.dosageInstruction.text"
+            }
+          },
+          {
+            "id": "duracion_poslaser",
+            "label": "Duración",
+            "type": "select",
+            "defaultValue": "7 días",
+            "options": [
+              "5 días",
+              "7 días",
+              "10 días",
+              "15 días"
+            ],
+            "fhir": {
+              "resourceType": "MedicationRequest",
+              "fhirPath": "MedicationRequest.dosageInstruction.text"
             }
           }
         ],
@@ -5256,10 +5390,10 @@
         "category": "B",
         "group": "Postoperatorias láser",
         "label": "Cuidados generales posteriores a procedimiento láser oftalmológico",
-        "body": "Recomendaciones posteriores a procedimiento láser ({{ojo_intervenido}}):\n- Durante las primeras 24 a 48 horas puede notar visión levemente borrosa por deslumbramiento o pequeñas manchas móviles transitorias que disminuyen progresivamente.\n- Puede retomar sus actividades cotidianas habituales evitando frotar {{ojo_intervenido}} y cumpliendo estrictamente el esquema tópico indicado en su fórmula médica.",
+        "body": "Recomendaciones posteriores a procedimiento láser ({{ojo}}):\n1. Durante las primeras 24 a 48 horas puede notar visión levemente borrosa por deslumbramiento o efecto de las gotas previas del procedimiento.\n2. Es frecuente percibir pequeñas sombras o puntos móviles transitorios que disminuyen de forma progresiva en los días siguientes.\n3. No frote ni presione {{ojo}}.\n4. Utilice gafas oscuras con filtro UV al salir a exteriores para mayor comodidad visual.\n5. Evite conducir vehículos o motocicletas durante el resto del día si la visión continúa borrosa.\n6. Cumpla puntualmente los horarios indicados en su fórmula médica y asista a su cita de control programada.\n7. Puede retomar sus actividades cotidianas habituales, lectura y pantallas de manera progresiva según tolerancia.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
