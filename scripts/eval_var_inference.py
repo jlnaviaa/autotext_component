@@ -140,6 +140,9 @@ def evaluate_target(
         if ex.get("source") or len(res["body"].encode("utf-8")) > 1500:
             doc_meta["source"] = str(ex.get("source") or "google_sites")
         rendered = render_md_document(doc_meta, res["body"])
+        if "source" not in doc_meta and len(rendered.encode("utf-8")) > 2048:
+            doc_meta["source"] = "google_sites"
+            rendered = render_md_document(doc_meta, res["body"])
         audit = validate_rendered_markdown(
             rendered,
             f"{ex.get('id', 'eval_item')}.md",

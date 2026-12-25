@@ -5,11 +5,11 @@ title: "Recomendaciones previas a la cirugía ocular y de párpados"
 category: B
 group: "Prequirúrgicas"
 vars:
-  - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: recomendaciones
 source: google_sites
 ---
-Recomendaciones previas a la cirugía ocular y de párpados ({{ojo_intervenido}}):
+Recomendaciones previas a la cirugía ocular y de párpados ({{ojo}}):
 
 Antes de su cirugía:
 1. Suspender los siguientes medicamentos o sustancias una (1) semana previa a la fecha de la programación de su cirugía:

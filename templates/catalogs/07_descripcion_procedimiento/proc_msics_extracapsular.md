@@ -5,11 +5,11 @@ title: "Descripción quirúrgica — Extracción extracapsular (MSICS) más LIO"
 category: A
 group: "Cirugía de catarata"
 vars:
-  - {"id":"ojo_intervenido","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"ojo","label":"Ojo","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
   - {"id":"lente_intraocular","label":"LIO implantado (editable)","type":"combobox","defaultValue":"monofocal","options":["monofocal","monofocal tórico","de visión extendida","de visión extendida tórico","de visión continua","de visión continua tórico"]}
   - {"id":"poder_lio","label":"Poder del LIO","type":"text","defaultValue":"+21.0 D"}
 siteSection: procedimientos
 source: google_sites
 ---
-Descripción quirúrgica — Extracción extracapsular por pequeña incisión ({{ojo_intervenido}}):
-Asepsia con iodopovidona al 5 %, campos estériles, blefarostato en {{ojo_intervenido}} y bloqueo subtenoniano. Peritomía conjuntival superior, hemostasia y túnel esclerocorneal autosellante de 6.5 a 7.0 mm a 2 mm del limbo. Paracentesis accesoria, viscoelástico en cámara anterior, capsulorrexis circular continua amplia, apertura interna del túnel, hidrodisección y luxación/extracción íntegra del núcleo y epinúcleo. Irrigación y aspiración cortical con cánula de Simcoe, implante de lente intraocular {{lente_intraocular}} poder {{poder_lio}} centrado, lavado de viscoelástico, verificación de hermeticidad y oclusión protectora sin complicaciones.
+Descripción quirúrgica — Extracción extracapsular por pequeña incisión ({{ojo}}):
+Asepsia con iodopovidona al 5 %, campos estériles, blefarostato en {{ojo}} y bloqueo subtenoniano. Peritomía conjuntival superior, hemostasia y túnel esclerocorneal autosellante de 6.5 a 7.0 mm a 2 mm del limbo. Paracentesis accesoria, viscoelástico en cámara anterior, capsulorrexis circular continua amplia, apertura interna del túnel, hidrodisección y luxación/extracción íntegra del núcleo y epinúcleo. Irrigación y aspiración cortical con cánula de Simcoe, implante de lente intraocular {{lente_intraocular}} poder {{poder_lio}} centrado, lavado de viscoelástico, verificación de hermeticidad y oclusión protectora sin complicaciones.

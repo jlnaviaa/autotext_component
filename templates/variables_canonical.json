@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.2.0",
   "fhirVersion": "4.0.1",
-  "generatedAt": "2026-12-24T20:11:04",
+  "generatedAt": "2026-12-24T23:03:49",
   "scannedFiles": 107,
-  "uniqueVariables": 133,
+  "uniqueVariables": 132,
   "alias_map": {
     "ojo_intervenido": "ojo",
     "ojo_operado": "ojo",
@@ -47,7 +47,7 @@
   "priorityPromptSummary": [
     {
       "id": "ojo",
-      "label": "Lateralidad",
+      "label": "Ojo",
       "type": "select",
       "defaultValue": "ojo derecho",
       "fhirResource": "Condition",
@@ -65,19 +65,6 @@
       "defaultValue": "ambos ojos",
       "fhirResource": "ServiceRequest",
       "fhirPath": "ServiceRequest.bodySite",
-      "options": [
-        "ojo derecho",
-        "ojo izquierdo",
-        "ambos ojos"
-      ]
-    },
-    {
-      "id": "ojo_intervenido",
-      "label": "Ojo",
-      "type": "select",
-      "defaultValue": "ojo derecho",
-      "fhirResource": "Procedure",
-      "fhirPath": "Procedure.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -325,15 +312,23 @@
       "defaultValue": "-1.00 -0.75 x 180°",
       "fhirResource": "Observation",
       "fhirPath": "Observation.valueString"
+    },
+    {
+      "id": "rx_oi",
+      "label": "Refracción OI",
+      "type": "text",
+      "defaultValue": "-0.75 -0.50 x 170°",
+      "fhirResource": "Observation",
+      "fhirPath": "Observation.valueString"
     }
   ],
   "variables": {
     "ojo": {
       "id": "ojo",
-      "label": "Lateralidad",
+      "label": "Ojo",
       "type": "select",
       "defaultValue": "ojo derecho",
-      "usageCount": 39,
+      "usageCount": 54,
       "catalogs": [
         "02_anamnesis_antecedentes",
         "03_examen_fisico",
@@ -341,6 +336,7 @@
         "06_consentimiento_informado",
         "07_descripcion_procedimiento",
         "08_formulacion_medica",
+        "10_recomendaciones_previas",
         "11_recomendaciones_posteriores"
       ],
       "fhir": {
@@ -377,33 +373,6 @@
       "fhir": {
         "resourceType": "ServiceRequest",
         "fhirPath": "ServiceRequest.bodySite",
-        "system": "http://snomed.info/sct",
-        "code": "272741003",
-        "display": "Laterality",
-        "masterSheetColumn": "Procedure.bodySite"
-      },
-      "options": [
-        "ojo derecho",
-        "ojo izquierdo",
-        "ambos ojos"
-      ]
-    },
-    "ojo_intervenido": {
-      "id": "ojo_intervenido",
-      "label": "Ojo",
-      "type": "select",
-      "defaultValue": "ojo derecho",
-      "usageCount": 15,
-      "catalogs": [
-        "06_consentimiento_informado",
-        "07_descripcion_procedimiento",
-        "08_formulacion_medica",
-        "10_recomendaciones_previas",
-        "11_recomendaciones_posteriores"
-      ],
-      "fhir": {
-        "resourceType": "Procedure",
-        "fhirPath": "Procedure.bodySite",
         "system": "http://snomed.info/sct",
         "code": "272741003",
         "display": "Laterality",

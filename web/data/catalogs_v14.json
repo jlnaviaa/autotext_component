@@ -3320,10 +3320,10 @@
         "category": "A",
         "group": "Oculoplástica y anexos",
         "label": "Información de riesgos y consentimiento — Chalazión y cirugía palpebral",
-        "body": "Información de consentimiento informado (procedimiento palpebral en {{ojo_intervenido}}): Se explica la realización bajo anestesia local de drenaje/resección de lesión o corrección palpebral. Se detallan riesgos como hematoma o equimosis transitoria, infección local, cicatrización fibrosa, asimetría palpebral y recidiva de la lesión; en caso de recurrencia atípica se requerirá estudio histopatológico para descartar patología neoplásica. El paciente comprende y acepta.",
+        "body": "Información de consentimiento informado (procedimiento palpebral en {{ojo}}): Se explica la realización bajo anestesia local de drenaje/resección de lesión o corrección palpebral. Se detallan riesgos como hematoma o equimosis transitoria, infección local, cicatrización fibrosa, asimetría palpebral y recidiva de la lesión; en caso de recurrencia atípica se requerirá estudio histopatológico para descartar patología neoplásica. El paciente comprende y acepta.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -3488,10 +3488,10 @@
         "category": "A",
         "group": "Superficie ocular",
         "label": "Información de riesgos y consentimiento — Cirugía de pterigión",
-        "body": "Información de consentimiento informado (cirugía de pterigión en {{ojo_intervenido}}): Se explica que la intervención consiste en resecar el tejido fibrovascular anormal y cubrir el lecho escleral mediante autoinjerto conjuntival fijado con sutura o adhesivo. Se informan riesgos inherentes como hiperemia prolongada, sensación de cuerpo extraño por suturas, hemorragia subconjuntival, granuloma, infección, edema o desplazamiento del injerto y recidiva del pterigión a pesar de la técnica quirúrgica y protección UV. El paciente comprende y acepta.",
+        "body": "Información de consentimiento informado (cirugía de pterigión en {{ojo}}): Se explica que la intervención consiste en resecar el tejido fibrovascular anormal y cubrir el lecho escleral mediante autoinjerto conjuntival fijado con sutura o adhesivo. Se informan riesgos inherentes como hiperemia prolongada, sensación de cuerpo extraño por suturas, hemorragia subconjuntival, granuloma, infección, edema o desplazamiento del injerto y recidiva del pterigión a pesar de la técnica quirúrgica y protección UV. El paciente comprende y acepta.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -3684,10 +3684,10 @@
         "category": "A",
         "group": "Oculoplástica y anexos",
         "label": "Descripción quirúrgica — Drenaje de chalazión / cirugía menor palpebral",
-        "body": "Descripción quirúrgica — Incisión, drenaje y curetaje de chalazión ({{ojo_intervenido}}, {{parpado_comprometido}}):\nAsepsia periocular, infiltración palpebral de anestesia local con vasoconstrictor y colocación de pinza de chalazión con eversión tarsal en {{parpado_comprometido}} de {{ojo_intervenido}}. Incisión tarsal vertical transconjuntival, drenaje de contenido lipogranulomatoso, curetaje completo de la pseudocápsula, retiro de pinza con hemostasia por compresión y oclusión compresiva temporal sin complicaciones.",
+        "body": "Descripción quirúrgica — Incisión, drenaje y curetaje de chalazión ({{ojo}}, {{parpado_comprometido}}):\nAsepsia periocular, infiltración palpebral de anestesia local con vasoconstrictor y colocación de pinza de chalazión con eversión tarsal en {{parpado_comprometido}} de {{ojo}}. Incisión tarsal vertical transconjuntival, drenaje de contenido lipogranulomatoso, curetaje completo de la pseudocápsula, retiro de pinza con hemostasia por compresión y oclusión compresiva temporal sin complicaciones.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -4485,10 +4485,10 @@
         "category": "A",
         "group": "Cirugía de catarata",
         "label": "Descripción quirúrgica — Extracción extracapsular (MSICS) más LIO",
-        "body": "Descripción quirúrgica — Extracción extracapsular por pequeña incisión ({{ojo_intervenido}}):\nAsepsia con iodopovidona al 5 %, campos estériles, blefarostato en {{ojo_intervenido}} y bloqueo subtenoniano. Peritomía conjuntival superior, hemostasia y túnel esclerocorneal autosellante de 6.5 a 7.0 mm a 2 mm del limbo. Paracentesis accesoria, viscoelástico en cámara anterior, capsulorrexis circular continua amplia, apertura interna del túnel, hidrodisección y luxación/extracción íntegra del núcleo y epinúcleo. Irrigación y aspiración cortical con cánula de Simcoe, implante de lente intraocular {{lente_intraocular}} poder {{poder_lio}} centrado, lavado de viscoelástico, verificación de hermeticidad y oclusión protectora sin complicaciones.",
+        "body": "Descripción quirúrgica — Extracción extracapsular por pequeña incisión ({{ojo}}):\nAsepsia con iodopovidona al 5 %, campos estériles, blefarostato en {{ojo}} y bloqueo subtenoniano. Peritomía conjuntival superior, hemostasia y túnel esclerocorneal autosellante de 6.5 a 7.0 mm a 2 mm del limbo. Paracentesis accesoria, viscoelástico en cámara anterior, capsulorrexis circular continua amplia, apertura interna del túnel, hidrodisección y luxación/extracción íntegra del núcleo y epinúcleo. Irrigación y aspiración cortical con cánula de Simcoe, implante de lente intraocular {{lente_intraocular}} poder {{poder_lio}} centrado, lavado de viscoelástico, verificación de hermeticidad y oclusión protectora sin complicaciones.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -4557,10 +4557,10 @@
         "category": "A",
         "group": "Superficie ocular",
         "label": "Descripción quirúrgica — Resección de pterigión con autoinjerto",
-        "body": "Descripción quirúrgica — Resección de pterigión con plastia libre ({{ojo_intervenido}}):\nAsepsia, campos estériles, blefarostato en {{ojo_intervenido}} e infiltración subconjuntival de anestesia local. Disección y resección de cabeza y cuerpo de pterigión {{ubicacion_pterigion}}, tenonectomía subyacente controlada y queratectomía laminar superficial dejando lecho corneal regular. Diseño y toma de autoinjerto conjuntival libre del cuadrante bulbar superior libre de cápsula de Tenon y fijación al lecho receptor mediante {{fijacion_injerto}}. Hemostasia conservadora y oclusión ocular sin complicaciones.",
+        "body": "Descripción quirúrgica — Resección de pterigión con plastia libre ({{ojo}}):\nAsepsia, campos estériles, blefarostato en {{ojo}} e infiltración subconjuntival de anestesia local. Disección y resección de cabeza y cuerpo de pterigión {{ubicacion_pterigion}}, tenonectomía subyacente controlada y queratectomía laminar superficial dejando lecho corneal regular. Diseño y toma de autoinjerto conjuntival libre del cuadrante bulbar superior libre de cápsula de Tenon y fijación al lecho receptor mediante {{fijacion_injerto}}. Hemostasia conservadora y oclusión ocular sin complicaciones.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -4960,10 +4960,10 @@
         "category": "B",
         "group": "Esquemas posoperatorios",
         "label": "Esquema posoperatorio — Cirugía de catarata (combinado + AINE)",
-        "body": "Fórmula médica posoperatoria ({{ojo_intervenido}}):\n1. Moxifloxacino 0.5 % + dexametasona 0.1 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo_intervenido}} en horario 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Nepafenaco 0.1 % suspensión oftálmica, frasco gotero #1. Iniciar 10 días después de la cirugía aplicando 1 gota en {{ojo_intervenido}} a las 6:00 y 18:00 hasta terminar el frasco.\nNota: Si dos gotas coinciden en horario, aplicarlas con 10 minutos de diferencia; no requiere despertarse en la madrugada.",
+        "body": "Fórmula médica posoperatoria ({{ojo}}):\n1. Moxifloxacino 0.5 % + dexametasona 0.1 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo}} en horario 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Nepafenaco 0.1 % suspensión oftálmica, frasco gotero #1. Iniciar 10 días después de la cirugía aplicando 1 gota en {{ojo}} a las 6:00 y 18:00 hasta terminar el frasco.\nNota: Si dos gotas coinciden en horario, aplicarlas con 10 minutos de diferencia; no requiere despertarse en la madrugada.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -4994,10 +4994,10 @@
         "category": "B",
         "group": "Esquemas posoperatorios",
         "label": "Esquema posoperatorio — Cirugía de catarata (antibiótico y corticoide separados)",
-        "body": "Fórmula médica posoperatoria ({{ojo_intervenido}}):\n1. Moxifloxacino 0.5 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo_intervenido}} a las 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Prednisolona acetato 1 % suspensión oftálmica, frasco gotero #1. Agitar antes de usar y aplicar 1 gota en {{ojo_intervenido}} a las 6:30, 9:30, 12:30, 15:30, 18:30 y 21:30 hasta terminar el frasco.",
+        "body": "Fórmula médica posoperatoria ({{ojo}}):\n1. Moxifloxacino 0.5 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo}} a las 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Prednisolona acetato 1 % suspensión oftálmica, frasco gotero #1. Agitar antes de usar y aplicar 1 gota en {{ojo}} a las 6:30, 9:30, 12:30, 15:30, 18:30 y 21:30 hasta terminar el frasco.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5028,10 +5028,10 @@
         "category": "B",
         "group": "Esquemas posoperatorios",
         "label": "Esquema posoperatorio — Blefaroplastia y cirugía de párpados",
-        "body": "Fórmula médica posoperatoria ({{ojo_intervenido}}):\n1. Tobramicina 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1. Aplicar capa fina sobre la herida palpebral de {{ojo_intervenido}} a las 7:00, 11:00, 15:00, 19:00 y 22:00 durante 15 a 20 días.\n2. Polietilenglicol + propilenglicol solución oftálmica, frascos #3. Aplicar 1 gota en {{ojo_intervenido}} a las 7:30, 11:30, 15:30 y 19:30 durante 3 meses.",
+        "body": "Fórmula médica posoperatoria ({{ojo}}):\n1. Tobramicina 0.3 % + dexametasona 0.1 % ungüento oftálmico, tubo #1. Aplicar capa fina sobre la herida palpebral de {{ojo}} a las 7:00, 11:00, 15:00, 19:00 y 22:00 durante 15 a 20 días.\n2. Polietilenglicol + propilenglicol solución oftálmica, frascos #3. Aplicar 1 gota en {{ojo}} a las 7:30, 11:30, 15:30 y 19:30 durante 3 meses.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5062,10 +5062,10 @@
         "category": "B",
         "group": "Esquemas posoperatorios",
         "label": "Esquema posoperatorio — Cirugía de pterigión",
-        "body": "Fórmula médica posoperatoria ({{ojo_intervenido}}):\n1. Tobramicina 0.3 % + dexametasona 0.1 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo_intervenido}} a las 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Carboximetilcelulosa 0.5 % solución oftálmica, frascos #3. Aplicar 1 gota en {{ojo_intervenido}} a las 7:30, 11:30, 15:30 y 19:30 durante 3 meses.",
+        "body": "Fórmula médica posoperatoria ({{ojo}}):\n1. Tobramicina 0.3 % + dexametasona 0.1 % solución oftálmica, frasco gotero #1. Aplicar 1 gota en {{ojo}} a las 7:00, 10:00, 13:00, 16:00, 19:00 y 22:00 durante 15 días.\n2. Carboximetilcelulosa 0.5 % solución oftálmica, frascos #3. Aplicar 1 gota en {{ojo}} a las 7:30, 11:30, 15:30 y 19:30 durante 3 meses.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5505,10 +5505,10 @@
         "category": "B",
         "group": "Prequirúrgicas",
         "label": "Recomendaciones previas a la cirugía ocular y de párpados",
-        "body": "Recomendaciones previas a la cirugía ocular y de párpados ({{ojo_intervenido}}):\n\nAntes de su cirugía:\n1. Suspender los siguientes medicamentos o sustancias una (1) semana previa a la fecha de la programación de su cirugía:\n   - Aspirina como Dristan, Alka-Seltzer, Asawin.\n   - Ginkgo biloba, omega 3, EPA.\n   - Antiinflamatorios como Motrin, Advil, Feldene, ibuprofeno, diclofenaco, naproxeno, Voltaren, Indocid.\n2. Si toma medicamentos de control como heparina, warfarina, Coumadin, clopidogrel, Persantin, Liquemine, Ecotrin, Plavix, Clexane, Iscover o Fraxiparine, debe informar a su médico tratante en una cita previa a la fecha de programación de su cirugía para definir si requiere suspensión o reemplazo.\n3. No debe utilizar maquillaje una (1) semana previa a la fecha de programación de su cirugía.\n4. Si usted padece diabetes y se administra insulina y/o consume medicamentos orales debe informar al personal de la institución para hacer seguimiento a sus niveles de glucosa.\n5. Si usted es alérgico a medicamentos o algún tipo de sustancia, debe informarlo al personal asistencial de la institución.\n\nEl día de su cirugía:\n1. Lavar cara, cabeza y cuero cabelludo.\n2. No llevar maquillaje en cara y uñas de manos y pies. No aplicar cremas en su rostro.\n3. Presentarse 60 minutos antes de la hora programada para iniciar el proceso de preparación quirúrgica.\n4. Asista acompañado por una persona mayor de 18 años y no conducir.\n5. Asista con ropa cómoda (camisa de botones) de ser posible.\n6. Llevar la historia clínica y exámenes previos.\n7. Para cirugías en horas de la mañana (6 AM a 12 PM) asistir en ayunas y consumir sus medicamentos con poca cantidad de agua excepto metformina y aspirina. No aplicar insulina.\n8. Para cirugías en horas de la tarde (1 PM a 5 PM) tomar un desayuno compuesto por 3 galletas de soda y un jugo de mango en agua sin azúcar a las 7:00 AM. No tomar leche ni café la noche anterior.\n9. Debe contar con mínimo 3 horas para la realización del procedimiento. La hora de salida del procedimiento no es exacta.\n10. Entregue a su familiar pertenencias como prótesis dental, anteojos o lentes de contacto.\n11. Si su cirugía está programada con anestesia general el ayuno debe ser de ocho (8) horas para adultos y niños.\n\nRecuerde:\n1. Si en las últimas 2 semanas ha presentado o presenta síntomas respiratorios como gripa o tos, su cirugía deberá ser reprogramada.\n2. Si usted requiere incapacidad médica, solicítela el mismo día de la cirugía.\n3. Recuerde que de los cuidados posteriores a la cirugía depende el resultado favorable de su cirugía; por ello es importante asignar un presupuesto para la compra del tratamiento de gotas postquirúrgico y, además, debe seguir las indicaciones que se entregarán por escrito a usted y su familiar posterior al procedimiento.\n\nTu programación quirúrgica:\n- Día:\n- Hora:\n- Lugar:",
+        "body": "Recomendaciones previas a la cirugía ocular y de párpados ({{ojo}}):\n\nAntes de su cirugía:\n1. Suspender los siguientes medicamentos o sustancias una (1) semana previa a la fecha de la programación de su cirugía:\n   - Aspirina como Dristan, Alka-Seltzer, Asawin.\n   - Ginkgo biloba, omega 3, EPA.\n   - Antiinflamatorios como Motrin, Advil, Feldene, ibuprofeno, diclofenaco, naproxeno, Voltaren, Indocid.\n2. Si toma medicamentos de control como heparina, warfarina, Coumadin, clopidogrel, Persantin, Liquemine, Ecotrin, Plavix, Clexane, Iscover o Fraxiparine, debe informar a su médico tratante en una cita previa a la fecha de programación de su cirugía para definir si requiere suspensión o reemplazo.\n3. No debe utilizar maquillaje una (1) semana previa a la fecha de programación de su cirugía.\n4. Si usted padece diabetes y se administra insulina y/o consume medicamentos orales debe informar al personal de la institución para hacer seguimiento a sus niveles de glucosa.\n5. Si usted es alérgico a medicamentos o algún tipo de sustancia, debe informarlo al personal asistencial de la institución.\n\nEl día de su cirugía:\n1. Lavar cara, cabeza y cuero cabelludo.\n2. No llevar maquillaje en cara y uñas de manos y pies. No aplicar cremas en su rostro.\n3. Presentarse 60 minutos antes de la hora programada para iniciar el proceso de preparación quirúrgica.\n4. Asista acompañado por una persona mayor de 18 años y no conducir.\n5. Asista con ropa cómoda (camisa de botones) de ser posible.\n6. Llevar la historia clínica y exámenes previos.\n7. Para cirugías en horas de la mañana (6 AM a 12 PM) asistir en ayunas y consumir sus medicamentos con poca cantidad de agua excepto metformina y aspirina. No aplicar insulina.\n8. Para cirugías en horas de la tarde (1 PM a 5 PM) tomar un desayuno compuesto por 3 galletas de soda y un jugo de mango en agua sin azúcar a las 7:00 AM. No tomar leche ni café la noche anterior.\n9. Debe contar con mínimo 3 horas para la realización del procedimiento. La hora de salida del procedimiento no es exacta.\n10. Entregue a su familiar pertenencias como prótesis dental, anteojos o lentes de contacto.\n11. Si su cirugía está programada con anestesia general el ayuno debe ser de ocho (8) horas para adultos y niños.\n\nRecuerde:\n1. Si en las últimas 2 semanas ha presentado o presenta síntomas respiratorios como gripa o tos, su cirugía deberá ser reprogramada.\n2. Si usted requiere incapacidad médica, solicítela el mismo día de la cirugía.\n3. Recuerde que de los cuidados posteriores a la cirugía depende el resultado favorable de su cirugía; por ello es importante asignar un presupuesto para la compra del tratamiento de gotas postquirúrgico y, además, debe seguir las indicaciones que se entregarán por escrito a usted y su familiar posterior al procedimiento.\n\nTu programación quirúrgica:\n- Día:\n- Hora:\n- Lugar:",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5539,10 +5539,10 @@
         "category": "B",
         "group": "Pre-procedimiento láser",
         "label": "Recomendaciones previas a procedimiento láser o examen con dilatación pupilar",
-        "body": "Recomendaciones previas al procedimiento láser ({{ojo_intervenido}}):\n- No requiere ayuno; puede ingerir sus alimentos habituales antes de la cita.\n- Asistir acompañado y abstenerse de conducir vehículos o motocicletas al salir, dado que la dilatación o el deslumbramiento producen visión borrosa temporal durante varias horas.\n- Traer gafas oscuras con filtro UV para mayor comodidad al regresar a casa.",
+        "body": "Recomendaciones previas al procedimiento láser ({{ojo}}):\n- No requiere ayuno; puede ingerir sus alimentos habituales antes de la cita.\n- Asistir acompañado y abstenerse de conducir vehículos o motocicletas al salir, dado que la dilatación o el deslumbramiento producen visión borrosa temporal durante varias horas.\n- Traer gafas oscuras con filtro UV para mayor comodidad al regresar a casa.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5575,10 +5575,10 @@
         "category": "B",
         "group": "Postoperatorias párpados",
         "label": "Recomendaciones posteriores a blefaroplastia",
-        "body": "Recomendaciones posteriores a blefaroplastia ({{ojo_intervenido}}):\n1. Cuatro (4) horas después de su cirugía retire los adhesivos o parches que se encuentran sobre la herida en sentido horizontal.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de sus párpados. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa y aplique el ungüento sobre la herida.\n3. Si llega a presentar sangrado debe limpiarse con gasa estéril.\n4. Aplicar compresas de agua fría (no hielo) durante los dos (2) días posteriores a la cirugía y luego aplique compresas de agua tibia para reducir la inflamación y los hematomas que se hayan formado después de la cirugía.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n7. No debe bañar en río, piscina o mar por treinta (30) días.\n8. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n9. Puede ver televisión, leer, escribir, usar dispositivos electrónicos sin restricción.\n10. No se frote los ojos ni la herida.\n11. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n12. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n13. Puede consumir cualquier alimento, no existe restricción.\n14. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en los párpados o en la herida contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "body": "Recomendaciones posteriores a blefaroplastia ({{ojo}}):\n1. Cuatro (4) horas después de su cirugía retire los adhesivos o parches que se encuentran sobre la herida en sentido horizontal.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de sus párpados. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa y aplique el ungüento sobre la herida.\n3. Si llega a presentar sangrado debe limpiarse con gasa estéril.\n4. Aplicar compresas de agua fría (no hielo) durante los dos (2) días posteriores a la cirugía y luego aplique compresas de agua tibia para reducir la inflamación y los hematomas que se hayan formado después de la cirugía.\n5. Usar gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. No use parche ocular. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni húmedos para limpiar sus ojos o párpados.\n7. No debe bañar en río, piscina o mar por treinta (30) días.\n8. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n9. Puede ver televisión, leer, escribir, usar dispositivos electrónicos sin restricción.\n10. No se frote los ojos ni la herida.\n11. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n12. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n13. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -5643,10 +5643,10 @@
         "category": "B",
         "group": "Postoperatorias glaucoma",
         "label": "Recomendaciones posteriores a cirugía de glaucoma",
-        "body": "Recomendaciones posteriores a cirugía de glaucoma ({{ojo_intervenido}}):\n1. Al día siguiente de su cirugía retire la concha dura y el parche que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n5. La concha dura debe ser utilizada por quince (15) noches.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni paños húmedos para limpiar sus ojos o sus párpados.\n8. Suspender por veinte (20) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. Conducir bicicleta, moto o carro puede realizarlo treinta (30) días después de su cirugía.\n10. Bañar en río, piscina o mar debe ser suspendido por noventa (90) días.\n11. Si usted es fumador activo, usuario de sustancias recreativas o bebedor frecuente de sustancias alcohólicas debe suspender estas actividades.\n12. Puede usar dispositivos electrónicos realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Dormir boca arriba o del lado contrario al ojo operado durante quince (15) días.\n14. Lavar el cabello como en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n16. Puede consumir cualquier alimento, no existe restricción.\n17. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "body": "Recomendaciones posteriores a cirugía de glaucoma ({{ojo}}):\n1. Al día siguiente de su cirugía retire la concha dura y el parche que se encuentra sobre el ojo.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n5. La concha dura debe ser utilizada por quince (15) noches.\n6. No use parche ocular.\n7. Utilice siempre pañuelos desechables secos, no pañuelos de tela ni paños húmedos para limpiar sus ojos o sus párpados.\n8. Suspender por veinte (20) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n9. Conducir bicicleta, moto o carro puede realizarlo treinta (30) días después de su cirugía.\n10. Bañar en río, piscina o mar debe ser suspendido por noventa (90) días.\n11. Si usted es fumador activo, usuario de sustancias recreativas o bebedor frecuente de sustancias alcohólicas debe suspender estas actividades.\n12. Puede usar dispositivos electrónicos realizando pausas de cinco (5) a quince (15) minutos aproximadamente cada hora.\n13. Dormir boca arriba o del lado contrario al ojo operado durante quince (15) días.\n14. Lavar el cabello como en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n15. Debe suspender el maquillaje y tinturas en el cabello durante treinta (30) días.\n16. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5711,10 +5711,10 @@
         "category": "B",
         "group": "Postoperatorias párpados",
         "label": "Cuidados generales posteriores a cirugía de párpados o chalazión",
-        "body": "Recomendaciones posteriores a cirugía palpebral ({{ojo_intervenido}}):\n- Aplicar frío local indirecto (envuelto en paño limpio y seco, sin presionar el globo ocular) durante 10 minutos varias veces al día en las primeras 48 horas para reducir edema y equimosis.\n- Dormir con la cabecera ligeramente elevada durante los primeros cinco (5) días, evitar exposición solar directa sobre las cicatrices, no frotar los párpados y suspender maquillaje ocular por treinta (30) días.",
+        "body": "Recomendaciones posteriores a cirugía palpebral ({{ojo}}):\n- Aplicar frío local indirecto (envuelto en paño limpio y seco, sin presionar el globo ocular) durante 10 minutos varias veces al día en las primeras 48 horas para reducir edema y equimosis.\n- Dormir con la cabecera ligeramente elevada durante los primeros cinco (5) días, evitar exposición solar directa sobre las cicatrices, no frotar los párpados y suspender maquillaje ocular por treinta (30) días.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
@@ -5745,10 +5745,10 @@
         "category": "B",
         "group": "Postoperatorias superficie",
         "label": "Recomendaciones posteriores a cirugía de pterigión",
-        "body": "Recomendaciones posteriores a cirugía de pterigión ({{ojo_intervenido}}):\n1. Retire el parche ocular al día siguiente de la cirugía.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. No requiere el uso de parche.\n5. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. Utilice siempre pañuelos desechables secos, no pañuelos de tela para limpiar sus ojos o párpados.\n7. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n8. No debe bañar en río, piscina o mar por treinta (30) días.\n9. Conducir bicicleta, moto o carro puede realizarlo cinco (5) días después de su cirugía.\n10. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n11. No hay restricciones para ver televisión, leer, escribir o usar dispositivos electrónicos.\n12. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n13. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n14. Puede consumir cualquier alimento, no existe restricción.\n15. Si durante los siguientes treinta (30) días presenta dolor que no disminuye con la medicación, secreción de color verdosa (legañas), disminución de la agudeza visual, miodesopsias (moscas flotantes), fotopsias (luces o destellos), ojo rojo intenso y/o inflamación en párpados contáctese al número 316-449-9355.\n\nTu próximo control:\n- Día:\n- Hora:\n- Lugar:",
+        "body": "Recomendaciones posteriores a cirugía de pterigión ({{ojo}}):\n1. Retire el parche ocular al día siguiente de la cirugía.\n2. Hierva agua, déjela enfriar, humedezca una gasa estéril con ella y limpie los residuos que se encuentran alrededor de su ojo. Si presenta secreción, moco o restantes de coágulos sobre los párpados, humedezca otra gasa y déjela sobre el ojo cerrado por 5 minutos, luego limpie con otra gasa e inicie el tratamiento con las gotas.\n3. No se frote los ojos.\n4. No requiere el uso de parche.\n5. Use gafas oscuras cuando se encuentre en el exterior hasta completar noventa (90) días.\n6. Utilice siempre pañuelos desechables secos, no pañuelos de tela para limpiar sus ojos o párpados.\n7. Suspender por siete (7) días actividades físicas como agacharse, amarrarse los zapatos, barrer, bailar, brincar, trotar, hacer ejercicio, cargar objetos pesados o deportes de contacto, al igual que las actividades sexuales.\n8. No debe bañar en río, piscina o mar por treinta (30) días.\n9. Conducir bicicleta, moto o carro puede realizarlo cinco (5) días después de su cirugía.\n10. Si usted es fumador activo o usuario de sustancias recreativas debe suspender esta actividad. Igualmente debe suspender el consumo de bebidas alcohólicas.\n11. No hay restricciones para ver televisión, leer, escribir o usar dispositivos electrónicos.\n12. Debe suspender el maquillaje y tinturas en el cabello durante quince (15) días.\n13. Lávese el cabello como si estuviera en el salón de belleza, haciendo que el agua corra hacia atrás durante los cinco (5) primeros días.\n14. Puede consumir cualquier alimento, no existe restricción.",
         "variables": [
           {
-            "id": "ojo_intervenido",
+            "id": "ojo",
             "label": "Ojo",
             "type": "select",
             "defaultValue": "ojo derecho",
