@@ -91,3 +91,10 @@
   - Se validó **M9** en vivo (`4/4 OK`) en la PWA (`https://jlnaviaa.github.io/autotext_component/`).
   - Se movió `app/public/editor.html` → `app/dev-tools/editor.html` y se expuso únicamente en `vite serve` mediante `devOnlyEditorPlugin` (`apply: 'serve'`); en producción (`import.meta.env.DEV === false`) se oculta el botón `Editar`, no se cargan overrides de `localStorage` y `dist/` no contiene `editor.html` ni referencias en `sw.js` o JS.
   - Se unificó la forma preferida por la RAE (`posoperatorio/a/os/as`) en `11` `.md`, `clinicalCatalogs.ts` (`Posop.`), `curate_catalogs_openclaw.py` y se añadió regla permanente en `audit_catalogs_md.py` (`title`, `group`, `body`, `defaultValue`, `options`), preservando IDs internos (`consulta_postoperatorio`, `control_postoperatorio`).
+
+### [2026-12-26] - Cierre M10 (CU-4/5/6, 35 ej. QLoRA, 100% `ojo` canónico y `medgemma2-autotext` reconstruido)
+- **Conversación**: [a4ced05e](conversation://a4ced05e-e5d5-464e-bf67-f869478f4882)
+- **Decisiones**:
+  - Se unificó `lateralidad` → `ojo` en los `17` `.md` legados (`0` remanentes, `ojo.usageCount=71`, `131` vars únicas) y se añadieron los alias `localizacion_pterigion -> ubicacion_pterigion` y `sutura_injerto -> fijacion_injerto` en `scripts/build_canonical_vars.py`.
+  - Se expandió `training_memory/var_inference_gold.jsonl` de `23` a `35` ejemplos (CU-4 superficie ocular, CU-5 retina médica, CU-6 párpados/oculoplastia + 2.º control negativo Cat. `14` `gold_neg_14_convenio_optha`) exportados a `training_memory/qlora_var_inference_train.jsonl` (`0` `postoperatorio`, `0` `EPS` en contenido, `0` IDs prohibidos).
+  - Se actualizó y reconstruyó `Modelfile.medgemma2-autotext` en `LEGION :11434`. Benchmark `leave-one-out` M8 (`23 ej.`) vs M10 (`35 ej.`): `tier0_heuristics` `F1 0.394 → 0.454`, `medgemma2-oftalmo:latest` `F1 0.648 → 0.684` (`forb=0`, `audit=0.94`, `5.83s`), `medgemma2-autotext:latest` `F1 0.645 → 0.652` (`forb=0`, `audit=1.00`, `3.97s`).

@@ -5,9 +5,9 @@ title: "Diagnóstico y análisis — H401 Glaucoma primario de ángulo abierto (
 category: A
 group: "Glaucoma"
 vars:
-  - {"id":"lateralidad","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 siteSection: consulta_patologia
 source: google_sites
 ---
-Impresión diagnóstica: H401 Glaucoma primario de ángulo abierto en {{lateralidad}}.
+Impresión diagnóstica: H401 Glaucoma primario de ángulo abierto en {{ojo}}.
 Análisis clínico: Neuropatía óptica glaucomatosa crónica con ángulo abierto en gonioscopía; se correlaciona PIO actual frente a meta individualizada junto con estabilidad en OCT de RNFL y campo visual.

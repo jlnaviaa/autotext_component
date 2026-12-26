@@ -4,9 +4,9 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (M1..M9 completados: validación clínica 4/4 OK, editor dev-only, RAE posoperatorio)
-- **Ultimo cambio**: 2026-12-25
-- **Proximo paso**: Opcional M10 CU-4/5/6 (~30 ej. QLoRA).
+- **Fase**: activo (M1..M10 completados: 35 ej. QLoRA CU-2..CU-8, 100% ojo canónico)
+- **Ultimo cambio**: 2026-12-26
+- **Proximo paso**: Mantenimiento y captura clínica continua.
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [a4ced05e](conversation://a4ced05e-e5d5-464e-bf67-f869478f4882)
 

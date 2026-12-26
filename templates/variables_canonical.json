@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.2.0",
   "fhirVersion": "4.0.1",
-  "generatedAt": "2026-12-24T23:03:49",
+  "generatedAt": "2026-12-26T13:55:16",
   "scannedFiles": 107,
-  "uniqueVariables": 132,
+  "uniqueVariables": 131,
   "alias_map": {
     "ojo_intervenido": "ojo",
     "ojo_operado": "ojo",
@@ -42,29 +42,18 @@
     "energia_laser": "energia_mj",
     "numero_disparos": "cantidad_disparos",
     "disparos": "cantidad_disparos",
-    "fecha_control": "control_fecha_texto"
+    "fecha_control": "control_fecha_texto",
+    "localizacion_pterigion": "ubicacion_pterigion",
+    "sutura_injerto": "fijacion_injerto"
   },
   "priorityPromptSummary": [
     {
       "id": "ojo",
-      "label": "Ojo",
+      "label": "Lateralidad",
       "type": "select",
       "defaultValue": "ojo derecho",
       "fhirResource": "Condition",
       "fhirPath": "Condition.bodySite",
-      "options": [
-        "ojo derecho",
-        "ojo izquierdo",
-        "ambos ojos"
-      ]
-    },
-    {
-      "id": "lateralidad",
-      "label": "Lateralidad",
-      "type": "select",
-      "defaultValue": "ambos ojos",
-      "fhirResource": "ServiceRequest",
-      "fhirPath": "ServiceRequest.bodySite",
       "options": [
         "ojo derecho",
         "ojo izquierdo",
@@ -320,18 +309,27 @@
       "defaultValue": "-0.75 -0.50 x 170°",
       "fhirResource": "Observation",
       "fhirPath": "Observation.valueString"
+    },
+    {
+      "id": "ablacion_micras",
+      "label": "Profundidad de ablación",
+      "type": "text",
+      "defaultValue": "58 micras",
+      "fhirResource": "Procedure",
+      "fhirPath": "Procedure.valueString"
     }
   ],
   "variables": {
     "ojo": {
       "id": "ojo",
-      "label": "Ojo",
+      "label": "Lateralidad",
       "type": "select",
       "defaultValue": "ojo derecho",
-      "usageCount": 54,
+      "usageCount": 71,
       "catalogs": [
         "02_anamnesis_antecedentes",
         "03_examen_fisico",
+        "04_paraclinicos",
         "05_analisis_diagnostico",
         "06_consentimiento_informado",
         "07_descripcion_procedimiento",
@@ -357,31 +355,6 @@
         "ojo_intervenido",
         "ojo_intervenir",
         "ojo_operado"
-      ]
-    },
-    "lateralidad": {
-      "id": "lateralidad",
-      "label": "Lateralidad",
-      "type": "select",
-      "defaultValue": "ambos ojos",
-      "usageCount": 17,
-      "catalogs": [
-        "04_paraclinicos",
-        "05_analisis_diagnostico",
-        "08_formulacion_medica"
-      ],
-      "fhir": {
-        "resourceType": "ServiceRequest",
-        "fhirPath": "ServiceRequest.bodySite",
-        "system": "http://snomed.info/sct",
-        "code": "272741003",
-        "display": "Laterality",
-        "masterSheetColumn": "Procedure.bodySite"
-      },
-      "options": [
-        "ojo derecho",
-        "ojo izquierdo",
-        "ambos ojos"
       ]
     },
     "exc_od": {
@@ -1663,6 +1636,9 @@
         "puntos separados de nylon 10-0",
         "adhesivo tisular de fibrina",
         "sutura continua de poliglactina 8-0"
+      ],
+      "aliases": [
+        "sutura_injerto"
       ]
     },
     "forma_farmaceutica": {
@@ -2909,6 +2885,9 @@
         "nasal",
         "temporal",
         "bipolar nasal y temporal"
+      ],
+      "aliases": [
+        "localizacion_pterigion"
       ]
     },
     "via_ojo": {

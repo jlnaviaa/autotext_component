@@ -1807,10 +1807,10 @@
         "category": "A",
         "group": "Órdenes diagnósticas",
         "label": "Solicitud de biometría óptica interferométrica (cálculo de LIO)",
-        "body": "Solicitud de paraclínicos: Se ordena biometría óptica interferométrica de {{lateralidad}} con cálculo de poder de LIO mediante fórmula {{formula_biometria}}.",
+        "body": "Solicitud de paraclínicos: Se ordena biometría óptica interferométrica de {{ojo}} con cálculo de poder de LIO mediante fórmula {{formula_biometria}}.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -1855,7 +1855,7 @@
         "category": "A",
         "group": "Órdenes diagnósticas",
         "label": "Solicitud de campo visual computarizado",
-        "body": "Solicitud de paraclínicos: Se ordena campimetría computarizada estrategia {{estrategia_cv}} de {{lateralidad}} con estímulo tamaño III.",
+        "body": "Solicitud de paraclínicos: Se ordena campimetría computarizada estrategia {{estrategia_cv}} de {{ojo}} con estímulo tamaño III.",
         "variables": [
           {
             "id": "estrategia_cv",
@@ -1874,7 +1874,7 @@
             }
           },
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -1903,7 +1903,7 @@
         "category": "A",
         "group": "Órdenes diagnósticas",
         "label": "Solicitud de topografía/tomografía corneal y recuento endotelial",
-        "body": "Solicitud de paraclínicos: Se ordena {{estudio_corneal}} en {{lateralidad}}.",
+        "body": "Solicitud de paraclínicos: Se ordena {{estudio_corneal}} en {{ojo}}.",
         "variables": [
           {
             "id": "estudio_corneal",
@@ -1924,7 +1924,7 @@
             }
           },
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -1981,7 +1981,7 @@
         "category": "A",
         "group": "Órdenes diagnósticas",
         "label": "Solicitud de OCT macular y de nervio óptico (RNFL / células ganglionares)",
-        "body": "Solicitud de paraclínicos: Se ordena tomografía de coherencia óptica (OCT) de {{protocolo_oct}} en {{lateralidad}}.",
+        "body": "Solicitud de paraclínicos: Se ordena tomografía de coherencia óptica (OCT) de {{protocolo_oct}} en {{ojo}}.",
         "variables": [
           {
             "id": "protocolo_oct",
@@ -2000,7 +2000,7 @@
             }
           },
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2365,10 +2365,10 @@
         "category": "A",
         "group": "Párpados",
         "label": "Diagnóstico y análisis — H000 Orzuelo externo / interno agudo",
-        "body": "Impresión diagnóstica: H000 Orzuelo agudo en {{lateralidad}}.\nAnálisis clínico: Proceso inflamatorio agudo focal de glándulas palpebrales sin signos de celulitis preseptal ni orbitaria; se instaura manejo local conservador y seguimiento ambulatorio.",
+        "body": "Impresión diagnóstica: H000 Orzuelo agudo en {{ojo}}.\nAnálisis clínico: Proceso inflamatorio agudo focal de glándulas palpebrales sin signos de celulitis preseptal ni orbitaria; se instaura manejo local conservador y seguimiento ambulatorio.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2402,10 +2402,10 @@
         "category": "A",
         "group": "Párpados",
         "label": "Diagnóstico y análisis — H001 Chalazión",
-        "body": "Impresión diagnóstica: H001 Chalazión en {{lateralidad}}.\nAnálisis clínico: Lesión lipogranulomatosa tarsal crónica bien delimitada de glándula de Meibomio; se evalúa respuesta a manejo médico local antes de definir drenaje quirúrgico.",
+        "body": "Impresión diagnóstica: H001 Chalazión en {{ojo}}.\nAnálisis clínico: Lesión lipogranulomatosa tarsal crónica bien delimitada de glándula de Meibomio; se evalúa respuesta a manejo médico local antes de definir drenaje quirúrgico.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2439,10 +2439,10 @@
         "category": "A",
         "group": "Párpados",
         "label": "Diagnóstico y análisis — H010 Blefaritis crónica y DGM",
-        "body": "Impresión diagnóstica: H010 Blefaritis anterior/posterior y disfunción de glándulas de Meibomio (DGM) en {{lateralidad}}.\nAnálisis clínico: Compromiso inflamatorio crónico del margen palpebral con inestabilidad secundaria de la película lagrimal evaporativa; requiere constancia en medidas locales.",
+        "body": "Impresión diagnóstica: H010 Blefaritis anterior/posterior y disfunción de glándulas de Meibomio (DGM) en {{ojo}}.\nAnálisis clínico: Compromiso inflamatorio crónico del margen palpebral con inestabilidad secundaria de la película lagrimal evaporativa; requiere constancia en medidas locales.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2686,10 +2686,10 @@
         "category": "A",
         "group": "Conjuntiva",
         "label": "Diagnóstico y análisis — H100 / H101 Conjuntivitis aguda o alérgica",
-        "body": "Impresión diagnóstica: Conjuntivitis (H100 aguda / H101 alérgica) en {{lateralidad}}.\nAnálisis clínico: Reacción inflamatoria conjuntival sin infiltrado estromal corneal ni compromiso intraocular; se orientan medidas de control ambiental y manejo tópico.",
+        "body": "Impresión diagnóstica: Conjuntivitis (H100 aguda / H101 alérgica) en {{ojo}}.\nAnálisis clínico: Reacción inflamatoria conjuntival sin infiltrado estromal corneal ni compromiso intraocular; se orientan medidas de control ambiental y manejo tópico.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2778,10 +2778,10 @@
         "category": "A",
         "group": "Conjuntiva",
         "label": "Diagnóstico y análisis — H113 Hemorragia subconjuntival espontánea",
-        "body": "Impresión diagnóstica: H113 Hemorragia subconjuntival en {{lateralidad}}.\nAnálisis clínico: Cuadro benigno y autolimitado con reabsorción espontánea esperada en 10 a 21 días, sin compromiso de agudeza visual ni estructuras internas; se recomienda control de cifras de presión arterial.",
+        "body": "Impresión diagnóstica: H113 Hemorragia subconjuntival en {{ojo}}.\nAnálisis clínico: Cuadro benigno y autolimitado con reabsorción espontánea esperada en 10 a 21 días, sin compromiso de agudeza visual ni estructuras internas; se recomienda control de cifras de presión arterial.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2815,10 +2815,10 @@
         "category": "A",
         "group": "Superficie ocular",
         "label": "Diagnóstico y análisis — H118 Síndrome de disfunción lagrimal (ojo seco)",
-        "body": "Impresión diagnóstica: H118 Disfunción de la película lagrimal en {{lateralidad}}.\nAnálisis clínico: Deficiencia acuosa/evaporativa con tiempo de ruptura lagrimal reducido y epiteliopatía punteada leve; se indica soporte lubricante y ajuste ergonómico.",
+        "body": "Impresión diagnóstica: H118 Disfunción de la película lagrimal en {{ojo}}.\nAnálisis clínico: Deficiencia acuosa/evaporativa con tiempo de ruptura lagrimal reducido y epiteliopatía punteada leve; se indica soporte lubricante y ajuste ergonómico.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -2996,10 +2996,10 @@
         "category": "A",
         "group": "Retina y mácula",
         "label": "Diagnóstico y análisis — H353 Degeneración macular relacionada con la edad (DMRE)",
-        "body": "Impresión diagnóstica: H353 Degeneración macular relacionada con la edad en {{lateralidad}}.\nAnálisis clínico: Cambios degenerativos maculares evaluados por biomicroscopía de fondo; se correlaciona con OCT macular para descartar actividad neovascular exudativa.",
+        "body": "Impresión diagnóstica: H353 Degeneración macular relacionada con la edad en {{ojo}}.\nAnálisis clínico: Cambios degenerativos maculares evaluados por biomicroscopía de fondo; se correlaciona con OCT macular para descartar actividad neovascular exudativa.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -3070,10 +3070,10 @@
         "category": "A",
         "group": "Retina",
         "label": "Diagnóstico y análisis — H360 Retinopatía diabética",
-        "body": "Impresión diagnóstica: H360 Retinopatía diabética en {{lateralidad}}.\nAnálisis clínico: Paciente en evaluación por DM2 con {{estado_rd}}.",
+        "body": "Impresión diagnóstica: H360 Retinopatía diabética en {{ojo}}.\nAnálisis clínico: Paciente en evaluación por DM2 con {{estado_rd}}.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -3121,10 +3121,10 @@
         "category": "A",
         "group": "Glaucoma",
         "label": "Diagnóstico y análisis — H401 Glaucoma primario de ángulo abierto (GPAA)",
-        "body": "Impresión diagnóstica: H401 Glaucoma primario de ángulo abierto en {{lateralidad}}.\nAnálisis clínico: Neuropatía óptica glaucomatosa crónica con ángulo abierto en gonioscopía; se correlaciona PIO actual frente a meta individualizada junto con estabilidad en OCT de RNFL y campo visual.",
+        "body": "Impresión diagnóstica: H401 Glaucoma primario de ángulo abierto en {{ojo}}.\nAnálisis clínico: Neuropatía óptica glaucomatosa crónica con ángulo abierto en gonioscopía; se correlaciona PIO actual frente a meta individualizada junto con estabilidad en OCT de RNFL y campo visual.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -3158,10 +3158,10 @@
         "category": "A",
         "group": "Glaucoma",
         "label": "Diagnóstico y análisis — H402 Sospecha de cierre angular / glaucoma de ángulo estrecho",
-        "body": "Impresión diagnóstica: H402 Ángulo camerular estrecho / glaucoma crónico de ángulo cerrado en {{lateralidad}}.\nAnálisis clínico: Configuración angular estrecha en gonioscopía con riesgo aposicional o sinequial; se define profilaxis láser o control tensional estrecho.",
+        "body": "Impresión diagnóstica: H402 Ángulo camerular estrecho / glaucoma crónico de ángulo cerrado en {{ojo}}.\nAnálisis clínico: Configuración angular estrecha en gonioscopía con riesgo aposicional o sinequial; se define profilaxis láser o control tensional estrecho.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -3247,10 +3247,10 @@
         "category": "A",
         "group": "Vítreo",
         "label": "Diagnóstico y análisis — H438 Desprendimiento de vítreo posterior (miodesopsias)",
-        "body": "Impresión diagnóstica: H438 Desprendimiento de vítreo posterior sin lesiones regmatógenas en {{lateralidad}}.\nAnálisis clínico: Sinéresis y separación hialoidea posterior sin desgarros ni hemorragia vítrea actual al examen de periferia retiniana; se mantiene observación clínica.",
+        "body": "Impresión diagnóstica: H438 Desprendimiento de vítreo posterior sin lesiones regmatógenas en {{ojo}}.\nAnálisis clínico: Sinéresis y separación hialoidea posterior sin desgarros ni hemorragia vítrea actual al examen de periferia retiniana; se mantiene observación clínica.",
         "variables": [
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -5176,7 +5176,7 @@
         "category": "B",
         "group": "Glaucoma",
         "label": "Formulación — Hipotensores oculares (manejo médico de glaucoma)",
-        "body": "Fórmula médica crónica: {{hipotensor_ocular}} en {{lateralidad}}, uso continuo durante 3 meses. Cantidad: {{frascos_glaucoma}} frascos.",
+        "body": "Fórmula médica crónica: {{hipotensor_ocular}} en {{ojo}}, uso continuo durante 3 meses. Cantidad: {{frascos_glaucoma}} frascos.",
         "variables": [
           {
             "id": "hipotensor_ocular",
@@ -5196,7 +5196,7 @@
             }
           },
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",
@@ -5237,7 +5237,7 @@
         "category": "B",
         "group": "Superficie ocular",
         "label": "Formulación — Lubricación ocular crónica (ojo seco / disfunción lagrimal)",
-        "body": "Fórmula médica: {{lubricante_elegido}}, cantidad 6 frascos. Aplicar 1 gota cada 6 horas en {{lateralidad}} durante 6 meses.",
+        "body": "Fórmula médica: {{lubricante_elegido}}, cantidad 6 frascos. Aplicar 1 gota cada 6 horas en {{ojo}} durante 6 meses.",
         "variables": [
           {
             "id": "lubricante_elegido",
@@ -5257,7 +5257,7 @@
             }
           },
           {
-            "id": "lateralidad",
+            "id": "ojo",
             "label": "Lateralidad",
             "type": "select",
             "defaultValue": "ambos ojos",

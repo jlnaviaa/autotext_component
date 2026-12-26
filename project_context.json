@@ -3,7 +3,7 @@
   "context_language": "en",
   "project_name": "autotext_component",
   "phase": "active",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "active_conversation_id": "a4ced05e-e5d5-464e-bf67-f869478f4882",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
   "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (108 compiled items / 120 .md audited), dev-only live component editor HTML (app/dev-tools/editor.html, excluded from production builds and deploys), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
@@ -57,13 +57,13 @@
     "plan_doc": "docs/plan_cu2_catarata_rle_var_inference.md",
     "roadmap_json": "training_memory/cu2_var_inference_roadmap.json",
     "execution_status": "completed",
-    "next_atomic_task": "M10_optional_cu4_cu5_cu6_qlora",
+    "next_atomic_task": "none_all_completed",
     "frequent_use_cases_count": 8,
     "includes_lasers": ["YAG-láser (capsulotomía posterior, iridotomía periférica, vitreolisis)", "EXCIMER-láser (LASIK / PRK / ablación refractiva corneal)"],
     "pilot_case": "CU-2 (Catarata y extracción de cristalino con propósito refractivo / RLE)"
   },
   "next_steps": [
-    "M9 completed (4/4 OK on clinical PWA checklist): editor.html moved to dev-only app/dev-tools/editor.html (excluded from dist/ and deploys), RAE 'posoperatorio/a/os/as' standardized across all catalogs/UI and enforced in audit_catalogs_md.py",
-    "Optional M10: Expand CU-4/5/6 (~30 QLoRA examples) and fine-tune medgemma2-autotext"
+    "M1..M10 completed: 35 gold/QLoRA examples (CU-2..CU-8 + NEG-09/NEG-14), 100% canonical ojo (131 unique vars, 0 lateralidad), medgemma2-autotext rebuilt (LOO F1=0.652, forb=0, audit=1.00, 3.97s; medgemma2-oftalmo F1=0.684, forb=0, audit=0.94)",
+    "Maintenance mode: continuous clinical capture and optional QLoRA fine-tuning from training_memory/qlora_var_inference_train.jsonl"
   ]
 }

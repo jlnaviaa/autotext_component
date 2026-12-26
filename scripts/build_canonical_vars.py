@@ -73,6 +73,9 @@ CANONICAL_ALIAS_MAP: dict[str, str] = {
     "numero_disparos": "cantidad_disparos",
     "disparos": "cantidad_disparos",
     "fecha_control": "control_fecha_texto",
+    # Superficie ocular / pterigión
+    "localizacion_pterigion": "ubicacion_pterigion",
+    "sutura_injerto": "fijacion_injerto",
 }
 
 

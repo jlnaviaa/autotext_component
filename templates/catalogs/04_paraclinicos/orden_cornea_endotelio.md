@@ -6,6 +6,6 @@ category: A
 group: "Órdenes diagnósticas"
 vars:
   - {"id":"estudio_corneal","label":"Estudio corneal","type":"select","defaultValue":"tomografía corneal de Scheimpflug (Pentacam) y microscopía especular (recuento endotelial)","options":["tomografía corneal de Scheimpflug (Pentacam) y microscopía especular (recuento endotelial)","microscopía especular para recuento de células endoteliales","topografía corneal computarizada y paquimetría ultrasónica"]}
-  - {"id":"lateralidad","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
 ---
-Solicitud de paraclínicos: Se ordena {{estudio_corneal}} en {{lateralidad}}.
+Solicitud de paraclínicos: Se ordena {{estudio_corneal}} en {{ojo}}.
