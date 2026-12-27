@@ -6,7 +6,7 @@
   "updated_at": "2026-12-27",
   "active_conversation_id": "e4cdfc50-3967-482a-b99b-2b63b518963e",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
-  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (107 catalog cards / 120 .md audited with components & pages), dev-only live component editor HTML (app/dev-tools/editor.html, excluded from production builds and deploys), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
+  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (148 .md audited with components & pages), dev-only live component editor HTML (app/dev-tools/editor.html, excluded from production builds and deploys), 6 clinical-stage search pills, 2-column OD/OI grid with linked shared variables, inline formatting engine, native date/time pickers (Spanish DD de mes de AAAA / 12h), editable LIO combobox, 1-click HL7 FHIR Bundle export, Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
     "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
     "github_https": "https://github.com/jlnaviaa/autotext_component.git",
@@ -63,7 +63,8 @@
     "pilot_case": "CU-2 (Catarata y extracción de cristalino con propósito refractivo / RLE)"
   },
   "next_steps": [
-    "M1..M10 completed: 35 gold/QLoRA examples (CU-2..CU-8 + NEG-09/NEG-14), 100% canonical ojo (131 unique vars, 0 lateralidad), medgemma2-autotext rebuilt (LOO F1=0.652, forb=0, audit=1.00, 3.97s; medgemma2-oftalmo F1=0.684, forb=0, audit=0.94)",
-    "Maintenance mode: continuous clinical capture and optional QLoRA fine-tuning from training_memory/qlora_var_inference_train.jsonl"
+    "Optional: run npm run build in C:\\Desarrollo\\autotext_component\\app to refresh dist/ preview with the 148 audited .md cards",
+    "Optional: rebuild medgemma2-autotext on LEGION (:11434) using Modelfile.medgemma2-autotext when online",
+    "Maintenance mode: continuous clinical capture and optional inline formatting (**bold**, __underline__, *italic*) on individual .md cards"
   ]
 }

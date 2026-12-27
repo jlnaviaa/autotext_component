@@ -1,7 +1,7 @@
 ---
 id: proc_trabeculectomia_filtrante
 catalog: 07_descripcion_procedimiento
-title: "Descripción quirúrgica — Cirugía filtrante de glaucoma (trabeculectomía)"
+title: "Descripción quirúrgica — Cirugía filtrante de glaucoma"
 category: A
 group: "Glaucoma"
 vars:
@@ -10,10 +10,5 @@ vars:
 siteSection: procedimientos
 source: google_sites
 ---
-Descripción quirúrgica — Cirugía filtrante de glaucoma en {{ojo}}:
-1. Lavado de manos quirúrgico, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas y colocación de campos estériles.
-2. Colocación de blefaróstato en {{ojo}}, peritomía conjuntival base fórnix superior y hemostasia cuidadosa.
-3. Diseño de tapete escleral superficial y aplicación intraoperatoria de mitomicina C al 0.04 % durante {{tiempo_mmc}} con lavado posterior abundante.
-4. Disección escleral profunda, sinusotomía y trabeculectomía ab externo.
-5. Verificación de filtración adecuada y cierre de tapete escleral y conjuntiva con nylon 10-0 en puntos separados.
-6. Instilación intraoperatoria y protección ocular. Procedimiento sin complicaciones.
+Descripción quirúrgica — Cirugía filtrante en {{ojo}}:
+Lavado de manos, asepsia y antisepsia con yodopovidona al 5 %, aislamiento de pestañas, colocación de campos estériles y blefaróstato en {{ojo}}. Peritomía base fórnix superior, hemostasia, diseño de tapa escleral y aplicación de mitomicina C al 0.04 % durante {{tiempo_mmc}}. Disección escleral profunda, sinusotomía, trabeculectomía ab externo y verificación de filtración. Cierre de conjuntiva y tapa escleral con nylon 10-0 en puntos separados. Protección ocular. Procedimiento sin complicaciones.

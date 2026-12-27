@@ -8,7 +8,8 @@ siteSection: consulta_patologia
 source: google_sites
 vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
-  - {"id":"estado_rd","label":"Hallazgo clínico","type":"select","defaultValue":"tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año","options":["tamizaje sin hallazgos de compromiso ocular por diabetes; se explica control permanente de glicemia para prevenir catarata y daño vascular, con cita de oftalmología en 1 año","retinopatía diabética activa; se solicita angiografía de ambos ojos y valoración y manejo integral de carácter prioritario por retinología"]}
+  - {"id":"estado_rd","label":"Conducta clínica","type":"select","defaultValue":"Paciente enviado para tamizaje de retinopatía diabética sin hallazgos relacionados con compromiso ocular por diabetes; se explica que debe tener control permanente de las cifras de glicemia para prevenir complicaciones a nivel ocular como catarata y daño vascular. Cita oftalmología en 1 año.","options":["Paciente enviado para tamizaje de retinopatía diabética sin hallazgos relacionados con compromiso ocular por diabetes; se explica que debe tener control permanente de las cifras de glicemia para prevenir complicaciones a nivel ocular como catarata y daño vascular. Cita oftalmología en 1 año.","Paciente con retinopatía diabética activa, por lo que se solicita angiografía de ambos ojos y se indica valoración y manejo integral de carácter prioritario por retinología."]}
 ---
 Impresión diagnóstica: H360 Retinopatía diabética en {{ojo}}.
-Análisis clínico: Paciente en evaluación por DM2 con {{estado_rd}}.
+
+Análisis y plan: {{estado_rd}}

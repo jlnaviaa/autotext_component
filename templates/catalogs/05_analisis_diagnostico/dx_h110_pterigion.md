@@ -6,9 +6,11 @@ category: A
 group: "Conjuntiva"
 vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
-  - {"id":"conducta","label":"Conducta clínica","type":"select","defaultValue":"se indica manejo médico conservador y protección frente a factores ambientales","options":["se indica manejo médico conservador y protección frente a factores ambientales","se indica resección quirúrgica de pterigión con autoinjerto conjuntival"]}
+  - {"id":"conducta","label":"Conducta clínica","type":"select","defaultValue":"Paciente con cuadro de pterigión sintomático. Se recomienda protección de factores ambientales que desencadenan ojo seco.","options":["Paciente con cuadro de pterigión sintomático. Se recomienda protección de factores ambientales que desencadenan ojo seco.","Paciente que cursa con cuadro de pterigión sintomático; se indica resección de pterigión con injerto de conjuntiva. El procedimiento consiste en la resección de la lesión de conjuntiva y reconstrucción de la superficie ocular con o sin la aplicación de agentes antimitóticos para reducir la cicatrización hipertrófica de la conjuntiva. Los riesgos de la cirugía consisten en aparición de infección, hemorragia, reaparición de la lesión y riesgos imprevistos como el compromiso de la visión, los músculos extraoculares y la estructura del globo ocular."]}
+  - {"id":"tiempo_control","label":"Cita de control","type":"text","defaultValue":"6 meses"}
 siteSection: consulta_patologia
 source: google_sites
 ---
-Impresión diagnóstica: H110 Pterigión sintomático en {{ojo}}.
-Análisis clínico: Paciente con degeneración fibrovascular conjuntival sintomática; {{conducta}}. Cuando se indica cirugía, se explica que consiste en resecar la lesión y reconstruir la superficie ocular (con o sin agentes antimitóticos para reducir la recidiva), con riesgos de infección, hemorragia, recurrencia y compromiso imprevisto de la visión o estructuras oculares.
+Impresión diagnóstica: H110 Pterigión en {{ojo}}.
+
+Plan y análisis: {{conducta}} Cita oftalmología por consulta externa en {{tiempo_control}}.

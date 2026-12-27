@@ -1,7 +1,7 @@
 ---
 id: dx_h438_dvp
 catalog: 05_analisis_diagnostico
-title: "Diagnóstico y análisis — H438 Desprendimiento de vítreo posterior (miodesopsias)"
+title: "Diagnóstico y análisis — H438 Otros trastornos del vítreo"
 category: A
 group: "Vítreo"
 vars:
@@ -9,5 +9,6 @@ vars:
 siteSection: consulta_patologia
 source: google_sites
 ---
-Impresión diagnóstica: H438 Desprendimiento de vítreo posterior sin lesiones regmatógenas en {{ojo}}.
-Análisis clínico: Sinéresis y separación hialoidea posterior sin desgarros ni hemorragia vítrea actual al examen de periferia retiniana; se mantiene observación clínica.
+Impresión diagnóstica: H438 Otros trastornos del vítreo en {{ojo}}.
+
+Análisis y plan: Paciente con opacidades vítreas móviles en {{ojo}} sin evidencia de lesiones periféricas. Se indican síntomas de alarma como empeoramiento de las miodesopsias (moscas volantes), fotopsias (destellos) o pérdida súbita de la visión por cualquier ojo. Valoración por retinología.

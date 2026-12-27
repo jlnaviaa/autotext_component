@@ -15,11 +15,7 @@ Diagnóstico: Posoperatorio de cirugía de catarata con implante de LIO en {{ojo
 
 Subjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon. La visión le ha mejorado.
 
-Objetivo — Examen oftalmológico en {{ojo}}:
-- Agudeza visual (AV): {{av_posop}}.
-- Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal, LIO en cámara posterior centrado, sin evidencia de células en cámara anterior.
-- Fondo de ojo: retina adherida, vítreo transparente; sin otros detalles por miosis.
-- No se toma PIO por posoperatorio mediato.
+Objetivo (examen oftalmológico en {{ojo}}): Agudeza visual (AV) {{av_posop}}. Biomicroscopía: conjuntiva tranquila, córnea transparente, cámara anterior amplia y limpia, iris normal, LIO en cámara posterior centrado, sin evidencia de células en cámara anterior. Fondo de ojo: retina adherida, vítreo transparente; sin otros detalles por miosis. No se toma PIO por posoperatorio mediato.
 
 Análisis: Paciente en posoperatorio inmediato de cirugía de catarata e implante de LIO en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.
 

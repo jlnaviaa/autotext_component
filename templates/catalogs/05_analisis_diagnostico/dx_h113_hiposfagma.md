@@ -1,13 +1,15 @@
 ---
 id: dx_h113_hiposfagma
 catalog: 05_analisis_diagnostico
-title: "Diagnóstico y análisis — H113 Hemorragia subconjuntival espontánea"
+title: "Diagnóstico y análisis — H113 Hemorragia subconjuntival"
 category: A
 group: "Conjuntiva"
 vars:
   - {"id":"ojo","label":"Lateralidad","type":"select","defaultValue":"ambos ojos","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"tiempo_control","label":"Cita de control","type":"text","defaultValue":"1 mes"}
 siteSection: consulta_patologia
 source: google_sites
 ---
 Impresión diagnóstica: H113 Hemorragia subconjuntival en {{ojo}}.
-Análisis clínico: Cuadro benigno y autolimitado con reabsorción espontánea esperada en 10 a 21 días, sin compromiso de agudeza visual ni estructuras internas; se recomienda control de cifras de presión arterial.
+
+Plan y análisis: Paciente con cuadro de hemorragia subconjuntival en {{ojo}} sin compromiso de la agudeza visual. Se explica que el ojo rojo resolverá de forma espontánea y no requiere tratamiento farmacológico. Se recomiendan gotas lubricantes. Cita oftalmología por consulta externa en {{tiempo_control}}.

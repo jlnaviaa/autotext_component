@@ -4,9 +4,9 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 ---
 
 ## Estado Actual (snapshot)
-- **Fase**: activo (M1..M10 completados: 35 ej. QLoRA CU-2..CU-8, 100% ojo canónico)
+- **Fase**: activo (148 .md auditados OK, catálogos 04/05/06/07 alineados y motor React v14 actualizado)
 - **Ultimo cambio**: 2026-12-27
-- **Proximo paso**: Mantenimiento y captura clínica continua.
+- **Proximo paso**: Recompilar `dist/` en SSD local (`npm run build`) y reconstruir `medgemma2-autotext` en `LEGION :11434`.
 - **Bloqueadores**: ninguno
 - **Conversacion activa**: [e4cdfc50](conversation://e4cdfc50-3967-482a-b99b-2b63b518963e)
 

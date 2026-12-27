@@ -15,9 +15,7 @@ Diagnóstico: Posoperatorio de resección de pterigión con injerto de conjuntiv
 
 Subjetivo: Manifiesta que no ha presentado dolor. Se aplica las gotas que le formularon.
 
-Objetivo — Examen oftalmológico en {{ojo}}:
-- Biomicroscopía: conjuntiva tranquila, injerto adherido, lecho donante normal, córnea transparente, cámara anterior amplia, iris normal.
-- Fondo de ojo: retina adherida; sin otros detalles por miosis.
+Objetivo (examen oftalmológico en {{ojo}}): Biomicroscopía: conjuntiva tranquila, injerto adherido, lecho donante normal, córnea transparente, cámara anterior amplia, iris normal. Fondo de ojo: retina adherida; sin otros detalles por miosis.
 
 Análisis: Paciente en posoperatorio inmediato de cirugía de resección de pterigión con injerto de conjuntiva en {{ojo}} con evolución satisfactoria. Debe continuar el tratamiento iniciado después de la cirugía; ya cuenta con recomendaciones entregadas.
 
