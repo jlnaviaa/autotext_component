@@ -4,11 +4,10 @@ import {
   CATALOG_BADGE_BY_ID,
   CATALOG_TYPES,
   QUICK_FILTERS,
-  SITE_SECTION_FILTERS,
   SITE_SECTION_LABEL_BY_ID,
   type QuickFilterId,
 } from '../data/clinicalCatalogs';
-import type { CatalogItem, CatalogTypeId, SiteSectionId } from '../types/autotext';
+import type { CatalogItem, CatalogTypeId } from '../types/autotext';
 import { normalizeSearchText } from '../utils/templateEngine';
 import styles from './CatalogPickerPane.module.css';
 
@@ -19,7 +18,6 @@ interface CatalogPickerPaneProps {
 
 export function CatalogPickerPane({ itemsByType, onInsertItem }: CatalogPickerPaneProps) {
   const [activeFilter, setActiveFilter] = useState<QuickFilterId>('all');
-  const [activeSiteSection, setActiveSiteSection] = useState<SiteSectionId | null>(null);
   const [query, setQuery] = useState('');
 
   const allItemsOrdered = useMemo(() => {
@@ -32,14 +30,11 @@ export function CatalogPickerPane({ itemsByType, onInsertItem }: CatalogPickerPa
   }, [itemsByType]);
 
   const scopedItems = useMemo(() => {
-    if (activeSiteSection) {
-      return allItemsOrdered.filter((it) => it.siteSection === activeSiteSection);
-    }
     const filterMeta = QUICK_FILTERS.find((f) => f.id === activeFilter);
     if (!filterMeta || !filterMeta.catalogs) return allItemsOrdered;
     const allowed = new Set<CatalogTypeId>(filterMeta.catalogs);
     return allItemsOrdered.filter((it) => allowed.has(it.catalogType));
-  }, [allItemsOrdered, activeFilter, activeSiteSection]);
+  }, [allItemsOrdered, activeFilter]);
 
   const filteredItems = useMemo(() => {
     const tokens = normalizeSearchText(query)
@@ -58,13 +53,7 @@ export function CatalogPickerPane({ itemsByType, onInsertItem }: CatalogPickerPa
   }, [scopedItems, query]);
 
   const handleSelectQuickFilter = (qfId: QuickFilterId) => {
-    setActiveSiteSection(null);
     setActiveFilter(qfId);
-  };
-
-  const handleToggleSiteSection = (secId: SiteSectionId) => {
-    setActiveFilter('all');
-    setActiveSiteSection((prev) => (prev === secId ? null : secId));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -106,7 +95,7 @@ export function CatalogPickerPane({ itemsByType, onInsertItem }: CatalogPickerPa
 
         <div className={styles.pillsRow} role="tablist" aria-label="Etapas clínicas rápidas">
           {QUICK_FILTERS.map((qf) => {
-            const isActive = !activeSiteSection && activeFilter === qf.id;
+            const isActive = activeFilter === qf.id;
             return (
               <button
                 key={qf.id}
@@ -122,25 +111,6 @@ export function CatalogPickerPane({ itemsByType, onInsertItem }: CatalogPickerPa
             );
           })}
           <span className={styles.countHint}>{filteredItems.length}</span>
-        </div>
-
-        <div className={styles.sitesRow} role="group" aria-label="Secciones cotidianas de Google Sites">
-          <span className={styles.sitesLabel}>Sites:</span>
-          {SITE_SECTION_FILTERS.map((sec) => {
-            const isActive = activeSiteSection === sec.id;
-            return (
-              <button
-                key={sec.id}
-                type="button"
-                aria-pressed={isActive}
-                title={sec.description}
-                className={`${styles.sitePillBtn} ${isActive ? styles.sitePillBtnActive : ''}`}
-                onClick={() => handleToggleSiteSection(sec.id)}
-              >
-                {sec.label}
-              </button>
-            );
-          })}
         </div>
       </div>
 

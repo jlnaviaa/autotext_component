@@ -84,7 +84,7 @@ $sensitivePatterns = @(
     'BEGIN (RSA|EC|OPENSSH) PRIVATE KEY'
 )
 
-$textExts = @(".ps1", ".json", ".yml", ".yaml", ".md", ".js", ".py")
+$textExts = @(".ps1", ".json", ".yml", ".yaml", ".md", ".js", ".ts", ".tsx", ".css", ".html", ".py")
 $textFiles = $allFiles | Where-Object { $textExts -contains $_.Extension -and $_.Name -ne "test-quality.ps1" }
 
 $secretViolations = 0
@@ -163,69 +163,51 @@ foreach ($dFile in $dockerFiles) {
     }
 }
 
-# 6. Plantillas AutoText: variables definidas/usadas y politica de datos personales
+# 6. AutoText v14: auditoría estricta de catálogos .md, tests Python y checks React opcionales
 Write-Host ""
-Write-Host "[6/6] Validando plantillas AutoText (variables y politica de datos personales)..." -ForegroundColor White
-$webDir = Join-Path $TargetDir "web"
-$policyPath = Join-Path $webDir "politica_datos_personales.json"
-$policy = $null
-if (Test-Path $policyPath) {
-    $policy = Get-Content -Path $policyPath -Raw -Encoding utf8 | ConvertFrom-Json
-} else {
-    Write-TestWarn "Politica de datos personales ausente" "No existe web\politica_datos_personales.json; se omite la verificacion de politica"
-}
+Write-Host "[6/6] Validando AutoText v14 (catálogos .md, tests Python y app React)..." -ForegroundColor White
 
-$tplFiles = @()
-if (Test-Path $webDir) {
-    $tplFiles = Get-ChildItem -Path $webDir -Filter *.html -File | Where-Object { $_.Name -notin @("Autotext_Final.html", "index.html") }
-}
-$tplChecked = 0
-foreach ($tpl in $tplFiles) {
-    $raw = Get-Content -Path $tpl.FullName -Raw -Encoding utf8
-    $mVars = [regex]::Match($raw, '(?s)<script id="variables-data" type="application/json">(.*?)</script>')
-    $mText = [regex]::Match($raw, '(?s)<script id="template-text-data" type="text/plain">(.*?)</script>')
-    if (-not $mVars.Success -or -not $mText.Success) { continue }
-    $tplChecked++
-    $stem = [IO.Path]::GetFileNameWithoutExtension($tpl.Name)
-    $text = [System.Net.WebUtility]::HtmlDecode($mText.Groups[1].Value)
+$auditScript = Join-Path $TargetDir "audit_catalogs_md.py"
+$pythonCmd = Get-Command python -ErrorAction SilentlyContinue
+if ((Test-Path $auditScript) -and $pythonCmd) {
+    Push-Location $TargetDir
     try {
-        $vars = @($mVars.Groups[1].Value | ConvertFrom-Json -ErrorAction Stop)
-    } catch {
-        Write-TestResult "Plantilla ${stem}: JSON de variables" $false $_.Exception.Message
-        continue
+        $null = & python $auditScript --strict --summary-json
+        Write-TestResult "audit_catalogs_md.py --strict" ($LASTEXITCODE -eq 0) "Exit code: $LASTEXITCODE"
+    } finally {
+        Pop-Location
     }
-    $ids = @($vars | ForEach-Object { $_.id })
-
-    # 6a. Variables duplicadas, usadas-sin-definir y definidas-sin-usar
-    $dups = @($ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name })
-    $used = @([regex]::Matches($text, '\{\{([A-Za-z0-9_]+)\}\}') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
-    $undefined = @($used | Where-Object { $ids -notcontains $_ })
-    $unused = @($ids | Where-Object { $used -notcontains $_ })
-    if ($dups.Count -gt 0) { Write-TestResult "Plantilla ${stem}: ids unicos" $false ("Duplicadas: " + ($dups -join ", ")) }
-    if ($undefined.Count -gt 0) { Write-TestResult "Plantilla ${stem}: variables definidas" $false ("Usadas sin definir: " + ($undefined -join ", ")) }
-    if ($unused.Count -gt 0) { Write-TestWarn "Plantilla ${stem}" ("Variables definidas pero no usadas: " + ($unused -join ", ")) }
-
-    # 6b. Politica de datos personales (nombre / ID / fecha)
-    if ($null -ne $policy) {
-        $s = ($stem -replace '[^A-Za-z0-9]', '').ToUpper()
-        $denied = $false; $allowed = $false
-        foreach ($k in @($policy.deny_stems)) { if ($s -like "*$k*") { $denied = $true } }
-        if (-not $denied) {
-            foreach ($k in @($policy.allow_stems)) { if ($s -like "*$k*") { $allowed = $true } }
-            if (-not $allowed -and $policy.allow_content_regex -and ($text -match "(?i)$($policy.allow_content_regex)")) { $allowed = $true }
-        }
-        if (-not $allowed) {
-            $personal = @($vars | Where-Object { "$($_.id) $($_.label)" -match "(?i)$($policy.personal_label_regex)" } | ForEach-Object { $_.id })
-            if ($personal.Count -gt 0) {
-                $msg = "Variables personales en plantilla sin receta/recomendaciones: " + ($personal -join ", ")
-                if ($denied) { Write-TestResult "Politica datos personales: $stem" $false $msg }
-                else { Write-TestWarn "Politica datos personales: $stem" $msg }
-            }
-        }
-    }
+} else {
+    Write-TestWarn "audit_catalogs_md.py omitido" "Script o intérprete python no disponible"
 }
-if ($tplChecked -gt 0 -and $errorsFound -eq 0) {
-    Write-TestResult "Plantillas AutoText validadas ($tplChecked)" $true
+
+$testsDir = Join-Path $TargetDir "tests"
+if ((Test-Path $testsDir) -and $pythonCmd) {
+    Push-Location $TargetDir
+    try {
+        $null = & python -m unittest discover -s tests -p "test_*.py"
+        Write-TestResult "Python unittest (tests/)" ($LASTEXITCODE -eq 0) "Exit code: $LASTEXITCODE"
+    } finally {
+        Pop-Location
+    }
+} else {
+    Write-TestWarn "tests Python omitidos" "Carpeta tests/ o intérprete python no disponible"
+}
+
+$appDir = Join-Path $TargetDir "app"
+$localNodeModules = Join-Path $appDir "node_modules"
+if (Test-Path $localNodeModules) {
+    Push-Location $appDir
+    try {
+        $null = & npm run typecheck
+        Write-TestResult "React typecheck (tsc --noEmit)" ($LASTEXITCODE -eq 0) "Exit code: $LASTEXITCODE"
+        $null = & npm test
+        Write-TestResult "React unit tests (vitest run)" ($LASTEXITCODE -eq 0) "Exit code: $LASTEXITCODE"
+    } finally {
+        Pop-Location
+    }
+} else {
+    Write-Host "  [INFO] app\node_modules ausente (STRAT-01 SMB): se omiten typecheck/vitest; ejecutarlos en SSD local." -ForegroundColor DarkGray
 }
 
 # Resumen Final

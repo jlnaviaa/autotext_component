@@ -1,21 +1,20 @@
-# AGENTS.md — Autotext
+# AGENTS.md — autotext_component (v14)
 
-> Contexto Global y Skills: @[AGENTS.md](../../AGENTS.md)
-
-Guía operativa para agentes de IA en este repositorio.
+> Global: @[AGENTS.md](../../AGENTS.md)
 
 ## 1. Stack y Arquitectura
-- **Propósito:** Generador de Plantillas de Texto HTML Autocontenidas para documentacion clinica.
-- **Tecnologías:** HTML5, CSS3, Vanilla JavaScript (Autocontenido sin librerias externas).
-- **Entorno:** Cliente ligero Windows 11 + NAS Ugreen ARM64 (o LEGION si aplica ML).
+- **Propósito:** Compositor clínico oftalmológico modular (**React 19 + TS + Vite + PWA Offline**) con **HL7 FHIR R4**, 14 catálogos `.md` (`templates/catalogs/01..14/`) y **OpenClaw (`:18799`) + MedGemma 2 (`LEGION :11434`)**.
+- **SSD local (`STRAT-01`):** Cero `node_modules` sobre SMB; usar `C:\Desarrollo\autotext_component\app`.
+- **Editor dev-only:** `app/dev-tools/editor.html` solo en `vite serve` (excluido de `dist/`).
 
 ## 2. Comandos Canónicos
-- Validar sintaxis: pwsh -File test-quality.ps1
-- Probar plantillas: Abrir Autotext_Final.html en navegador
+- Auditar (0 tokens): `python .\audit_catalogs_md.py --strict --summary-json`
+- Compilar v14: `python .\build_modular.py --v14-only --out-dir app\public\data`
+- Tests Python: `python -m unittest discover -s tests -p "test_*.py" -v`
+- UI (SSD local): `npm run typecheck; npm test; npm run build`
+- Gauntlet: `pwsh -ExecutionPolicy Bypass -File .\test-quality.ps1`
 
-## 3. Reglas Infranqueables de Seguridad y Rendimiento
-- Todos los recursos CSS/JS deben ser inline y autocontenidos.
-- Respeta el diccionario oftalmologico de variables clinicas.
-- Sin dependencias de red externas (100% offline).
-- **Ahorro de Contexto:** Mantener `agy_config.md` < 3 KB con bloque `project-snapshot`.
-- **Validación Local (0 Tokens):** Correr `test-quality.ps1` antes de entregar código o hacer commit.
+## 3. Reglas Infranqueables
+- **Privacidad:** Cat. A (`02..07,09,14`) sin datos personales; `01_identificacion` Cat. B efímera.
+- **Clínica:** 1:1 `vars:`↔`{{var}}`, `ojo` canónico (`_od`/`_oi` bilateral), "Tipo oración", siglas MAYÚSCULAS y RAE `posoperatorio`.
+- **Contexto:** Mantener `agy_config.md` < 3 KB con `project-snapshot`.

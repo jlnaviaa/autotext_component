@@ -150,11 +150,98 @@ export function formatPrescriptionText(values: Record<string, string>): string {
   return [headerSentence, bodySentence, noteSentence].filter(Boolean).join(' ').trim();
 }
 
-export function renderBlockText(block: Pick<InsertedBlock, 'body' | 'values' | 'renderer'>): string {
+const SPANISH_MONTHS = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+export function resolveTemporalInputType(
+  variable: Pick<TemplateVariable, 'id' | 'label' | 'type'>
+): 'date' | 'time' | null {
+  if (variable.type === 'date') return 'date';
+  if (variable.type === 'time' || variable.type === 'hour') return 'time';
+  if (variable.type && variable.type !== 'text') return null;
+
+  const id = variable.id.trim();
+  const hasPartSuffix = /(^|_)(dia|mes|anio|ano)($|_)/i.test(id);
+  if (!hasPartSuffix && /(^|_)(fecha)($|_)/i.test(id)) return 'date';
+  if (/(^|_)(hora)($|_)/i.test(id)) return 'time';
+  return null;
+}
+
+export function formatSpanishDate(raw: string): string {
+  const m = raw.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return raw;
+  const year = m[1];
+  const monthIdx = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  const monthName = SPANISH_MONTHS[monthIdx];
+  if (!monthName || !Number.isFinite(day) || day < 1 || day > 31) return raw;
+  return `${day} de ${monthName} de ${year}`;
+}
+
+export function formatSpanishTime(raw: string): string {
+  const m = raw.trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!m) return raw;
+  const hours24 = Number(m[1]);
+  const minutes = m[2];
+  if (!Number.isFinite(hours24) || hours24 < 0 || hours24 > 23) return raw;
+  const period = hours24 < 12 ? 'a. m.' : 'p. m.';
+  const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+  return `${hours12}:${minutes} ${period}`;
+}
+
+export function renderBlockText(
+  block: Pick<InsertedBlock, 'body' | 'values' | 'renderer'> & {
+    variables?: TemplateVariable[];
+  }
+): string {
   if (block.renderer === 'prescription') {
     return formatPrescriptionText(block.values);
   }
-  return interpolateText(block.body, block.values).trim();
+  const formattedValues: Record<string, string> = { ...block.values };
+  if (block.variables) {
+    for (const v of block.variables) {
+      const kind = resolveTemporalInputType(v);
+      const val = formattedValues[v.id];
+      if (!val) continue;
+      if (kind === 'date') {
+        formattedValues[v.id] = formatSpanishDate(val);
+      } else if (kind === 'time') {
+        formattedValues[v.id] = formatSpanishTime(val);
+      }
+    }
+  }
+  return interpolateText(block.body, formattedValues)
+    .replace(/\b([ap]\.\s*m\.)\./gi, '$1')
+    .trim();
+}
+
+export function canApplyLinkedValue(
+  variable: TemplateVariable,
+  nextValue: string
+): boolean {
+  if (variable.type === 'select' && variable.options && variable.options.length > 0) {
+    return variable.options.includes(nextValue);
+  }
+  return true;
+}
+
+export function stripInlineFormat(text: string): string {
+  return text
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/__([^_\n]+)__/g, '$1')
+    .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1$2');
 }
 
 export function escapeHtml(text: string): string {
@@ -167,5 +254,10 @@ export function escapeHtml(text: string): string {
 }
 
 export function textToHtmlParagraphs(text: string): string {
-  return escapeHtml(text).replace(/\n/g, '<br>');
+  const escaped = escapeHtml(text);
+  return escaped
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/__([^_\n]+)__/g, '<u>$1</u>')
+    .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/\n/g, '<br>');
 }

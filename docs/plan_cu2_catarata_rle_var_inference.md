@@ -2,7 +2,7 @@
 
 > **Proyecto:** `autotext_component` (AutoText v14)
 > **Fecha:** `2026-12-24`
-> **Estado:** `awaiting_user_approval` (**no ejecutar `M1..M4` hasta aprobación explícita**)
+> **Estado:** `completed (M1..M10, 2026-12-26)` — ver estado detallado en `training_memory/cu2_var_inference_roadmap.json`
 > **Roadmap `token_lifesaver`:** `training_memory/cu2_var_inference_roadmap.json`
 > **Conversación origen:** `[e6bebb83](conversation://e6bebb83-0103-426d-a571-3878572c345e)`
 

@@ -43,7 +43,7 @@ export interface FhirVariableDescriptor {
 export interface TemplateVariable {
   id: string;
   label: string;
-  type?: 'text' | 'textarea' | 'select' | 'combobox' | 'number' | 'date';
+  type?: 'text' | 'textarea' | 'select' | 'combobox' | 'number' | 'date' | 'time' | 'hour';
   defaultValue?: string;
   options?: string[];
   placeholder?: string;

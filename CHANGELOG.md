@@ -5,51 +5,31 @@ No es necesario leerlo a menos que el usuario pregunte por el historial.
 
 ---
 
-## Iteracion 1 — v1 a v3 (Versiones iniciales)
-- Formulario y plantilla fijos (no dinamicos).
-- Evolucion hasta autotextv3.html con layout basico de dos columnas.
+## Resumen Histórico Heredado (AutoText v1–v13, congelado en `Autotext`)
+- **v1–v12:** Evolución desde formularios estáticos hasta plantillas HTML autocontenidas (`Autotext_Final.html`) con layout `OD/OI`, `defaultValue`, iframe para Google Sites y subcarpeta `web/` (`v13-stable` congelado en `Autotext`).
 
-## Iteracion 2 — v7 y v8 (Gestion multi-plantilla con localStorage)
-- Se intento gestionar multiples plantillas en un unico archivo via localStorage.
-- Se integro Bootstrap 5.3.3, Bootstrap Icons y SortableJS de CDN, luego inline.
-- Problema: perdida de datos al renombrar el archivo .html exportado.
-- Solucion: clave unica de localStorage basada en nombre de la primera plantilla.
-- Problemas adicionales: ReferenceError en la v8 por refactorizacion incompleta,
-  TypeError en aplicaciones exportadas al eliminar nodos del editor del DOM.
+---
 
-## Iteracion 3 — v9 (Nueva estrategia: un archivo por plantilla)
-- Abandono de localStorage. Nueva estrategia: un HTML autocontenido por plantilla.
-- El estado de variables se guarda en <script id="variables-data"> dentro del DOM.
-- Guardado via Ctrl+S del navegador integra todos los cambios permanentemente.
-- Motor 100% Vanilla JS/CSS sin dependencias externas.
+## AutoText Component v14 (`autotext_component`)
 
-## Iteracion 4 — v10 (Edicion de variables existentes)
-- Boton de lapiz para editar ID, etiqueta, tipo y opciones de variables ya creadas.
-- Migracion automatica de valores si se cambia el ID de una variable.
+### [2026-12-07 / 2026-12-10] — Desacoplamiento React 19 + PWA + 14 Catálogos `.md`
+- Creación del repositorio independiente `autotext_component` (React 19 + TypeScript + Vite + CSS Modules + `vite-plugin-pwa`), build en SSD local (`STRAT-01`).
+- Taxonomía de **14 catálogos clínicos `.md`**, Omnibox unificado, filtro rápido de 9 secciones de Google Sites, grilla 2 columnas `OD | OI`, combobox editable de `LIO` e impresión Carta con `Plantilla_Verum.svg`.
+- Despliegue dual GitHub Pages (`.github/workflows/deploy-pages.yml`) y Amazon S3 (`scripts/deploy-s3.ps1`).
 
-## Iteracion 5 — v11 (Textos preestablecidos / defaultValue)
-- Concepto de "Texto Preestablecido" para cada variable.
-- Al abrir la plantilla, los campos se auto-rellenan con valores normales.
-- El medico solo modifica los hallazgos patologicos, agilizando la consulta.
+### [2026-12-20] — Inferencia con MedGemma 2 + HL7 FHIR R4 (`4.0.1`)
+- `scripts/build_canonical_vars.py` (`templates/variables_canonical.json`) e `infer_vars_medgemma2.py` con Ollama Structured Outputs (`LEGION :11434`) y fallback heurístico Tier 0.
+- Capa universal HL7 FHIR R4 (`fhir_mapper.py` + `app/src/utils/fhirExporter.ts`) con códigos `LOINC`/`SNOMED CT`/`CIE-10`/`UCUM`, anonimización Categoría A y puente hacia `Master_Sheet`.
 
-## Iteracion 6 — v12 (Layout OD/OI + adaptabilidad iframe)
-- Layout inteligente: campos con _od/_oi se agrupan en dos columnas automaticamente.
-- Deteccion de iframe para Google Sites: oculta configuracion, diseño limpio de uso.
-- Dashboard 100vh con tres columnas independientes y scrollbars propios.
-- Esta es la version de produccion actual (Autotext_Final.html).
+### [2026-12-24 / 2026-12-26] — M1..M10: CU-2..CU-8, Editor Dev-Only, RAE `posoperatorio` y QLoRA
+- Piloto `CU-2` (Catarata/RLE), paridad 0-EPS / 3 familias LIO, flujos `CU-7` (YAG-láser), `CU-8` (Excímer LASIK/PRK), `CU-3` (Glaucoma) y `CU-4/5/6` (superficie ocular, retina, párpados).
+- Editor visual `app/dev-tools/editor.html` movido a modo dev-only (`vite serve`); excluido de `dist/` y `sw.js`.
+- Estandarización RAE `posoperatorio/a/os/as` y migración 100 % al ID canónico **`ojo`**.
+- `training_memory/var_inference_gold.jsonl` ampliado a 35 ejemplos (`qlora_var_inference_train.jsonl`) y reconstrucción de `Modelfile.medgemma2-autotext`.
 
-## Iteracion 7 — Versiones de produccion (subcarpeta web/)
-- Creacion de rama feature/web-version con todas las plantillas en carpeta web/.
-- En estas versiones se elimino la interfaz de configuracion y el boton de guardado.
-- Diseño fijo de dos columnas para uso clinico limpio (sin modo edicion).
-- Fecha: 19 de julio de 2026.
+---
 
-## Iteracion 8 — Creacion de plantillas clinicas finales
-- CONSULTA_CATARATA_PREMIUM.html generada desde .txt con motor de v12.
-- ADULTO_PLANTILLA.html reescrita: 47 variables, layout OD/OI, defaultValues normales.
-- Correccion ortografica completa (silindro -> cilindro, trasparente -> transparente).
-
-## IDs de Conversacion Historicos
+## IDs de Conversación Históricos
 - d5aee722-c5cd-4507-862e-7679fad11722 (sesion inicial)
 - 69c48576-9066-4897-bdb8-ce55d221ac8d (2026-07-20)
 - 2071f00e-3e26-4a4e-984b-670bae124f0e (2026-08-30 mantenimiento global)

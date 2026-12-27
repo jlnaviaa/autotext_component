@@ -218,6 +218,23 @@
   color: #0f766e;
 }
 
+.badgesWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.linkedBadge {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #3730a3;
+  background: var(--primary-soft);
+  padding: 0 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
 .ephemeral {
   font-size: 0.64rem;
   font-weight: 700;

@@ -27,13 +27,17 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $appDir = Join-Path $repoRoot "app"
 $distDir = Join-Path $appDir "dist"
 
-Write-Host "[1/4] Compilando plantillas modulares (.md -> JSON)..." -ForegroundColor Cyan
-python (Join-Path $repoRoot "build_modular.py") --out-dir (Join-Path $appDir "public\data")
+Write-Host "[1/4] Auditando catálogos clínicos (.md, Tier 0 estricto)..." -ForegroundColor Cyan
+python (Join-Path $repoRoot "audit_catalogs_md.py") --strict
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "[2/4] Construyendo aplicación React + PWA..." -ForegroundColor Cyan
+Write-Host "[2/4] Probando y construyendo aplicación React + PWA (prebuild ejecuta build_modular.py --v14-only)..." -ForegroundColor Cyan
 Push-Location $appDir
 try {
+    npm run typecheck
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    npm test
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     npm run build
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } finally {

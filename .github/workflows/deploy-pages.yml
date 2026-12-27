@@ -27,12 +27,18 @@ jobs:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: "app/package-lock.json"
-      - name: Compile v14 clinical catalogs
-        run: python build_modular.py --v14-only --out-dir app/public/data
-      - name: Install and build React PWA
+      - name: Compile and audit v14 clinical catalogs (Tier 0 strict)
+        run: |
+          python build_modular.py --v14-only --out-dir app/public/data
+          python audit_catalogs_md.py --strict
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Install, test and build React PWA
         working-directory: app
         run: |
           npm ci
+          npm run typecheck
+          npm test
           npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -3,10 +3,10 @@
   "context_language": "en",
   "project_name": "autotext_component",
   "phase": "active",
-  "updated_at": "2026-12-26",
-  "active_conversation_id": "a4ced05e-e5d5-464e-bf67-f869478f4882",
+  "updated_at": "2026-12-27",
+  "active_conversation_id": "e4cdfc50-3967-482a-b99b-2b63b518963e",
   "global_context_ref": "\\\\NAS-760025\\Desarrollo\\context_global.json",
-  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (108 compiled items / 120 .md audited), dev-only live component editor HTML (app/dev-tools/editor.html, excluded from production builds and deploys), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
+  "purpose": "Standalone React 19 + Vite + PWA modular ophthalmology clinical composer (decoupled from Autotext v13) with universal HL7 FHIR R4 (4.0.1) interoperability. Sole source of truth for the 14 clinical .md catalogs (107 catalog cards / 120 .md audited with components & pages), dev-only live component editor HTML (app/dev-tools/editor.html, excluded from production builds and deploys), 9 Google Sites quick-filter sections, 2-column OD/OI grid, editable LIO combobox, 1-click HL7 FHIR Bundle export (LOINC/SNOMED/ICD-10/UCUM + Master_Sheet bridge), Plantilla_Verum.svg print watermark, and OpenClaw (:18799) + MedGemma 2 (LEGION :11434) curator.",
   "repositories": {
     "gitea_ssh": "ssh://git@NAS-760025.local:2222/jlnaviaa/autotext_component.git",
     "github_https": "https://github.com/jlnaviaa/autotext_component.git",

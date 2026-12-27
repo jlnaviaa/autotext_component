@@ -25,7 +25,11 @@ import {
   loadCatalogOverrides,
 } from './utils/catalogOverrides';
 import { buildFhirBundleFromBlocks } from './utils/fhirExporter';
-import { buildInitialBlockValues, renderBlockText } from './utils/templateEngine';
+import {
+  buildInitialBlockValues,
+  canApplyLinkedValue,
+  renderBlockText,
+} from './utils/templateEngine';
 import styles from './App.module.css';
 
 async function fetchJsonSafe<T>(url: string, fallback: T): Promise<T> {
@@ -130,6 +134,20 @@ export function App() {
   const handleInsertItem = (item: CatalogItem) => {
     const uid = `blk_${item.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const initialValues = buildInitialBlockValues(item.variables);
+
+    // Heredar automáticamente el valor actual de cualquier variable compartida ya presente en el lienzo
+    for (const v of item.variables) {
+      for (const existing of blocks) {
+        if (existing.variables.some((ev) => ev.id === v.id)) {
+          const existingVal = existing.values[v.id];
+          if (existingVal !== undefined && canApplyLinkedValue(v, existingVal)) {
+            initialValues[v.id] = existingVal;
+          }
+          break;
+        }
+      }
+    }
+
     const newBlock: InsertedBlock = {
       uid,
       catalogId: item.id,
@@ -154,13 +172,20 @@ export function App() {
   const handleChangeVariable = (blockUid: string, varId: string, value: string) => {
     setBlocks((prev) =>
       prev.map((block) => {
-        if (block.uid !== blockUid) return block;
+        const isTarget = block.uid === blockUid;
+        const sharedVar = !isTarget
+          ? block.variables.find((v) => v.id === varId)
+          : undefined;
+        const shouldSync =
+          Boolean(sharedVar) && canApplyLinkedValue(sharedVar!, value);
+        if (!isTarget && !shouldSync) return block;
+
         const updated: InsertedBlock = {
           ...block,
           values: { ...block.values, [varId]: value },
         };
         const rendered = renderBlockText(updated);
-        canvasRef.current?.updateBlock(blockUid, rendered);
+        canvasRef.current?.updateBlock(block.uid, rendered);
         return updated;
       })
     );

@@ -5,10 +5,10 @@ description: Compositor clinico oftalmologico modular React 19 + PWA (AutoText v
 
 ## Estado Actual (snapshot)
 - **Fase**: activo (M1..M10 completados: 35 ej. QLoRA CU-2..CU-8, 100% ojo canónico)
-- **Ultimo cambio**: 2026-12-26
+- **Ultimo cambio**: 2026-12-27
 - **Proximo paso**: Mantenimiento y captura clínica continua.
 - **Bloqueadores**: ninguno
-- **Conversacion activa**: [a4ced05e](conversation://a4ced05e-e5d5-464e-bf67-f869478f4882)
+- **Conversacion activa**: [e4cdfc50](conversation://e4cdfc50-3967-482a-b99b-2b63b518963e)
 
 ## Flujo de Trabajo
 1. Editar o ingestar fichas en `templates/catalogs/01..14/` (o via OpenClaw `:18799`).

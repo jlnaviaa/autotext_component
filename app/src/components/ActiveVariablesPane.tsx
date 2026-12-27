@@ -4,6 +4,7 @@ import type { InsertedBlock, PersonalDataPolicy, TemplateVariable } from '../typ
 import {
   groupVariablesIntoClinicalRows,
   isPersonalVariable,
+  resolveTemporalInputType,
   type VariableColumnSlot,
 } from '../utils/templateEngine';
 import styles from './ActiveVariablesPane.module.css';
@@ -23,12 +24,21 @@ export function ActiveVariablesPane({
   onToggleCollapse,
   onRemoveBlock,
 }: ActiveVariablesPaneProps) {
+  const sharedVarCounts = new Map<string, number>();
+  for (const b of blocks) {
+    for (const v of b.variables) {
+      sharedVarCounts.set(v.id, (sharedVarCounts.get(v.id) || 0) + 1);
+    }
+  }
+
   const renderField = (
     block: InsertedBlock,
     v: TemplateVariable,
     slot: VariableColumnSlot
   ) => {
     const isPersonal = Boolean(v.ephemeral) || isPersonalVariable(v, policy);
+    const isShared = (sharedVarCounts.get(v.id) || 0) > 1;
+    const temporalType = resolveTemporalInputType(v);
     const val = block.values[v.id] ?? v.defaultValue ?? '';
     const datalistId = `dl_${block.uid}_${v.id}`;
     const slotClass =
@@ -42,14 +52,24 @@ export function ActiveVariablesPane({
             {slot === 'oi' && <span className={styles.eyeTagOi}>OI</span>}
             <span>{v.label}</span>
           </span>
-          {isPersonal && (
-            <span
-              className={styles.ephemeral}
-              title="Dato personal efímero: no se guarda en disco"
-            >
-              Efímero
-            </span>
-          )}
+          <span className={styles.badgesWrap}>
+            {isShared && (
+              <span
+                className={styles.linkedBadge}
+                title="Variable compartida: se sincroniza automáticamente en todas las fichas insertadas"
+              >
+                Vinculada
+              </span>
+            )}
+            {isPersonal && (
+              <span
+                className={styles.ephemeral}
+                title="Dato personal efímero: no se guarda en disco"
+              >
+                Efímero
+              </span>
+            )}
+          </span>
         </span>
 
         {v.type === 'combobox' ? (
@@ -92,10 +112,10 @@ export function ActiveVariablesPane({
         ) : (
           <input
             type={
-              v.type === 'number'
-                ? 'number'
-                : v.type === 'date'
-                  ? 'date'
+              temporalType
+                ? temporalType
+                : v.type === 'number'
+                  ? 'number'
                   : 'text'
             }
             className={styles.input}

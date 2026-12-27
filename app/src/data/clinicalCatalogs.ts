@@ -249,7 +249,10 @@ export function hydrateDynamicCatalogVariables(
           'Centro Profesional Edificio Vida, torre 1, consultorio 1122, Santiago de Cali.',
           'Clínica Nuestra Señora del Palmar, consultorio 104, Palmira.',
         ];
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+    now.getDate()
+  ).padStart(2, '0')}`;
 
   return items.map((item) => ({
     ...item,

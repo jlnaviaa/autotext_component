@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canApplyLinkedValue,
   classifyVariableColumn,
   formatPrescriptionText,
+  formatSpanishDate,
+  formatSpanishTime,
   groupVariablesIntoClinicalRows,
   interpolateText,
   isPersonalVariable,
   normalizeSearchText,
   renderBlockText,
+  resolveTemporalInputType,
+  stripInlineFormat,
+  textToHtmlParagraphs,
 } from './templateEngine';
 import {
   CATALOG_TYPES,
@@ -282,5 +288,72 @@ describe('templateEngine v14 (Omnibox, Grilla 2 Columnas OD-OI e Impresión Cart
     expect(merged.map['05_analisis_diagnostico'][0].label).toBe('Editado A');
     expect(merged.map['05_analisis_diagnostico'][0].body).toBe('Texto editado {{ojo}}.');
     expect(base['05_analisis_diagnostico'][0].label).toBe('Original A');
+  });
+
+  it('renders preset inline format (**bold**, __underline__, *italic*) safely while preserving plain text', () => {
+    const raw = '**Título:** hallazgo en __ojo derecho__ con *énfasis* <script>alert(1)</script> y id_snake_case.';
+    const html = textToHtmlParagraphs(raw);
+    expect(html).toContain('<strong>Título:</strong>');
+    expect(html).toContain('<u>ojo derecho</u>');
+    expect(html).toContain('<em>énfasis</em>');
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).toContain('id_snake_case');
+
+    expect(stripInlineFormat('**Título:** __subrayado__ *cursiva*')).toBe(
+      'Título: subrayado cursiva'
+    );
+  });
+
+  it('replaces repeated {{ojo}} occurrences and respects select options for shared variable sync', () => {
+    expect(
+      interpolateText('Cirugía en {{ojo}}. Control del {{ojo}}.', { ojo: 'ojo izquierdo' })
+    ).toBe('Cirugía en ojo izquierdo. Control del ojo izquierdo.');
+
+    expect(
+      canApplyLinkedValue(
+        { id: 'ojo', label: 'Ojo', type: 'select', options: ['ojo derecho', 'ojo izquierdo'] },
+        'ojo izquierdo'
+      )
+    ).toBe(true);
+    expect(
+      canApplyLinkedValue(
+        { id: 'ojo', label: 'Ojo', type: 'select', options: ['ojo derecho', 'ojo izquierdo'] },
+        'ambos ojos'
+      )
+    ).toBe(false);
+    expect(
+      canApplyLinkedValue(
+        { id: 'sede_control', label: 'Sede', type: 'combobox', options: ['Cali', 'Palmira'] },
+        'Otra sede'
+      )
+    ).toBe(true);
+  });
+
+  it('formats date variables as Spanish words and time/hour variables in 12-hour format', () => {
+    expect(formatSpanishDate('2026-12-27')).toBe('27 de diciembre de 2026');
+    expect(formatSpanishDate('2027-01-05')).toBe('5 de enero de 2027');
+    expect(formatSpanishTime('08:00')).toBe('8:00 a. m.');
+    expect(formatSpanishTime('00:15')).toBe('12:15 a. m.');
+    expect(formatSpanishTime('12:30')).toBe('12:30 p. m.');
+    expect(formatSpanishTime('14:45')).toBe('2:45 p. m.');
+
+    expect(resolveTemporalInputType({ id: 'fecha_atencion', label: 'Fecha' })).toBe('date');
+    expect(resolveTemporalInputType({ id: 'control_hora', label: 'Hora' })).toBe('time');
+    expect(
+      resolveTemporalInputType({ id: 'hora_cita', label: 'Hora', type: 'hour' })
+    ).toBe('time');
+    expect(resolveTemporalInputType({ id: 'control_mes', label: 'Mes' })).toBeNull();
+
+    const rendered = renderBlockText({
+      body: 'Control: {{control_fecha}} a las {{control_hora}}.',
+      variables: [
+        { id: 'control_fecha', label: 'Fecha de control', type: 'date' },
+        { id: 'control_hora', label: 'Hora de control', type: 'time' },
+      ],
+      values: { control_fecha: '2026-12-27', control_hora: '14:30' },
+      renderer: 'template',
+    });
+    expect(rendered).toBe('Control: 27 de diciembre de 2026 a las 2:30 p. m.');
   });
 });
