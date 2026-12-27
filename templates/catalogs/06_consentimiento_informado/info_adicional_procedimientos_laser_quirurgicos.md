@@ -1,14 +1,19 @@
 ---
-id: consentimiento_catarata_fiel
+id: info_adicional_procedimientos_laser_quirurgicos
 catalog: 06_consentimiento_informado
-title: "Consentimiento informado completo — Cirugía de catarata"
+title: "Información adicional — Procedimientos láser y quirúrgicos"
 category: A
-group: "Catarata"
+group: "Información adicional quirúrgica y láser"
 siteSection: consentimiento
 source: google_sites
 vars:
   - {"id":"ojo","label":"Ojo a intervenir","type":"select","defaultValue":"ojo derecho","options":["ojo derecho","ojo izquierdo","ambos ojos"]}
+  - {"id":"proc_laser_consent","label":"Procedimiento láser","type":"select","defaultValue":"capsulotomía posterior con láser YAG","options":["capsulotomía posterior con láser YAG","iridotomía periférica con láser YAG","vitreolisis con láser YAG","iridoplastia periférica con láser","trabeculoplastia selectiva con láser (SLT)"]}
+  - {"id":"tecnica_excimer","label":"Técnica refractiva","type":"select","defaultValue":"LASIK","options":["LASIK","PRK","femto-LASIK"]}
 ---
+Información adicional sobre procedimientos láser y quirúrgicos en {{ojo}} (complementaria al consentimiento informado institucional).
+
+1. Cirugía de catarata en {{ojo}}:
 He acudido a consulta de oftalmología, habiendo sido atendido, interrogado sobre antecedentes y examinado; mi diagnóstico es catarata en {{ojo}}.
 
 Información importante:
@@ -33,5 +38,25 @@ Es importante recalcar que en cirugía no se puede garantizar un éxito absoluto
 
 La anestesia tampoco está exenta de riesgos. Con la anestesia local se reduce la posibilidad de complicaciones, pero no se evita una reacción alérgica que pueda amenazar la vida, ni un hematoma o bloqueo insuficiente que obligue a posponer la cirugía. En casos seleccionados (niños, discapacidad cognitiva o dificultad auditiva severa) puede requerirse anestesia general.
 
-Declaración de consentimiento:
-Yo, por mí mismo o en representación del paciente, certifico y declaro que he leído la información contenida en este documento relacionada con la cirugía de catarata, he comprendido la información verbal recibida y se me han aclarado todas mis dudas a cabalidad. Declaro no haber omitido ni alterado datos sobre mi estado de salud, alergias u otros riesgos personales. También se me ha informado de mi derecho a rechazar el tratamiento o revocar este consentimiento antes de la cirugía. Por lo tanto, doy mi consentimiento informado para que se me realice la cirugía propuesta en {{ojo}} por el especialista en oftalmología tratante.
+2. Procedimientos láser oftálmicos ({{proc_laser_consent}} en {{ojo}}):
+Se explica el objetivo óptico o hipotensor del tratamiento con láser ambulatorio. Se advierten posibles eventos adversos como elevación transitoria de la PIO, inflamación intraocular leve, miodesopsias temporales, microhemorragia iridiana, marcas en el LIO, edema macular cistoide o bajo riesgo de desgarro/desprendimiento de retina. El paciente comprende y autoriza.
+
+3. Cirugía refractiva con láser excímer ({{tecnica_excimer}} en {{ojo}}):
+Se explica la naturaleza electiva de la ablación corneal con láser excímer y las alternativas ópticas no quirúrgicas disponibles (gafas y lentes de contacto). Se advierten posibles riesgos y eventos adversos: ojo seco transitorio o persistente, halos y deslumbramiento nocturno, hipo o hipercorrección, necesidad de retoque quirúrgico, regresión refractiva, alteraciones del colgajo corneal, haze corneal, infección o ectasia corneal. El paciente comprende y autoriza.
+
+4. Cirugía filtrante de glaucoma en {{ojo}}:
+El glaucoma es una neuropatía óptica progresiva asociada al aumento sostenido de la PIO que produce pérdida irreversible del campo visual. Cuando el tratamiento médico o láser no alcanza la PIO meta, se indica cirugía filtrante (penetrante o no penetrante, con posible uso intraoperatorio de agentes citostáticos para modular la cicatrización) con el objetivo de crear una vía alterna de drenaje del humor acuoso, preservar la visión residual y disminuir la dependencia de colirios.
+
+Riesgos principales:
+No es posible garantizar éxito absoluto. El riesgo más grave, aunque infrecuente, es la pérdida definitiva de la visión con o sin pérdida anatómica ocular.
+- Intraoperatorios: hifema, lesión conjuntival, escleral o iridiana, toxicidad por citostáticos, descompensación corneal y hemorragia supracoroidea expulsiva.
+- Posoperatorios: infección, inflamación, filtración excesiva con hipotonía ocular o atalamia, falla de la ampolla con aumento de PIO, bloqueo ciliar, edema macular, desprendimiento coroideo o de retina y necesidad de reintervenciones.
+- Anestesia: riesgos inherentes a anestesia regional o general, incluyendo hematoma o reacción alérgica.
+
+Se autoriza la intervención y procedimientos adicionales imprevistos necesarios, reconociendo el derecho a revocar el consentimiento antes de la cirugía.
+
+5. Cirugía de pterigión en {{ojo}}:
+Se explica que la intervención consiste en resecar el tejido fibrovascular anormal y cubrir el lecho escleral mediante autoinjerto conjuntival fijado con sutura o adhesivo. Se informan riesgos inherentes como hiperemia prolongada, sensación de cuerpo extraño por suturas, hemorragia subconjuntival, granuloma, infección, edema o desplazamiento del injerto y recidiva del pterigión a pesar de la técnica quirúrgica y protección UV. El paciente comprende y acepta.
+
+6. Chalazión y cirugía palpebral en {{ojo}}:
+Se explica la realización bajo anestesia local de drenaje/resección de lesión o corrección palpebral. Se detallan riesgos como hematoma o equimosis transitoria, infección local, cicatrización fibrosa, asimetría palpebral y recidiva de la lesión; en caso de recurrencia atípica se requerirá estudio histopatológico para descartar patología neoplásica. El paciente comprende y acepta.
